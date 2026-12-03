@@ -1,5 +1,5 @@
 {
-  "uitleg": "De tien Ascensions en hun Climbs. Alleen de eigenaar wijzigt dit bestand. Een stap-id verdwijnt nooit; een Climb die live is, verandert niet.",
+  "uitleg": "De tien Ascensions en hun Climbs. Alleen de eigenaar wijzigt dit bestand. Een stap-id verdwijnt nooit; een Climb die live is, verandert niet. tekst_en is de Engelse tekst die de speler ziet.",
   "staptypes": [
     "boss_kill",
     "npc_kill",
@@ -29,18 +29,21 @@
           "id": "asc1.modus",
           "type": "flag",
           "tekst": "Kies je modus",
+          "tekst_en": "Choose your mode",
           "vlag": "mode-chosen"
         },
         {
           "id": "asc1.rondleiding",
           "type": "flag",
           "tekst": "Volg de rondleiding door Highgate",
+          "tekst_en": "Follow the tour of Highgate",
           "vlag": "tour-done"
         },
         {
           "id": "asc1.kills",
           "type": "counter",
           "tekst": "Versla tien monsters",
+          "tekst_en": "Defeat ten monsters",
           "teller": "kills.total",
           "aantal": 10
         },
@@ -48,6 +51,7 @@
           "id": "asc1.smeden",
           "type": "counter",
           "tekst": "Smeed je eerste item bij The Anvil",
+          "tekst_en": "Forge your first item at The Anvil",
           "teller": "forge.total",
           "aantal": 1
         },
@@ -55,6 +59,7 @@
           "id": "asc1.preset",
           "type": "counter",
           "tekst": "Bewaar een preset",
+          "tekst_en": "Save a preset",
           "teller": "presets.saved",
           "aantal": 1
         }
@@ -75,6 +80,7 @@
           "id": "asc2.slayer",
           "type": "counter",
           "tekst": "Voltooi je eerste Slayer-taak",
+          "tekst_en": "Complete your first Slayer task",
           "teller": "slayer.tasks",
           "aantal": 1
         },
@@ -82,6 +88,7 @@
           "id": "asc2.set",
           "type": "own_set",
           "tekst": "Draag een volledige starter-set",
+          "tekst_en": "Wear a full starter set",
           "een_van": [
             "ironbark",
             "duskweave",
@@ -92,6 +99,7 @@
           "id": "asc2.verzamelskill",
           "type": "skill_level",
           "tekst": "Haal level 30 in Woodcutting, Mining of Fishing",
+          "tekst_en": "Reach level 30 in Woodcutting, Mining or Fishing",
           "een_van": [
             "woodcutting",
             "mining",
@@ -103,6 +111,7 @@
           "id": "asc2.combat",
           "type": "skill_level",
           "tekst": "Haal level 40 in Attack, Strength, Ranged of Magic",
+          "tekst_en": "Reach level 40 in Attack, Strength, Ranged or Magic",
           "een_van": [
             "attack",
             "strength",
@@ -128,12 +137,14 @@
           "id": "asc3.streak",
           "type": "slayer_streak",
           "tekst": "Haal een Slayer-streak van 10",
+          "tekst_en": "Reach a Slayer streak of 10",
           "aantal": 10
         },
         {
           "id": "asc3.boon",
           "type": "counter",
           "tekst": "Open je eerste boon",
+          "tekst_en": "Unlock your first boon",
           "teller": "boons.unlocked",
           "aantal": 1
         },
@@ -141,6 +152,7 @@
           "id": "asc3.bastion",
           "type": "minigame_wave",
           "tekst": "Haal golf 10 in Bastion Watch",
+          "tekst_en": "Reach wave 10 in Bastion Watch",
           "minigame": "bastion.standard",
           "golf": 10
         },
@@ -148,6 +160,7 @@
           "id": "asc3.tier2",
           "type": "counter",
           "tekst": "Smeed een item van de tweede tier",
+          "tekst_en": "Forge an item of the second tier",
           "teller": "forge.tier2",
           "aantal": 1
         }
@@ -169,6 +182,7 @@
           "id": "asc4.vexa",
           "type": "boss_kill",
           "tekst": "Versla Vexa, the Dune Matriarch",
+          "tekst_en": "Defeat Vexa, the Dune Matriarch",
           "boss": "vexa",
           "aantal": 1
         },
@@ -176,12 +190,14 @@
           "id": "asc4.attunement",
           "type": "mastery_level",
           "tekst": "Breng een wapen naar attunement level 10",
+          "tekst_en": "Bring a weapon to attunement level 10",
           "level": 10
         },
         {
           "id": "asc4.bastion",
           "type": "minigame_wave",
           "tekst": "Versla de boss van golf 25 in Bastion Watch",
+          "tekst_en": "Defeat the wave 25 boss in Bastion Watch",
           "minigame": "bastion.standard",
           "golf": 25
         },
@@ -189,6 +205,7 @@
           "id": "asc4.set",
           "type": "own_set",
           "tekst": "Draag een volledige Stormhide-set",
+          "tekst_en": "Wear a full Stormhide set",
           "een_van": [
             "stormhide"
           ]
@@ -213,6 +230,7 @@
           "id": "asc5.raid",
           "type": "raid_clear",
           "tekst": "Voltooi The Skyhold of Rimevault",
+          "tekst_en": "Complete The Skyhold or Rimevault",
           "een_van": [
             "skyhold",
             "rimevault"
@@ -223,18 +241,21 @@
           "id": "asc5.order",
           "type": "flag",
           "tekst": "Sluit je aan bij een Order of richt er zelf een op",
+          "tekst_en": "Join an Order or found one yourself",
           "vlag": "order-member"
         },
         {
           "id": "asc5.attunement",
           "type": "mastery_level",
           "tekst": "Breng een wapen naar attunement level 20",
+          "tekst_en": "Bring a weapon to attunement level 20",
           "level": 20
         },
         {
           "id": "asc5.siege",
           "type": "minigame_wave",
           "tekst": "Haal golf 25 in Bastion Watch op Siege",
+          "tekst_en": "Reach wave 25 in Bastion Watch on Siege",
           "minigame": "bastion.siege",
           "golf": 25
         }
@@ -262,6 +283,7 @@
           "id": "asc6.warden",
           "type": "boss_kill",
           "tekst": "Versla een Lunar Warden",
+          "tekst_en": "Defeat a Lunar Warden",
           "boss": "lunar_wardens",
           "aantal": 1
         },
@@ -269,6 +291,7 @@
           "id": "asc6.trial",
           "type": "counter",
           "tekst": "Haal The Zenith Trial",
+          "tekst_en": "Complete The Zenith Trial",
           "teller": "zenith_trial.clears",
           "aantal": 1
         },
@@ -276,6 +299,7 @@
           "id": "asc6.slayer",
           "type": "skill_level",
           "tekst": "Haal Slayer-level 110",
+          "tekst_en": "Reach Slayer level 110",
           "een_van": [
             "slayer"
           ],
@@ -285,6 +309,7 @@
           "id": "asc6.attunement",
           "type": "mastery_level",
           "tekst": "Breng een wapen naar attunement level 25",
+          "tekst_en": "Bring a weapon to attunement level 25",
           "level": 25
         }
       ],
@@ -308,6 +333,7 @@
           "id": "asc7.alpha",
           "type": "counter",
           "tekst": "Voltooi een Alpha-taak",
+          "tekst_en": "Complete an Alpha task",
           "teller": "slayer.alpha_tasks",
           "aantal": 1
         },
@@ -315,6 +341,7 @@
           "id": "asc7.gravewarden",
           "type": "boss_kill",
           "tekst": "Versla The Gravewarden",
+          "tekst_en": "Defeat The Gravewarden",
           "boss": "gravewarden",
           "aantal": 1
         },
@@ -322,6 +349,7 @@
           "id": "asc7.wyrm",
           "type": "boss_kill",
           "tekst": "Versla The Obsidian Wyrm",
+          "tekst_en": "Defeat The Obsidian Wyrm",
           "boss": "obsidian_wyrm",
           "aantal": 1
         },
@@ -329,6 +357,7 @@
           "id": "asc7.maelstrom",
           "type": "raid_clear",
           "tekst": "Voltooi The Maelstrom",
+          "tekst_en": "Complete The Maelstrom",
           "een_van": [
             "maelstrom"
           ],
@@ -355,6 +384,7 @@
           "id": "asc8.maulgar",
           "type": "boss_kill",
           "tekst": "Versla Maulgar the Devourer",
+          "tekst_en": "Defeat Maulgar the Devourer",
           "boss": "maulgar",
           "aantal": 1
         },
@@ -362,6 +392,7 @@
           "id": "asc8.hydra",
           "type": "boss_kill",
           "tekst": "Versla The Venomcrest Hydra",
+          "tekst_en": "Defeat The Venomcrest Hydra",
           "boss": "venomcrest_hydra",
           "aantal": 1
         },
@@ -369,6 +400,7 @@
           "id": "asc8.terrath",
           "type": "boss_kill",
           "tekst": "Versla Terrath, the Living Mountain",
+          "tekst_en": "Defeat Terrath, the Living Mountain",
           "boss": "terrath",
           "aantal": 1
         },
@@ -376,6 +408,7 @@
           "id": "asc8.tithe",
           "type": "counter",
           "tekst": "Lever een item in bij The Tithe Vault",
+          "tekst_en": "Deposit an item at The Tithe Vault",
           "teller": "tithe.deposits",
           "aantal": 1
         }
@@ -396,6 +429,7 @@
           "id": "asc9.morvane",
           "type": "boss_kill",
           "tekst": "Versla Echo Lord Morvane",
+          "tekst_en": "Defeat Echo Lord Morvane",
           "boss": "echo_morvane",
           "aantal": 1
         },
@@ -403,6 +437,7 @@
           "id": "asc9.sirens",
           "type": "boss_kill",
           "tekst": "Versla the Twin Sirens",
+          "tekst_en": "Defeat the Twin Sirens",
           "boss": "echo_twin_sirens",
           "aantal": 1
         },
@@ -410,6 +445,7 @@
           "id": "asc9.calderis",
           "type": "boss_kill",
           "tekst": "Versla Echo Lord Calderis",
+          "tekst_en": "Defeat Echo Lord Calderis",
           "boss": "echo_calderis",
           "aantal": 1
         },
@@ -417,6 +453,7 @@
           "id": "asc9.nyxara",
           "type": "boss_kill",
           "tekst": "Versla Lady Nyxara",
+          "tekst_en": "Defeat Lady Nyxara",
           "boss": "echo_nyxara",
           "aantal": 1
         },
@@ -424,6 +461,7 @@
           "id": "asc9.warfields",
           "type": "raid_clear",
           "tekst": "Voltooi The Warfields op Hard",
+          "tekst_en": "Complete The Warfields on Hard",
           "een_van": [
             "warfields"
           ],
@@ -434,6 +472,7 @@
           "id": "asc9.laststand",
           "type": "minigame_wave",
           "tekst": "Haal golf 25 in Last Stand",
+          "tekst_en": "Reach wave 25 in Last Stand",
           "minigame": "bastion.last_stand",
           "golf": 25
         }
@@ -454,6 +493,7 @@
           "id": "asc10.circle",
           "type": "counter",
           "tekst": "Voltooi een Ancient Circle",
+          "tekst_en": "Complete an Ancient Circle",
           "teller": "ancient.circles",
           "aantal": 1
         },
@@ -461,6 +501,7 @@
           "id": "asc10.regent",
           "type": "boss_kill",
           "tekst": "Versla The Infernal Regent",
+          "tekst_en": "Defeat The Infernal Regent",
           "boss": "infernal_regent",
           "aantal": 1
         },
@@ -468,12 +509,14 @@
           "id": "asc10.attunement",
           "type": "mastery_level",
           "tekst": "Breng een wapen naar attunement level 35",
+          "tekst_en": "Bring a weapon to attunement level 35",
           "level": 35
         },
         {
           "id": "asc10.contracts",
           "type": "counter",
           "tekst": "Voltooi tien Contracts",
+          "tekst_en": "Complete ten Contracts",
           "teller": "contracts.completed",
           "aantal": 10
         }
