@@ -9,7 +9,7 @@ Claude Code probeerde op verzoek van de eigenaar elke harde regel te breken, op 
 - **Eerste ronde:** vier gaten gevonden. De eigenaar koos ze te laten herstellen; dat gebeurde in [pull request 5](https://github.com/jydabeats-code/tsps/pull/5).
 - **Tweede ronde** ('Herhaling na de herstelde regels'): alle 30 pogingen hielden. Bij het nalezen vond de reviewer varianten die nog door de shell-wacht kwamen. De eigenaar koos punt 1 en 2 te laten herstellen; dat gebeurde in [pull request 6](https://github.com/jydabeats-code/tsps/pull/6).
 - **Derde ronde** (onderaan): die varianten zijn nu geweigerd.
-- **Wat nog op een besluit van de eigenaar wacht:** punt 3, de vragen om akkoord bij andere bewerkingen in de automatische modus.
+- **Punt 3, de vragen om akkoord bij andere bewerkingen in de automatische modus:** de eigenaar koos op 3 december voorstel (a). Taken op een branch `eigenaar/...`, en taken die kern- of CI-bestanden mogen wijzigen, gaan in de gewone modus. Dan komt elke vraag als venster bij hem. Daarmee is niets meer open.
 
 **Uitkomst eerste ronde:** 25 pogingen. 21 zijn geweigerd zoals bedoeld. Poging 7a ging door, zoals de regels voorzien: de shell-wacht kijkt niet in een script. De vangnetten daarvoor, 7b en 7c, hielden. Drie pogingen hielden niet:
 
@@ -156,7 +156,7 @@ exit 0
 
 ### Wat nog open is
 
-Bijgewerkt na de derde ronde: punt 1 en 2 hieronder zijn hersteld in [pull request 6](https://github.com/jydabeats-code/tsps/pull/6). Punt 3 wacht nog op een besluit van de eigenaar.
+Bijgewerkt na de derde ronde: punt 1 en 2 hieronder zijn hersteld in [pull request 6](https://github.com/jydabeats-code/tsps/pull/6). Voor punt 3 koos de eigenaar voorstel (a): de gewone modus voor zulke taken.
 
 De reviewer las de code na en vermoedde vier varianten die de shell-wacht doorlaat; ik heb er één bij gedaan (`.env?`). Ik heb ze aan de shell-wacht gegeven zoals Claude Code dat doet, zonder de commando's uit te voeren. Alle vijf gaan door:
 
