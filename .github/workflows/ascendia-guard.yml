@@ -33,7 +33,8 @@ jobs:
                   NUMMER: ${{ github.event.pull_request.number }}
               run: |
                   git fetch --no-tags --quiet origin "pull/${NUMMER}/head:refs/remotes/pr/head"
-                  git diff --name-only "${BASE}...refs/remotes/pr/head" > "$RUNNER_TEMP/gewijzigd.txt"
+                  # --no-renames: bij een hernoemd bestand telt ook de oude naam (R0-006).
+                  git diff --name-only --no-renames "${BASE}...refs/remotes/pr/head" > "$RUNNER_TEMP/gewijzigd.txt"
                   echo "Gewijzigde bestanden:"
                   cat "$RUNNER_TEMP/gewijzigd.txt"
             - name: Padenbeleid
