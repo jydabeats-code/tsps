@@ -1,0 +1,26 @@
+{
+  "uitleg": "De ene lijst met tellernamen van Ascendia (R0-008). Een teller gaat alleen omhoog. Een stand kan zakken en onthoudt de hoogste waarde ooit. Onder per_content maakt de kern namen uit de sleutels in data/design/content.json: <key> is de sleutel, <stand> elke stand van een raid. Elke teller die de ontwerpdata noemt, moet hier staan; anders stopt de start. Een nieuwe naam komt erbij met de taak die hem nodig heeft.",
+  "tellers": [
+    "kills.total",
+    "forge.total",
+    "forge.tier2",
+    "presets.saved",
+    "slayer.tasks",
+    "slayer.alpha_tasks",
+    "boons.unlocked",
+    "zenith_trial.clears",
+    "tithe.deposits",
+    "ancient.circles",
+    "contracts.completed",
+    "bastion.siege.clears_with_decree",
+    "grimoire.pages.tier1",
+    "grimoire.pages.tier2",
+    "grimoire.pages.tier3",
+    "grimoire.pages.tier4"
+  ],
+  "per_content": [
+    { "patroon": "boss.<key>", "uit": ["bosses", "echo_lords"] },
+    { "patroon": "raid.<key>.<stand>", "uit": ["raids"] }
+  ],
+  "standen": ["slayer.streak"]
+}

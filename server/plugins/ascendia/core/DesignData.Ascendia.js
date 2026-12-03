@@ -228,4 +228,4 @@ function register(api) {
   api.onCustomEvent("ascendia:info", reportInfo);
 }
 
-module.exports = { register, readDesign, validateDesign, countDesign, loadDesign, getDesign };
+module.exports = { register, readDesign, validateDesign, countDesign, loadDesign, getDesign, namesIn };
