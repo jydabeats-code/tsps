@@ -1,6 +1,6 @@
-// Fixture for check-unlocks --zelftest: a file in a folder below the part. It sees the entrances of the
-// folder above, its options are read whole, and the part's test proves its keys because
-// ProofPart.plugin.js loads it.
+// Fixture for check-unlocks --zelftest: a file in a folder below the part. ProofPart.plugin.js loads it,
+// so the entrances that plugin names cover it, and the part's test proves its keys. Its options are read
+// whole.
 const { GATE } = require("../Names.ProofPart");
 
 const SKY = "Proof sky";
@@ -20,7 +20,7 @@ function nameRoomEntrances(request) {
 
 function registerRoom(api) {
   api.onCustomEvent("ascendia:entrances", nameRoomEntrances);
-  // The entrance of this gate is named in the folder above, with the option Enter.
+  // The plugin that loads this file names the entrance of this gate, with the option Enter.
   api.onObjectInteraction(GATE, { [ENTER]: ({ player }) => player.sendMessage("In.") });
   api.onObjectInteraction(`${SKY} gate`, { Enter: ({ player }) => player.sendMessage("In.") });
   api.onObjectInteraction("Proof trial gate", { "Enter (Hard)": ({ player }) => player.sendMessage("In.") });
@@ -28,4 +28,13 @@ function registerRoom(api) {
   api.onNpcDeath((event) => api.emitCustomEvent("ascendia:count", { player: event.player, counter: SKYHOLD.counter }));
 }
 
-module.exports = { registerRoom };
+function registerNorth(api) {
+  // A GATE of its own: its entrance covers this hook, and not the GATE of registerRoom.
+  const GATE = "Proof north gate";
+  api.onCustomEvent("ascendia:entrances", (request) => {
+    request.entrances.push({ kind: "object", name: GATE, key: SKYHOLD.key });
+  });
+  api.onObjectInteraction(GATE, { Enter: ({ player }) => player.sendMessage("In.") });
+}
+
+module.exports = { registerRoom, registerNorth };

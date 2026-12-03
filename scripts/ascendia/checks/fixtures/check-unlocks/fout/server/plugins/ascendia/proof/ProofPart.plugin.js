@@ -54,7 +54,7 @@ module.exports = {
     // Rule 2: the guards never see a click on an item on the ground.
     api.onGroundItemClick([4151], 1, ({ player }) => player.sendMessage("Picked."));
     // Rule 2: the second button is on a screen that no entrance names.
-    api.onButton([(SCREEN << 16) | 1, (OTHER_SCREEN << 16) | 2], ({ player }) => player.sendMessage("Pressed."));
+    api.onInterfaceActionButton([(SCREEN << 16) | 1, (OTHER_SCREEN << 16) | 2], ({ player }) => player.sendMessage("Pressed."));
     // ascendia-open: a map anyone may read
 
     // Rule 2: a blank line parts the mark above from this call, so it does not count.

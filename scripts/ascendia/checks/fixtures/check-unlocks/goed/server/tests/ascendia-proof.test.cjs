@@ -16,6 +16,8 @@ test("the hard gate stays sealed until its small lock opens", () => {
   assert.equal(refused("raid.proof.hard").access, "closed");
 });
 
-test("the screen is refused and closed without its key", () => {
+// Options under a name that do not skip the test: it still runs, so it is proof.
+const SLOW = { timeout: 5000 };
+test("the screen is refused and closed without its key", SLOW, () => {
   assert.equal(refused("screen.proof").access, "closed");
 });

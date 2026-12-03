@@ -59,6 +59,8 @@ function registerWing(api) {
   api.onObjectInteraction(`${wing} gate`, { Enter: ({ player }) => player.sendMessage("In.") });
   // Rule 2: the entrance names the gate of the wing, not its lair.
   api.onObjectInteraction(`${wing} lair`, { Enter: ({ player }) => player.sendMessage("In.") });
+  // Rule 2: "Eastgate" is not "East gate"; the space in a template counts.
+  api.onObjectInteraction(`${wing}gate`, { Enter: ({ player }) => player.sendMessage("In.") });
 }
 
 function nameSideEntrance(request, side) {
@@ -68,6 +70,7 @@ function nameSideEntrance(request, side) {
 function onSide(api, side) {
   // Rule 2: `side` is a parameter, here and in nameSideEntrance, also inside a template.
   api.onObjectInteraction(`${side} gate`, { Enter: ({ player }) => player.sendMessage("In.") });
+  api.onCustomEvent("ascendia:entrances", (request) => nameSideEntrance(request, side));
 }
 
 module.exports = { registerLookalikes, registerWing, nameSideEntrance, onSide };
