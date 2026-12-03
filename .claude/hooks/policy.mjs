@@ -218,12 +218,13 @@ export function gewijzigdeBestanden(root, opts = {}) {
             .filter((f) => !filter || filter(f))
             .forEach((f) => set.add(f));
     const ref = hoofdRef(root);
+    // --no-renames: a renamed file counts under its old name too, or a protected file could be moved away unseen (R0-006).
     try {
-        if (ref) add(git(root, ["diff", "--name-only", `${ref}...HEAD`]));
+        if (ref) add(git(root, ["diff", "--name-only", "--no-renames", `${ref}...HEAD`]));
     } catch {}
     if (opts.ongecommit) {
         try {
-            add(git(root, ["diff", "--name-only", "HEAD"]));
+            add(git(root, ["diff", "--name-only", "--no-renames", "HEAD"]));
         } catch {}
         try {
             add(git(root, ["ls-files", "--others", "--exclude-standard"]), (f) => !matchAny(f, LOOPTIJD));

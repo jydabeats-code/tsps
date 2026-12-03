@@ -20,7 +20,7 @@ Voer een taak van de Ascendia-roadmap uit: taak $ARGUMENTS, of de volgende als e
 1. Werk de stappen van de kaart in volgorde af. Leg vóór elke stap die iets verandert (op GitHub, op een server, in het ontwerp of de regels) in twee zinnen uit wat je gaat doen, en wacht op akkoord.
 2. Een stap met 'Jij:' doet de eigenaar. Zeg precies wat hij moet doen en wacht tot hij zegt dat het gedaan is. Betaal, teken of beslis nooit voor hem.
 3. Wijzigingen in de repository gaan via een branch `eigenaar/<korte-naam>`, een pull request en een merge na akkoord (stap 5).
-4. Vink af met `node scripts/ascendia/status.mjs klaar <id>` als alle stappen gedaan zijn; de hook vraagt de eigenaar om akkoord.
+4. Als alle stappen gedaan zijn, vraag de eigenaar af te vinken met `node scripts/ascendia/status.mjs klaar <id>`. Dat doet hij zelf; de shell-wacht weigert het jou.
 
 ## 2a. De branch eindigt op `a`: schrijf de speckaart
 
@@ -61,8 +61,8 @@ Voer een taak van de Ascendia-roadmap uit: taak $ARGUMENTS, of de volgende als e
    - de stappen van 'Controle in het spel' met wat je zag, en de bestandsnamen van de screenshots;
    - wat de reviewer meldde en wat je ermee deed;
    - wat je in `notes/ascendia/findings.md` hebt gezet.
-6. Sluit af met `Ready to test: http://localhost:<PORT> (<branch>)` en wat de eigenaar zelf moet spelen. Vraag of hij akkoord is met mergen.
-7. Wacht tot `gh pr checks <nummer>` groen is en de eigenaar akkoord geeft. Merge dan met `gh pr merge <nummer> --squash --delete-branch`; de hook vraagt het nog een keer. Ga terug naar `main` met `git switch main` en `git pull`.
+6. Sluit af met `Ready to test: http://localhost:<PORT> (<branch>)` en wat de eigenaar zelf moet spelen. Als hij akkoord is, merget hij zelf.
+7. Wacht tot `gh pr checks <nummer>` groen is. Mergen doet de eigenaar zelf, op GitHub met 'Squash and merge'; de shell-wacht weigert het jou. Wacht tot hij zegt dat het gedaan is. Ga dan terug naar `main` met `git switch main` en `git pull`.
 8. Zeg tot slot: "Typ `/clear` en `/ascendia-task` voor de volgende taak."
 
 ## Stop en vraag

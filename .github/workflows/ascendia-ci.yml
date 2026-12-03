@@ -2,16 +2,20 @@ name: Ascendia CI
 
 # Draait op elke pull request naar de hoofdbranch. Maak deze check verplicht in de branch-bescherming.
 # De workflows van TSPS zelf draaien alleen in hun eigen repository; dit is de onze.
-# De installatiestap is afgeleid uit de documentatie van TSPS; de taak 'ci' in release 0 maakt hem passend.
+# Het oordeel komt alleen van scripts/ascendia/verify.mjs --ci.
+# Op een push naar de hoofdbranch installeert hij alleen de afhankelijkheden: GitHub deelt een cache
+# alleen vanaf de hoofdbranch met pull requests, dus zo staat de cache klaar voor elke nieuwe pull request.
 on:
     pull_request:
+        branches: [main]
+    push:
         branches: [main]
 
 permissions:
     contents: read
 
 concurrency:
-    group: ascendia-ci-${{ github.event.pull_request.number }}
+    group: ascendia-ci-${{ github.event.pull_request.number || github.ref }}
     cancel-in-progress: true
 
 jobs:
@@ -24,14 +28,28 @@ jobs:
         steps:
             - uses: actions/checkout@v4
               with:
+                  # De hele geschiedenis voor de vergelijking met de hoofdbranch, zonder de inhoud van oude bestanden.
                   fetch-depth: 0
+                  filter: blob:none
             - uses: actions/setup-node@v4
               with:
                   node-version: 24
             - run: corepack enable
             - name: Paden en namen
+              if: github.event_name == 'pull_request'
               run: node scripts/ascendia/verify.mjs --ci --alleen-paden
+            - name: Cache van de afhankelijkheden
+              uses: actions/cache@v4
+              with:
+                  # De downloadcache van Yarn 4 en die van npm (voor de Yarn-versie uit 'npm run setup').
+                  path: |
+                      ~/.yarn/berry/cache
+                      ~/.npm
+                  key: ascendia-deps-${{ runner.os }}-${{ hashFiles('yarn.lock', 'server/yarn.lock', 'client/yarn.lock') }}
+                  restore-keys: |
+                      ascendia-deps-${{ runner.os }}-
             - name: Afhankelijkheden
               run: npm run setup
             - name: Build, tests en controles
+              if: github.event_name == 'pull_request'
               run: node scripts/ascendia/verify.mjs --ci
