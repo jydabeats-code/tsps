@@ -1,7 +1,8 @@
 // Run after `yarn build`: node --test tests/ascendia-core-plugin.test.cjs
 // R0-007: Ascendia.plugin.js is the one entry point and its register only attaches; world.json
 // turns Ascendia on; core/README.md describes how parts attach; other parts reach the core through
-// custom events, not requires; the core keeps nothing per player.
+// custom events, not requires. R0-008: what the core keeps per player, it keeps only in named,
+// saved attributes (server/AGENTS.md, rule 14).
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -103,8 +104,23 @@ test("the core requires only its own files and Node's", () => {
   }
 });
 
-test("the core keeps nothing per player", () => {
+test("the core keeps per-player data only in named attributes, each saved with a start value", () => {
+  const ATTRIBUTE_KEY = /^ascendia-[a-z0-9]+(-[a-z0-9]+)*:[a-z0-9]+(-[a-z0-9]+)*$/;
+  const declaredIn = new Map();
   for (const { name, source } of coreSources()) {
-    assert.doesNotMatch(source, /persistAttribute|setAttribute/, `${name} stores player data`);
+    const constants = [...source.matchAll(/const ([A-Z][A-Z_]*_ATTRIBUTE) = "([^"]*)"/g)];
+    for (const [, constant, key] of constants) {
+      assert.match(key, ATTRIBUTE_KEY, `${name}: ${constant} is kebab-case and namespaced ascendia-<part>:`);
+      assert.ok(!declaredIn.has(key), `${key} is declared once, not in both ${declaredIn.get(key)} and ${name}`);
+      declaredIn.set(key, name);
+      assert.match(source, new RegExp(`persistAttribute\\(${constant}, [^)]+\\)`), `${name}: ${constant} is saved with a start value`);
+    }
+    const declared = new Set(constants.map(([, constant]) => constant));
+    for (const [, argument] of source.matchAll(/persistAttribute\(([^,)]*)/g)) {
+      assert.ok(declared.has(argument.trim()), `${name}: persistAttribute(${argument}) saves a *_ATTRIBUTE constant declared in the file`);
+    }
+    assert.doesNotMatch(source, /\b(?:set|get)Attribute\(\s*["'`]/, `${name}: an attribute key is typed in place, not in its constant`);
+    assert.equal((source.match(/["'`]ascendia-[a-z0-9-]*:/g) ?? []).length, constants.length, `${name}: an Ascendia attribute key appears outside its constant`);
+    if (/\bsetAttribute\(/.test(source)) assert.ok(constants.length > 0, `${name} sets player attributes but declares none to save`);
   }
 });
