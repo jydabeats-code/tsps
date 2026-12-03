@@ -1,5 +1,5 @@
 // PreToolUse-hook voor Bash en PowerShell.
-// 1. Weigert commando's die nooit de bedoeling zijn (force-push, mergen, regels omzeilen).
+// 1. Weigert commando's die nooit de bedoeling zijn (force-push, mergen, afvinken, geheimen, regels omzeilen).
 // 2. Weigert schrijven via de shell naar een bestand dat de taak niet mag wijzigen (>, >>, tee, cp, mv, Set-Content).
 // 3. Poort: 'git push' en 'gh pr create' gaan alleen door als scripts/ascendia/verify.mjs --push groen is.
 // Dit vangt vergissingen, het is geen waterdichte grens. De laatste grens is CI en de review van de eigenaar.
@@ -31,11 +31,20 @@ const vast = [
     [/\bgit\b[^|;&\n]*\bpush\b[^|;&\n]*(--force\b|--force-with-lease\b|--force-if-includes\b|\s-f\b|\s\+\S)/, "Force-push is niet toegestaan."],
     [/\bgit\b[^|;&\n]*\bpush\b[^|;&\n]*[\s:](main|master)(\s|$)/, "Pushen naar de hoofdbranch is niet toegestaan. Push de taak-branch en open een pull request."],
     [/\bgh\s+pr\s+review\b/, "Een eigen pull request goedkeuren heeft geen zin; de eigenaar beslist."],
-    [/\bgh\s+api\b[^|;&\n]*\/(merge|reviews)\b/, "Mergen gaat alleen met 'gh pr merge', zodat de eigenaar akkoord kan geven."],
+    [/\bgh\s+api\b[^|;&\n]*\/(merge|reviews)\b/, "Mergen doet de eigenaar zelf, op GitHub met 'Squash and merge'."],
+    // Mergen en afvinken doet de eigenaar zelf. Een vraag om akkoord bereikt hem niet in elke modus van Claude Code (R0-006).
+    [/\bgh\s+pr\s+merge\b/, "Mergen doet de eigenaar zelf, op GitHub met 'Squash and merge'. Vraag het hem en wacht tot hij zegt dat het gedaan is."],
+    [/status\.mjs["']?\s+klaar\b/, "Afvinken doet de eigenaar zelf, met 'node scripts/ascendia/status.mjs klaar <id>'. Vraag het hem."],
+    // Geheimen en saves: ook via de shell nooit. De deny-regels in .claude/settings.json gelden alleen voor Read en Edit (R0-006).
+    [
+        /(?:^|[\s"'`=:;|&(<>/\\])\.env(?:\.(?!example\b)[\w.-]+)?(?=$|[\s"'`;|&)<>/\\])/,
+        "Dit commando noemt een .env-bestand. Geheimen raakt Claude Code nooit aan, ook niet via de shell.",
+    ],
+    [/server[/\\]+data[/\\]+saves(?:[/\\]|\b)/i, "Dit commando noemt server/data/saves/. Spelersgegevens raakt Claude Code nooit aan, ook niet via de shell."],
     [/--no-verify\b/, "Controles overslaan met --no-verify is niet toegestaan."],
     [/\bASCENDIA_BRANCH\b/, "Deze variabele is alleen voor CI."],
     [/\bCLAUDE_CODE_STOP_HOOK_BLOCK_CAP\b/, "De instellingen van de hooks zijn van de eigenaar."],
-    [/ascendia-afgevinkt/, "Afvinken gaat alleen met 'status.mjs klaar', zodat de eigenaar akkoord kan geven."],
+    [/ascendia-afgevinkt/, "Afvinken doet de eigenaar zelf, met 'status.mjs klaar'."],
     [/ascendia-verify\.json/, "Het geheugen van verify.mjs is niet om te bewerken."],
     [/\bgit\b[^|;&\n]*\b(update-ref|filter-branch|replace)\b/, "Dit git-commando herschrijft geschiedenis of verwijzingen; dat doet de eigenaar."],
     [/\bgit\b[^|;&\n]*\bconfig\b[^|;&\n]*\b(core\.hooksPath|core\.excludesFile|alias\.)/, "Git-instellingen wijzigen die controles kunnen omzeilen, is niet toegestaan."],
@@ -48,30 +57,66 @@ if (!isAscendiaRepo(root)) process.exit(0);
 
 // 2. Schrijven via de shell
 const ontquote = (s) => s.replace(/^["']|["']$/g, "");
+// Git Bash schrijft C:\x als /c/x. path.resolve begrijpt dat op Windows niet, en zo'n pad viel buiten elke beoordeling (R0-006).
+const naarPad = (s) => {
+    const m = process.platform === "win32" ? /^\/([a-zA-Z])(\/.*)?$/.exec(s) : null;
+    return m ? `${m[1]}:${m[2] || "/"}` : s;
+};
+// Een 'cd' in het commando verandert de map waarvan een relatief pad afhangt (R0-006).
+// Is die map niet te bepalen ($VAR, ~, -, popd, cd zonder map), dan telt elk pad vanaf alle drie de mogelijke mappen.
+const cds = [
+    ...[...cmd.matchAll(/(?:^|[;&|(\n]\s*)(?:cd|pushd|Set-Location|sl)\s+("[^"]+"|'[^']+'|[^\s;&|()]+)/gi)].map((m) => ({
+        index: m.index,
+        map: ontquote(m[1]),
+    })),
+    ...[...cmd.matchAll(/(?:^|[;&|(\n]\s*)(?:(?:cd|pushd|Set-Location|sl)\s*(?=$|[;&|)\n])|popd\b|Pop-Location\b)/gi)].map((m) => ({
+        index: m.index,
+        map: "~",
+    })),
+].sort((a, b) => a.index - b.index);
+function mappen(index) {
+    let map = cwd;
+    let onzeker = false;
+    for (const c of cds) {
+        if (c.index >= index) break;
+        if (/^[$~%-]/.test(c.map)) onzeker = true;
+        else map = path.resolve(map, naarPad(c.map));
+    }
+    return onzeker ? [map, cwd, root] : [map];
+}
 const doelen = [];
-for (const m of cmd.matchAll(/(?:^|[^<>&0-9])>{1,2}\s*(?!&)("[^"]+"|'[^']+'|[^\s;&|<>()]+)/g)) doelen.push(m[1]);
-for (const m of cmd.matchAll(/\btee\b((?:\s+-[a-z]+)*)\s+("[^"]+"|'[^']+'|[^\s;&|<>()]+)/g)) doelen.push(m[2]);
-for (const m of cmd.matchAll(/\b(?:Set-Content|Add-Content|Out-File)\b(?:\s+-(?:Path|FilePath|LiteralPath))?\s+("[^"]+"|'[^']+'|[^\s;&|<>()]+)/gi)) doelen.push(m[1]);
-for (const m of cmd.matchAll(/(?:^|[\s;&|(])(?:cp|mv|install|rsync)\s+[^;&|\n]*?\s("[^"]+"|'[^']+'|[^\s;&|<>()]+)\s*(?=$|[;&|)\n])/g)) doelen.push(m[1]);
-for (const m of cmd.matchAll(/\bsed\s+(?:-[a-zA-Z]*i[a-zA-Z]*|--in-place)\b[^;&|\n]*?\s("[^"]+"|'[^']+'|[^\s;&|<>()']+)\s*(?=$|[;&|)\n])/g)) doelen.push(m[1]);
+const voegToe = (ruw, index) => doelen.push({ ruw, index });
+for (const m of cmd.matchAll(/(?:^|[^<>&0-9])>{1,2}\s*(?!&)("[^"]+"|'[^']+'|[^\s;&|<>()]+)/g)) voegToe(m[1], m.index);
+for (const m of cmd.matchAll(/\btee\b((?:\s+-[a-z]+)*)\s+("[^"]+"|'[^']+'|[^\s;&|<>()]+)/g)) voegToe(m[2], m.index);
+for (const m of cmd.matchAll(/\b(?:Set-Content|Add-Content|Out-File)\b(?:\s+-(?:Path|FilePath|LiteralPath))?\s+("[^"]+"|'[^']+'|[^\s;&|<>()]+)/gi)) {
+    voegToe(m[1], m.index);
+}
+for (const m of cmd.matchAll(/(?:^|[\s;&|(])(?:cp|mv|install|rsync|Copy-Item)\s+[^;&|\n]*?\s("[^"]+"|'[^']+'|[^\s;&|<>()]+)\s*(?=$|[;&|)\n])/gi)) {
+    voegToe(m[1], m.index);
+}
+for (const m of cmd.matchAll(/\bsed\s+(?:-[a-zA-Z]*i[a-zA-Z]*|--in-place)\b[^;&|\n]*?\s("[^"]+"|'[^']+'|[^\s;&|<>()']+)\s*(?=$|[;&|)\n])/g)) {
+    voegToe(m[1], m.index);
+}
+// Bij verplaatsen of hernoemen verdwijnt de bron: die telt ook als gewijzigd (R0-006).
+for (const m of cmd.matchAll(/(?:^|[\s;&|(])(?:git\s+mv|mv|Move-Item|Rename-Item)\s+([^;&|\n]+)/gi)) {
+    for (const a of m[1].matchAll(/"[^"]+"|'[^']+'|[^\s<>()]+/g)) if (!a[0].startsWith("-")) voegToe(a[0], m.index);
+}
 const ctx = loadContext(root, { modus: "bewerken" });
-for (const ruw of doelen) {
+let teVragen = null;
+for (const { ruw, index } of doelen) {
     const doel = ontquote(ruw);
     if (!doel || doel.startsWith("$") || doel.startsWith("-") || /^\/dev\//.test(doel) || /^(NUL|\$null)$/i.test(doel)) continue;
-    const abs = path.resolve(cwd, doel);
-    let rel = path.relative(root, abs).split(path.sep).join("/");
-    if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) continue;
-    const r = beoordeel(rel, ctx);
-    if (!r.ok && r.vraag) vraag(r.reden);
-    if (!r.ok) weiger(`dit commando schrijft naar een bestand dat niet mag.\n${r.reden}`);
+    for (const map of mappen(index)) {
+        const abs = path.resolve(map, naarPad(doel));
+        const rel = path.relative(root, abs).split(path.sep).join("/");
+        if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) continue;
+        const r = beoordeel(rel, ctx);
+        // Eén weigering weegt zwaarder dan een vraag bij een ander bestand in hetzelfde commando.
+        if (!r.ok && !r.vraag) weiger(`dit commando schrijft naar een bestand dat niet mag.\n${r.reden}`);
+        if (!r.ok && !teVragen) teVragen = r.reden;
+    }
 }
-
-// Mergen en afvinken: altijd eerst het akkoord van de eigenaar.
-if (/\bgh\s+pr\s+merge\b/.test(cmd)) {
-    if (!/--squash\b/.test(cmd)) weiger("merge met 'gh pr merge <nummer> --squash', zodat de titel met de taak-id op main komt.");
-    vraag("Claude Code wil een pull request mergen. Heb je het resultaat gezien en gespeeld, en ben je akkoord?");
-}
-if (/status\.mjs["']?\s+klaar\b/.test(cmd)) vraag("Claude Code wil een taak afvinken. Akkoord?");
+if (teVragen) vraag(teVragen);
 
 // 3. Poort op push en pull request
 const isPush = /\bgit\b[^|;&\n]*\bpush\b/.test(cmd);

@@ -46,11 +46,13 @@ Je werkt in één sessie. Claude Code doet alle taken, ook de taken 'met jouw ak
 | Het plan van een taak | Claude Code wacht tot jij akkoord geeft voordat het bouwt |
 | Een bewerking van de controles, CI of de kern van TSPS | Alleen als de kaart het toestaat, en dan vraagt Claude Code per bewerking |
 | Een bewerking van het ontwerp, de roadmap, de kaarten of de regels zelf | Alleen op een branch `eigenaar/<naam>`, en dan per bewerking |
-| Een pull request mergen | Pas als de checks groen zijn en jij het gespeeld hebt |
-| Een taak afvinken | Bij taken met jouw akkoord en bij de poorten |
+| Een pull request mergen | Dat doe jij zelf op GitHub, met 'Squash and merge', als de checks groen zijn en jij het gespeeld hebt |
+| Een taak afvinken | Dat doe jij zelf, bij taken met jouw akkoord en bij de poorten |
 | Iets buiten de repository: GitHub-instellingen, een server, een betaling | Claude Code legt het voor; betalen en tekenen doe jij |
 
-Wat altijd geweigerd wordt, ook met akkoord: geheimen en saves lezen of wijzigen, force-push, rechtstreeks pushen naar `main`, en pushen of een pull request openen terwijl iets rood is.
+Een hook die om akkoord vraagt, bereikt je niet als de sessie in de automatische modus staat: dan keurt Claude Code de vraag zelf goed (R0-006). Daarom weigert de shell-wacht mergen en afvinken altijd; die doe jij zelf.
+
+Wat altijd geweigerd wordt, ook met akkoord: geheimen en saves lezen of wijzigen, ook via de shell; force-push; rechtstreeks pushen naar `main`; mergen en afvinken door Claude Code; en pushen of een pull request openen terwijl iets rood is.
 
 Wat alleen een mens kan, staat op de kaart met 'Jij:': spelen, kiezen, betalen, een jurist spreken, testers uitnodigen.
 
@@ -67,11 +69,13 @@ De vier hooks:
 | Hook | Wanneer | Wat hij doet |
 | --- | --- | --- |
 | Bewerk-wacht | Vóór elke bewerking van een bestand | Weigert een bestand dat deze taak of sessie niet mag wijzigen |
-| Shell-wacht | Vóór elk shell-commando | Weigert force-push en schrijven naar beschermde bestanden; vraagt jouw akkoord voor mergen en afvinken; laat `git push` en `gh pr create` pas door als `verify.mjs --push` groen is, en een pull request alleen met de taak-id in de titel |
+| Shell-wacht | Vóór elk shell-commando | Weigert force-push, mergen, afvinken, elk commando dat `.env` of de saves noemt, en schrijven, verplaatsen of hernoemen van beschermde bestanden; laat `git push` en `gh pr create` pas door als `verify.mjs --push` groen is, en een pull request alleen met de taak-id in de titel |
 | Stop-controle | Als Claude Code wil afronden | Loopt alle gewijzigde bestanden na, ook wat via een script veranderde, en draait `verify.mjs`. Is iets rood, dan stuurt hij Claude één keer terug met de reden. Een tweede stop laat hij door, zodat Claude jou iets kan vragen |
 | Opmaak | Na elke bewerking | Formatteert met Prettier, zodra Prettier lokaal geïnstalleerd is |
 
 'Ascendia paden' draait in de versie van `main`, niet in die van de pull request. Een pull request kan die controle dus niet zelf versoepelen.
+
+Een hernoemd of verplaatst bestand telt in elke controle onder zijn oude én zijn nieuwe naam.
 
 Geen van deze lagen maakt Claude Code foutloos. Ze maken fouten zichtbaar en klein, en ze voorkomen dat een fout ongemerkt op `main` komt. Ze zijn gemaakt tegen vergissingen, niet tegen kwade opzet: lees bij elke pull request de lijst met gewijzigde bestanden.
 
@@ -82,10 +86,10 @@ Geen van deze lagen maakt Claude Code foutloos. Ze maken fouten zichtbaar en kle
 | 1 | De kern van de server wordt niet gewijzigd buiten een kern-taak | Bewerk-wacht, poort op pushen, 'Ascendia paden' | Dag één |
 | 2 | Gegenereerde databestanden worden nooit met de hand bewerkt | Bewerk-wacht en `check-scope`, zodra `beschermd.json` gevuld is | R0-004 |
 | 3 | Het ontwerp, de roadmap en de kaarten wijzigen alleen op een branch `eigenaar/...`, met jouw akkoord | Bewerk-wacht, poort op pushen, 'Ascendia paden' | Dag één |
-| 4 | Geen toegang tot `.env` en de saves | Deny-regels | Dag één |
+| 4 | Geen toegang tot `.env` en de saves | Deny-regels; de shell-wacht weigert elk commando dat ze noemt | Dag één |
 | 5 | Een taak raakt alleen de bestanden op haar kaart | Bewerk-wacht en shell-wacht; Stop-controle en poort lopen alles na; 'Ascendia paden' met de regels van `main` | Dag één |
 | 6 | Niets gaat de deur uit met een kapotte build of een falende test | Stop-controle, poort op `git push` en `gh pr create`, 'Ascendia CI' | Paden en namen dag één; build en tests na R0-004 |
-| 7 | Niets gaat naar `main` zonder jou | Beschermde branch met verplichte checks; mergen vraagt jouw akkoord; de shell-wacht weigert force-push en pushen naar `main` | R0-002 |
+| 7 | Niets gaat naar `main` zonder jou | Beschermde branch met verplichte checks; mergen doe jij zelf op GitHub; de shell-wacht weigert force-push, pushen naar `main` en mergen | R0-002 |
 | 8 | Geen namen van de voorbeeldserver in code, data of spelerstekst | `check-lexicon`, met zelftest | Dag één |
 | 9 | Elk slot loopt via het register | `check-unlocks` | R0-011 |
 | 10 | Elke bonus loopt via de bonusfunctie | `check-bonus` | R0-013 |
@@ -115,11 +119,11 @@ Elke kaart noemt haar soort. De soort bepaalt de vaste punten die op elke kaart 
 
 ### Met jouw akkoord
 
-Claude Code doet deze stappen zelf en vraagt jouw akkoord vóór elke stap die iets verandert: op GitHub, op een server, in het ontwerp of de regels. Wat alleen een mens kan, zoals spelen, betalen of een jurist spreken, staat erbij met 'Jij:'. Claude Code vinkt af met `node scripts/ascendia/status.mjs klaar <id>`, na jouw akkoord.
+Claude Code doet deze stappen zelf en vraagt jouw akkoord vóór elke stap die iets verandert: op GitHub, op een server, in het ontwerp of de regels. Wat alleen een mens kan, zoals spelen, betalen of een jurist spreken, staat erbij met 'Jij:'. Afvinken doe jij, met `node scripts/ascendia/status.mjs klaar <id>`, als alle stappen gedaan zijn; Claude Code zegt wanneer.
 
 ### Poort
 
-De afsluiting van een release. Claude Code loopt de lijst na, draait de controles en zet alles klaar; jij speelt zelf en geeft akkoord. Pas daarna vinkt Claude Code af en begint de volgende release.
+De afsluiting van een release. Claude Code loopt de lijst na, draait de controles en zet alles klaar; jij speelt zelf en geeft akkoord. Pas daarna vink jij af en begint de volgende release.
 
 ### Verkenning
 
@@ -564,7 +568,7 @@ Kaarten: `docs/ascendia/tasks/R5.md`
 - **Bevindingen.** `notes/ascendia/findings.md` groeit. Loop het bij elke poort door en maak er taken van of streep ze weg.
 - **Een kaart of het ontwerp wijzigen.** Zeg Claude Code wat er moet veranderen. Het werkt op een branch `eigenaar/<naam>`, vraagt per bewerking jouw akkoord, en houdt `index.json` en de kaart gelijk.
 - **Een taak toevoegen.** Geef haar het volgende vrije nummer in haar release. Hernummer nooit: de ids staan in commits en pull requests.
-- **Afvinken.** Eigenaar-taken en poorten vink je af met `node scripts/ascendia/status.mjs klaar <id>`. Dat geldt voor de clone waarin je het doet.
+- **Afvinken.** Eigenaar-taken en poorten vink je af met `node scripts/ascendia/status.mjs klaar <id>`. Dat geldt voor de clone waarin je het doet. Claude Code mag dat niet; het zegt wanneer het kan.
 
 ## Wat deze roadmap niet kan
 
