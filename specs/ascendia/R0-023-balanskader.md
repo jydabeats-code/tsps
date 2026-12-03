@@ -577,6 +577,8 @@ Wel gebruikt de kaart vier namen uit het ontwerp die nog niet in `lexicon.json` 
 
 De tabellen rekenen met de eerste keuze van elke vraag.
 
+**Besluit van de eigenaar (3 december 2026):** keuze a bij alle twaalf vragen. De tabellen blijven zoals ze zijn. Waar een keuze 'voorlopig' heet (vraag 10), meet de taak die het bouwt het na.
+
 1. **Hoe telt een bonus van X%?**
    - a. Bovenop de basis: +1.000% is 11 keer zoveel. TSPS vermenigvuldigt de drop-kans met een factor; met deze keuze is die factor 1 + X ÷ 100. *(gebruikt)*
    - b. Inclusief de basis: 1.000% is 10 keer zoveel. Alles aan de top wordt dan ongeveer 10% trager.
