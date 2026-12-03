@@ -164,7 +164,8 @@
       ],
       "paden": [
         "server/plugins/ascendia/core/**",
-        "server/tests/ascendia-counters*.test.cjs"
+        "server/tests/ascendia-counters*.test.cjs",
+        "server/tests/ascendia-core-plugin.test.cjs"
       ],
       "spec": null,
       "specVan": null,
@@ -188,7 +189,8 @@
       ],
       "paden": [
         "server/plugins/ascendia/core/**",
-        "server/tests/ascendia-unlocks*.test.cjs"
+        "server/tests/ascendia-unlocks*.test.cjs",
+        "server/tests/ascendia-core-plugin.test.cjs"
       ],
       "spec": null,
       "specVan": null,
