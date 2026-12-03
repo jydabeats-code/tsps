@@ -3,22 +3,32 @@
 // Vier regels; elke melding noemt bestand, regel en wat er moet gebeuren.
 //   1. Elke sleutel in de ontwerpdata heeft naam, naam_en en beschrijving; elk klein slot naam,
 //      naam_en, tekst en tekst_en.
-//   2. Elke interactie die een plugin onder server/plugins/ascendia/ aansluit (een haak uit HAKEN),
-//      heeft een guard: de plugin noemt haar doel als ingang in ascendia:entrances, of de afhandeling
-//      vraagt ascendia:guard of ascendia:has-unlock (zelf, of via een functie van dezelfde plugin).
-//      Anders staat er direct boven de aanroep `// ascendia-open: <reden>`. De map core/ slaat deze
-//      regel over: dat is het slot zelf (de guards hangen aan dezelfde haken), en ::asc is alleen voor
-//      eigenaren en nooit op productie.
+//   2. Elke interactie die code onder server/plugins/ascendia/ aansluit (een haak uit HAKEN), heeft een
+//      guard: een ingang met een sleutel noemt haar doel, met elke optie die ze afhandelt; of de
+//      afhandeling vraagt ascendia:guard of ascendia:has-unlock (zelf, of via een functie die dat doet).
+//      Anders staat er op de regel zelf of in het commentaar direct erboven `// ascendia-open: <reden>`.
+//      De map core/ slaat deze regel over: dat is het slot zelf (de guards hangen aan dezelfde haken), en
+//      ::asc is alleen voor eigenaren en nooit op productie.
 //   3. Elke sleutel die code gebruikt, heeft een test in server/tests/ascendia-*.test.cjs met refuse,
-//      sealed, closed of locked in de titel, die de sleutel noemt (letterlijk of via een constante).
+//      sealed, closed of locked in de titel, die de sleutel noemt (letterlijk, of via een constante of
+//      een import van de test zelf) en die een bestand uit de map van die code laadt: zelf, of via een
+//      require van een bestand dat de test laadt.
 //   4. Code noemt geen sleutel die niet in de ontwerpdata staat (sleutels en kleine sloten). Code in
 //      dev/ mag ook een sleutel noemen uit een JSON-bestand onder dev/ met een lijst "sleutels".
-// Een sleutel 'gebruiken' is een tekst in de vorm van een sleutel (zoals raid.skyhold) op een
-// sleutelplek: na `key:`, in `.key = ...`, in `.keys.push(...)`, of in een constante waarvan de naam
-// op KEY of KEYS eindigt. Zo is een teller als boss.vexa geen sleutel, en ook een `key:` van TSPS
-// zonder punt niet (key: "cromperty" in een quest).
-// De controle leest de code zonder hem uit te voeren. Ze kijkt per object, NPC of item, niet per
-// optie: of elke optie van een bewaakt doel bewaakt hoort te zijn, blijft aan de reviewer.
+// Hoe de controle code leest, zonder haar uit te voeren:
+//   - Een naam volgt ze zoals JavaScript: naar een constante van het bestand zelf, of naar wat het
+//     bestand importeert (require of import). Een parameter, of een andere naam die ze niet kan volgen,
+//     wijst niets aan. `a.b` volgt ze alleen via een object-literal of een geïmporteerde module.
+//   - Een doel herkent ze aan zijn waarde ("Vexa's lair", ook uit een sjabloon als `${BOSS} lair`), niet
+//     aan de naam van een constante. Zo zijn twee bosses met elk een eigen GATE twee doelen.
+//   - Een bestand ziet de ingangen van zijn eigen map, van de mappen erboven (behalve de bovenste), van
+//     de mappen eronder en van de bestanden die die via require laden; niet die van een map ernaast.
+//   - Een sleutel 'gebruiken' is een tekst in de vorm van een sleutel (zoals raid.skyhold) op een
+//     sleutelplek: na `key:` (ook `{ key }`), in `.key = ...`, in `.keys.push(...)`, of in een constante
+//     waarvan de naam op KEY of KEYS eindigt, ook in een object, een lijst of een keuze (a ? b : c). Zo is
+//     een teller als boss.vexa geen sleutel, en een `key:` van TSPS zonder punt ook niet.
+//   Wat ze niet kan herleiden, telt niet als bewaakt: een haak op een object- of NPC-id (gebruik de vorm
+//   met de naam) en ingangen die met .map(...) uit een lijst gebouwd worden (schrijf ze los uit).
 //   node scripts/ascendia/checks/check-unlocks.mjs             controleer de repository
 //   node scripts/ascendia/checks/check-unlocks.mjs --zelftest  bewijs dat de controle werkt op fixtures/check-unlocks
 import fs from "node:fs";
@@ -39,7 +49,7 @@ const JSON_BESTAND = /\.json$/;
 const KERN = "core";
 /** De map waarvan de code ook sleutels uit haar eigen dev-data mag noemen. */
 const DEV = "dev";
-const WEIGERT = /refus|sealed|closed|locked/i;
+const WEIGERT = /\b(refus\w*|sealed|closed|locked)\b/i;
 const SLEUTELVORM = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/;
 const SLEUTELCONSTANTE = /(^|_)KEYS?$/;
 const GUARD_VRAGEN = ["ascendia:guard", "ascendia:has-unlock"];
@@ -48,41 +58,48 @@ const TEKSTEN = {
     sleutel: ["naam", "naam_en", "beschrijving"],
     "klein slot": ["naam", "naam_en", "tekst", "tekst_en"],
 };
+/** Een optie die de controle niet kan lezen: alleen een ingang zonder optie dekt haar. */
+const ONLEESBAAR = "?";
 
 /**
- * De haken van TSPS waarmee een plugin reageert op wat een speler doet (PluginTypes.ts). Per haak: de
- * soort ingang die haar kan dekken en welke argumenten haar doel zijn. Een haak zonder doel dekt alleen
- * een guard-vraag of de markering. `lijst`: elk doel in de lijst moet een ingang zijn; `eenVan`: één
- * doel volstaat. Haken die zelf een toets zijn (onBefore...Interaction, onCan...) staan er niet in.
+ * De haken van TSPS waarmee een onderdeel reageert op wat een speler doet (PluginTypes.ts). Per haak: de
+ * soort ingang die haar kan dekken, welke argumenten haar doel zijn, en welk argument de opties noemt.
+ * Een haak zonder doel dekt alleen een guard-vraag of de markering: zo ook de haken die de guards niet
+ * zien (een klik op een item op de grond; core/README.md › Guards) en de haken op een id, want een
+ * ingang noemt een naam (`naamVorm` is dan de haak die een naam neemt). Alleen de haken onCan... staan
+ * er niet in: die zeggen ja of nee, ze hangen geen inhoud aan een klik.
+ * `eenVan`: één bewaakt doel volstaat. Een doel dat een lijst is, is bewaakt als elk element het is.
  */
 const HAKEN = {
-    onObjectInteraction: { soort: "object", doel: [0] },
-    onObjectClick: { soort: "object", doel: [0] },
-    onObjectFirstClick: { soort: "object", doel: [0] },
-    onObjectSecondClick: { soort: "object", doel: [0] },
-    onObjectThirdClick: { soort: "object", doel: [0] },
-    onObjectFourthClick: { soort: "object", doel: [0] },
-    onObjectFifthClick: { soort: "object", doel: [0] },
+    onObjectInteraction: { soort: "object", doel: [0], acties: 1 },
+    onBeforeObjectInteraction: { soort: "object", doel: [] },
+    onObjectClick: { soort: "object", doel: [], naamVorm: "onObjectInteraction" },
+    onObjectFirstClick: { soort: "object", doel: [], naamVorm: "onObjectInteraction" },
+    onObjectSecondClick: { soort: "object", doel: [], naamVorm: "onObjectInteraction" },
+    onObjectThirdClick: { soort: "object", doel: [], naamVorm: "onObjectInteraction" },
+    onObjectFourthClick: { soort: "object", doel: [], naamVorm: "onObjectInteraction" },
+    onObjectFifthClick: { soort: "object", doel: [], naamVorm: "onObjectInteraction" },
     onSpellOnObject: { soort: "object", doel: [] },
-    onNpcInteraction: { soort: "npc", doel: [0] },
-    onNpcsInteraction: { soort: "npc", doel: [0], lijst: true },
+    onNpcInteraction: { soort: "npc", doel: [0], acties: 1 },
+    onNpcsInteraction: { soort: "npc", doel: [0], acties: 1 },
+    onBeforeNpcInteraction: { soort: "npc", doel: [] },
     onAnyNpcInteraction: { soort: "npc", doel: [] },
     onNpcAttackOption: { soort: "npc", doel: [] },
-    onNpcClick: { soort: "npc", doel: [0] },
-    onNpcFirstClick: { soort: "npc", doel: [0] },
-    onNpcSecondClick: { soort: "npc", doel: [0] },
-    onNpcThirdClick: { soort: "npc", doel: [0] },
-    onNpcFourthClick: { soort: "npc", doel: [0] },
-    registerNpcInteraction: { soort: "npc", doel: [0] },
+    onNpcClick: { soort: "npc", doel: [], naamVorm: "onNpcInteraction" },
+    onNpcFirstClick: { soort: "npc", doel: [], naamVorm: "onNpcInteraction" },
+    onNpcSecondClick: { soort: "npc", doel: [], naamVorm: "onNpcInteraction" },
+    onNpcThirdClick: { soort: "npc", doel: [], naamVorm: "onNpcInteraction" },
+    onNpcFourthClick: { soort: "npc", doel: [], naamVorm: "onNpcInteraction" },
+    registerNpcInteraction: { soort: "npc", doel: [], naamVorm: "onNpcInteraction" },
     onItemOnNpc: { soort: "npc", doel: [] },
     onSpellOnNpc: { soort: "npc", doel: [] },
-    onItemAction: { soort: "item", doel: [0] },
+    onItemAction: { soort: "item", doel: [0], acties: 1 },
     onItemFirstAction: { soort: "item", doel: [] },
     onItemOnObject: { soort: "item", doel: [0] },
     onItemOnItem: { soort: "item", doel: [0, 1], eenVan: true },
     onItemOnPlayer: { soort: "item", doel: [] },
     onItemOnGroundItem: { soort: "item", doel: [] },
-    onGroundItemClick: { soort: "item", doel: [0] },
+    onGroundItemClick: { soort: "item", doel: [] },
     onGroundItemPickup: { soort: "item", doel: [] },
     onSpellOnItem: { soort: "item", doel: [] },
     registerCommand: { soort: "command", doel: [0] },
@@ -106,6 +123,13 @@ const JS_WOORDEN = new Set(
 );
 const WOORDEN_VOOR_REGEX = new Set("return typeof case do else in of void yield await delete throw new instanceof".split(" "));
 const GEEN_FUNCTIE = new Set(["if", "for", "while", "switch", "catch", "function", "return", "with"]);
+/** Een naam of een ketting a.b.c die geen aanroep is en niet na een punt staat. */
+const KETTING = /(?<![\w$])(?<!\.\s*)([A-Za-z_$][\w$]*(?:\s*\.\s*[A-Za-z_$][\w$]*)*)(?![\w$])(?!\s*[(.])/g;
+/** Een naam die niet na een punt staat, met het lid erachter als er een is (a of a.b). */
+const NAAM_OF_LID = /(?<![\w$])(?<!\.\s*)([A-Za-z_$][\w$]*)(?:\s*\.\s*([A-Za-z_$][\w$]*))?/g;
+
+const inMap = (groep, map) => groep === map || groep.startsWith(`${map}/`);
+const mapVan = (groep) => (groep ? `${PLUGINS}/${groep}/` : `${PLUGINS}/`);
 
 // ---------------------------------------------------------------- de code lezen
 
@@ -285,15 +309,21 @@ function delen(m, a, b) {
     return uit.filter(([x, y]) => y > x);
 }
 
-/** De eerste dubbele punt tussen a en b buiten haakjes, of -1. */
-function dubbelePunt(m, a, b) {
-    let diepte = 0;
-    for (let j = a; j < b; j++) {
-        if ("([{".includes(m[j])) diepte++;
-        else if (")]}".includes(m[j])) diepte--;
-        else if (m[j] === ":" && diepte === 0) return j;
-    }
-    return -1;
+/** Het bestand dat pad (zonder of met extensie, of als map met index.js) is, of null. */
+function vindPad(perRel, pad) {
+    for (const k of [pad, `${pad}.js`, `${pad}.cjs`, `${pad}.mjs`, `${pad}/index.js`]) if (perRel.has(k)) return k;
+    return null;
+}
+
+/** Zoekt het bestand op dat een relatieve require of import van f noemt; null voor iets anders. */
+function maakVind(perRel) {
+    const cache = new Map();
+    return (f, spec) => {
+        if (typeof spec !== "string" || !/^\.\.?(\/|$)/.test(spec)) return null;
+        const sleutel = `${path.posix.dirname(f.rel)}|${spec}`;
+        if (!cache.has(sleutel)) cache.set(sleutel, vindPad(perRel, path.posix.normalize(path.posix.join(path.posix.dirname(f.rel), spec))));
+        return cache.get(sleutel);
+    };
 }
 
 function leesCode(basis, rel, inPlugin) {
@@ -311,11 +341,27 @@ function leesCode(basis, rel, inPlugin) {
         }
         return lo + 1;
     };
-    const deel = rel.slice(PLUGINS.length + 1);
-    const groep = !inPlugin ? null : deel.includes("/") ? deel.split("/")[0] : "";
-    const f = { rel, src, m, lijn, groep, regels: src.split("\n"), constanten: new Map(), functies: [] };
+    const map = path.posix.dirname(rel.slice(PLUGINS.length + 1));
+    const groep = !inPlugin ? null : map === "." ? "" : map;
+    const f = {
+        rel, src, m, lijn, groep,
+        regels: src.split("\n"),
+        constanten: new Map(),
+        functies: [],
+        /** naam -> wat require of import erachter noemt: de module als geheel. */
+        aliassen: new Map(),
+        /** naam -> { spec, naam }: één ding uit een module. */
+        imports: new Map(),
+        /** Alles wat het bestand via require of import laadt. */
+        specs: [],
+        exportWaarde: null,
+        exportToewijzingen: new Map(),
+        cache: new Map(),
+    };
     zoekConstanten(f);
     zoekFuncties(f);
+    zoekImports(f);
+    zoekExports(f);
     return f;
 }
 
@@ -357,76 +403,378 @@ function zoekFuncties(f) {
     }
 }
 
+/** De tekst tussen het aanhalingsteken op q en het volgende, of null. */
+function tekstOp(f, q) {
+    const k = f.m.indexOf(f.m[q], q + 1);
+    return k < 0 ? null : f.src.slice(q + 1, k);
+}
+
+/**
+ * Wat het bestand importeert: `const X = require(...)` en `import X from` (de module als geheel),
+ * `const { A, B: C } = require(...)`, `const Y = require(...).A` en `import { A as C } from` (één ding),
+ * en `const { A } = X` als X zelf een module is.
+ */
+function zoekImports(f) {
+    const { m } = f;
+    for (const hit of m.matchAll(/(?<![\w$.])(?:require\s*\(|import\s*\(|from|import)\s*(["'`])/g)) {
+        const spec = tekstOp(f, hit.index + hit[0].length - 1);
+        if (spec !== null) f.specs.push(spec);
+    }
+    for (const hit of m.matchAll(/(?<![\w$.])(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*require\s*\(\s*(["'`])/g)) {
+        const q = hit.index + hit[0].length - 1;
+        const spec = tekstOp(f, q);
+        if (spec === null) continue;
+        const na = volgende(m, sluit(m, m.lastIndexOf("(", q)) + 1);
+        const lid = /^\.\s*([A-Za-z_$][\w$]*)/.exec(m.slice(na, na + 80));
+        if (lid) f.imports.set(hit[1], { spec, naam: lid[1] });
+        else f.aliassen.set(hit[1], spec);
+    }
+    for (const hit of m.matchAll(/(?<![\w$.])(?:const|let|var)\s*\{/g)) {
+        const open = hit.index + hit[0].length - 1;
+        const dicht = sluit(m, open);
+        const is = volgende(m, dicht + 1);
+        if (m[is] !== "=" || "=>".includes(m[is + 1])) continue;
+        const r = volgende(m, is + 1);
+        let spec = null;
+        const req = /^require\s*\(\s*(["'`])/.exec(m.slice(r, r + 40));
+        if (req) spec = tekstOp(f, r + req[0].length - 1);
+        else {
+            const alias = /^([A-Za-z_$][\w$]*)\s*(?:;|,|\n|$)/.exec(m.slice(r, r + 80));
+            if (alias && f.aliassen.has(alias[1])) spec = f.aliassen.get(alias[1]);
+        }
+        if (spec === null) continue;
+        for (const [a, b] of delen(m, open + 1, dicht)) {
+            const h = /^([A-Za-z_$][\w$]*)\s*(?::\s*([A-Za-z_$][\w$]*))?\s*(?:=[^]*)?$/.exec(m.slice(a, b));
+            if (h) f.imports.set(h[2] ?? h[1], { spec, naam: h[1] });
+        }
+    }
+    for (const hit of m.matchAll(/(?<![\w$.])import\s+([^;"'`]*?)\s*from\s*(["'`])/g)) {
+        const spec = tekstOp(f, hit.index + hit[0].length - 1);
+        if (spec === null) continue;
+        const zin = hit[1];
+        const geheel = /\*\s*as\s+([A-Za-z_$][\w$]*)/.exec(zin) ?? /^([A-Za-z_$][\w$]*)/.exec(zin);
+        if (geheel) f.aliassen.set(geheel[1], spec);
+        const los = /\{([^}]*)\}/.exec(zin);
+        if (!los) continue;
+        for (const deel of los[1].split(",")) {
+            const h = /^\s*([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*$/.exec(deel);
+            if (h) f.imports.set(h[2] ?? h[1], { spec, naam: h[1] });
+        }
+    }
+}
+
+/** Wat het bestand uitvoert: `module.exports = ...` en `exports.X = ...`. */
+function zoekExports(f) {
+    const { m } = f;
+    for (const hit of m.matchAll(/(?<![\w$.])module\s*\.\s*exports\s*=(?![=>])/g)) {
+        const s = hit.index + hit[0].length;
+        f.exportWaarde = trim(m, s, eindVanUitdrukking(m, s));
+    }
+    for (const hit of m.matchAll(/(?<![\w$.])(?:module\s*\.\s*)?exports\s*\.\s*([A-Za-z_$][\w$]*)\s*=(?![=>])/g)) {
+        const s = hit.index + hit[0].length;
+        f.exportToewijzingen.set(hit[1], trim(m, s, eindVanUitdrukking(m, s)));
+    }
+}
+
 // ---------------------------------------------------------------- uitdrukkingen en hun waarden
 
-/** Wat er tussen s en e staat: een tekst, een getal, een naam, een lijst, een functie, of iets anders. */
+/** De delen van een sjabloon `...${x}...` tussen s en e: teksten en [begin, einde] van elke ${}, of null. */
+function sjabloonDelen(f, s, e) {
+    const uit = [];
+    const tekst = (a, b) => f.src.slice(a, b).replace(/\\(.)/g, "$1");
+    let begin = s + 1;
+    for (let j = s + 1; j < e; j++) {
+        if (f.m[j] === "`") {
+            uit.push(tekst(begin, j));
+            return j === e - 1 ? uit : null;
+        }
+        if (f.m[j] === "$" && f.m[j + 1] === "{") {
+            uit.push(tekst(begin, j));
+            const k = sluit(f.m, j + 1);
+            uit.push([j + 2, k]);
+            j = k;
+            begin = k + 1;
+        }
+    }
+    return null;
+}
+
+/** Wat er tussen s en e staat: een tekst, sjabloon, getal, naam, lijst, object, functie, of iets anders. */
 function uitdrukking(f, s, e) {
     [s, e] = trim(f.m, s, e);
     const m = f.m.slice(s, e);
     const basis = { f, s, e };
     const q = m[0];
-    if ((q === '"' || q === "'" || q === "`") && m.length >= 2 && m.indexOf(q, 1) === m.length - 1 && !m.includes("${")) {
+    if ((q === '"' || q === "'") && m.length >= 2 && m.indexOf(q, 1) === m.length - 1) {
         return { ...basis, soort: "tekst", waarde: f.src.slice(s + 1, e - 1), idx: s };
+    }
+    if (q === "`") {
+        const stukken = sjabloonDelen(f, s, e);
+        if (stukken?.length === 1) return { ...basis, soort: "tekst", waarde: stukken[0], idx: s };
+        if (stukken) return { ...basis, soort: "sjabloon", stukken };
     }
     if (/^-?(0x[\da-f]+|\d[\d_]*(\.\d+)?)$/i.test(m)) return { ...basis, soort: "getal", waarde: Number(m.replace(/_/g, "")), idx: s };
     if (m.startsWith("...")) return { ...basis, soort: "spreid", binnen: uitdrukking(f, s + 3, e) };
     if (q === "[" && sluit(f.m, s) === e - 1) {
         return { ...basis, soort: "lijst", items: delen(f.m, s + 1, e - 1).map(([a, b]) => uitdrukking(f, a, b)) };
     }
+    if (q === "{" && sluit(f.m, s) === e - 1) return { ...basis, soort: "object" };
     if (/^(async\b|function\b)/.test(m) || /^[A-Za-z_$][\w$]*\s*=>/.test(m)) return { ...basis, soort: "functie" };
     if (q === "(" && f.m.startsWith("=>", volgende(f.m, sluit(f.m, s) + 1))) return { ...basis, soort: "functie" };
-    if (/^[A-Za-z_$][\w$]*(\s*\.\s*[A-Za-z_$][\w$]*)*$/.test(m)) return { ...basis, soort: "naam", naam: m.split(".").pop().trim() };
+    if (q === "(" && sluit(f.m, s) === e - 1) return uitdrukking(f, s + 1, e - 1);
+    const bevries = /^Object\s*\.\s*freeze\s*\(/.exec(m);
+    if (bevries && sluit(f.m, s + bevries[0].length - 1) === e - 1) return uitdrukking(f, s + bevries[0].length, e - 1);
+    if (/^[A-Za-z_$][\w$]*(\s*\.\s*[A-Za-z_$][\w$]*)*$/.test(m)) {
+        const ketting = m.split(".").map((deel) => deel.trim());
+        if (!JS_WOORDEN.has(ketting[0])) return { ...basis, soort: "naam", ketting };
+    }
     return { ...basis, soort: "anders" };
 }
 
-/** De constanten met deze naam: eerst in het eigen bestand, anders in de andere bestanden van de plugin. */
-function definities(f, naam, ctx) {
-    const eigen = f.constanten.get(naam);
-    if (eigen) return eigen;
-    if (f.groep === null) return [];
-    return (ctx.groepen.get(f.groep) ?? []).flatMap((g) => g.constanten.get(naam) ?? []);
+/**
+ * De eigenschappen van het object-literal dat op `open` begint, in volgorde: { naam, waarde: [begin,
+ * einde], vorm }. Vorm is waarde (a: x), kort ({ a }), methode (a() {}), spreid (...x) of onbekend; een
+ * berekende naam ([X]: ...) wordt gevolgd, anders is de naam ONLEESBAAR.
+ */
+function eigenschappen(f, open, ctx) {
+    const sleutel = `eigenschappen:${open}`;
+    if (f.cache.has(sleutel)) return f.cache.get(sleutel);
+    const uit = [];
+    f.cache.set(sleutel, uit);
+    for (const [a, b] of delen(f.m, open + 1, sluit(f.m, open))) {
+        if (f.m.startsWith("...", a)) {
+            uit.push({ naam: ONLEESBAAR, waarde: [a + 3, b], vorm: "spreid" });
+            continue;
+        }
+        const c = f.m[a];
+        let naam;
+        let eind;
+        if (c === '"' || c === "'" || c === "`") {
+            eind = f.m.indexOf(c, a + 1) + 1;
+            if (eind <= 0) continue;
+            naam = f.src.slice(a + 1, eind - 1);
+        } else if (c === "[") {
+            eind = sluit(f.m, a) + 1;
+            const w = waarden(uitdrukking(f, a + 1, eind - 1), ctx);
+            naam = w.length === 1 ? String(w[0].waarde) : ONLEESBAAR;
+        } else {
+            const hit = /^(?:(?:async|get|set|static)\s+(?=[\w$*]))?\*?\s*([A-Za-z_$][\w$]*|\d+)/.exec(f.m.slice(a, b));
+            if (!hit) {
+                uit.push({ naam: ONLEESBAAR, waarde: [a, b], vorm: "onbekend" });
+                continue;
+            }
+            naam = hit[1];
+            eind = a + hit[0].length;
+        }
+        const na = volgende(f.m, eind);
+        if (f.m[na] === ":") uit.push({ naam, waarde: trim(f.m, na + 1, b), vorm: "waarde" });
+        else if (f.m[na] === "(") uit.push({ naam, waarde: [a, b], vorm: "methode" });
+        else uit.push({ naam, waarde: [a, eind], vorm: "kort" });
+    }
+    return uit;
 }
 
-/** De teksten en getallen waar een uitdrukking op uitkomt, elk met de plek waar ze staan. */
-function waarden(node, ctx, gezien = new Set()) {
-    if (node.soort === "tekst" || node.soort === "getal") return [node];
-    if (node.soort === "lijst") return node.items.flatMap((n) => waarden(n, ctx, gezien));
-    if (node.soort === "spreid") return waarden(node.binnen, ctx, gezien);
-    if (node.soort !== "naam") return [];
-    return definities(node.f, node.naam, ctx).flatMap((d) => {
-        const plek = `${d.f.rel}:${d.s}`;
-        if (gezien.has(plek)) return [];
-        gezien.add(plek);
-        return waarden(uitdrukking(d.f, d.s, d.e), ctx, gezien);
-    });
-}
-
-/** De namen in een stuk code (gemaskeerd), ook die van methodes en aanroepen. */
-const namenIn = (m) => (m.match(/[A-Za-z_$][\w$]*/g) ?? []).filter((n) => !JS_WOORDEN.has(n));
+/** De laatste eigenschap met deze naam (zoals in JavaScript), of undefined. */
+const eigenschap = (f, open, naam, ctx) => eigenschappen(f, open, ctx).filter((p) => p.naam === naam).pop();
 
 /**
- * Waaraan een doel te herkennen is: de namen erin (zonder objecten en aanroepen) en de waarden waar
- * het op uitkomt. `diep` volgt ook de constanten erin, voor knoppen: SCREEN << 16 hoort bij SCREEN.
+ * De uitdrukkingen waar een naam of ketting op uitkomt, gevolgd zoals JavaScript dat doet: een constante
+ * van het bestand, een import, een eigenschap van een object-literal of van een module. Wat niet te volgen
+ * is (een parameter, een aanroep), geeft niets.
  */
-function kenmerken(f, s, e, ctx, diep, gezien = new Set()) {
+function ontleed(node, ctx, gezien = new Set()) {
+    if (node.soort !== "naam") return [node];
+    const [kop, ...rest] = node.ketting;
+    let nu = beginVan(node.f, kop, ctx, gezien);
+    for (const naam of rest) nu = nu.flatMap((n) => lidVan(n, naam, ctx, gezien));
+    return nu;
+}
+
+function beginVan(f, naam, ctx, gezien) {
+    if (f.aliassen.has(naam)) {
+        const doel = ctx.vind(f, f.aliassen.get(naam));
+        return doel ? [{ f, s: 0, e: 0, soort: "module", doel }] : [];
+    }
+    const defs = f.constanten.get(naam);
+    if (defs) {
+        return defs.flatMap((d) => {
+            const plek = `${d.f.rel}:${d.s}`;
+            if (gezien.has(plek)) return [];
+            gezien.add(plek);
+            return ontleed(uitdrukking(d.f, d.s, d.e), ctx, gezien);
+        });
+    }
+    const imp = f.imports.get(naam);
+    const doel = imp && ctx.vind(f, imp.spec);
+    return doel ? exportVan(ctx, doel, imp.naam, gezien) : [];
+}
+
+function lidVan(n, naam, ctx, gezien) {
+    if (n.soort === "module") return exportVan(ctx, n.doel, naam, gezien);
+    if (n.soort !== "object") return [];
+    const p = eigenschap(n.f, n.s, naam, ctx);
+    if (!p) return [];
+    if (p.vorm === "methode") return [{ f: n.f, s: p.waarde[0], e: p.waarde[1], soort: "functie" }];
+    return ontleed(uitdrukking(n.f, ...p.waarde), ctx, gezien);
+}
+
+/** Wat module doel uitvoert onder naam. */
+function exportVan(ctx, doel, naam, gezien) {
+    const plek = `export:${doel}#${naam}`;
+    if (gezien.has(plek)) return [];
+    gezien.add(plek);
+    const t = ctx.perRel.get(doel);
+    if (!t) return [];
+    const toewijzing = t.exportToewijzingen.get(naam);
+    if (toewijzing) return ontleed(uitdrukking(t, ...toewijzing), ctx, gezien);
+    if (t.exportWaarde) {
+        const uit = ontleed(uitdrukking(t, ...t.exportWaarde), ctx, gezien).flatMap((n) => lidVan(n, naam, ctx, gezien));
+        if (uit.length) return uit;
+    }
+    return beginVan(t, naam, ctx, gezien);
+}
+
+/** De naam waaronder module t zelf kent wat ze onder naam uitvoert ({ a: b } voert b uit als a). */
+function lokaleNaam(t, naam, ctx) {
+    if (!t.exportWaarde) return naam;
+    const node = uitdrukking(t, ...t.exportWaarde);
+    if (node.soort !== "object") return naam;
+    const p = eigenschap(t, node.s, naam, ctx);
+    if (p?.vorm !== "waarde") return naam;
+    const w = uitdrukking(t, ...p.waarde);
+    return w.soort === "naam" && w.ketting.length === 1 ? w.ketting[0] : naam;
+}
+
+/** Waar een naam van f gedeclareerd is (dezelfde plek voor elk bestand dat haar importeert), of null. */
+function herkomst(f, naam, ctx, diep = 0) {
+    if (diep > 8) return null;
+    if (f.aliassen.has(naam)) return `module:${ctx.vind(f, f.aliassen.get(naam)) ?? f.aliassen.get(naam)}`;
+    const defs = f.constanten.get(naam);
+    if (defs) return `${f.rel}:${defs[0].s}`;
+    const fn = f.functies.find((x) => x.naam === naam);
+    if (fn) return `${f.rel}:${fn.s}`;
+    const imp = f.imports.get(naam);
+    if (!imp) return null;
+    const doel = ctx.vind(f, imp.spec);
+    const t = doel && ctx.perRel.get(doel);
+    return (t && herkomst(t, lokaleNaam(t, imp.naam, ctx), ctx, diep + 1)) ?? `import:${doel ?? imp.spec}#${imp.naam}`;
+}
+
+/**
+ * De teksten en getallen waar een uitdrukking op uitkomt, elk met de plek waar ze staan. Een sjabloon
+ * wordt ingevuld als elk ${} één waarde heeft. `ruim` (voor sleutelplekken en de lichamen van tests)
+ * kijkt ook in objecten, aanroepen en keuzes: elke tekst erin en elke naam of ketting die te volgen is.
+ */
+function waarden(node, ctx, gezien = new Set(), ruim = false) {
+    switch (node.soort) {
+        case "tekst":
+        case "getal":
+            return [node];
+        case "lijst":
+            return node.items.flatMap((n) => waarden(n, ctx, gezien, ruim));
+        case "spreid":
+            return waarden(node.binnen, ctx, gezien, ruim);
+        case "naam":
+            return ontleed(node, ctx, gezien).flatMap((n) => waarden(n, ctx, gezien, ruim));
+        case "functie":
+        case "module":
+            return [];
+        case "sjabloon": {
+            let tekst = "";
+            for (const stuk of node.stukken) {
+                if (typeof stuk === "string") {
+                    tekst += stuk;
+                    continue;
+                }
+                const w = waarden(uitdrukking(node.f, ...stuk), ctx, new Set(gezien));
+                if (w.length !== 1) {
+                    tekst = null;
+                    break;
+                }
+                tekst += String(w[0].waarde);
+            }
+            if (tekst !== null) return [{ f: node.f, s: node.s, e: node.e, soort: "tekst", waarde: tekst, idx: node.s }];
+            break;
+        }
+    }
+    if (!ruim) return [];
+    const { f, s, e } = node;
+    const uit = tekstenIn(f, s, e);
+    for (const hit of f.m.slice(s, e).matchAll(KETTING)) {
+        const ketting = hit[1].split(".").map((deel) => deel.trim());
+        if (JS_WOORDEN.has(ketting[0])) continue;
+        const i = s + hit.index;
+        if (ketting.length === 1) {
+            let j = i - 1;
+            while (j >= s && /\s/.test(f.m[j])) j--;
+            const voor = j >= s ? f.m[j] : "";
+            if ((voor === "{" || voor === ",") && f.m[volgende(f.m, i + hit[1].length)] === ":") continue;
+        }
+        uit.push(...waarden({ f, s: i, e: i + hit[1].length, soort: "naam", ketting }, ctx, gezien, true));
+    }
+    return uit;
+}
+
+/** De teksten in een stuk code, uit de aanhalingstekens die het masker liet staan. */
+function tekstenIn(f, s, e) {
+    const uit = [];
+    for (let j = s; j < e; j++) {
+        const q = f.m[j];
+        if (q !== '"' && q !== "'" && q !== "`") continue;
+        const k = f.m.indexOf(q, j + 1);
+        if (k < 0 || k >= e) break;
+        uit.push({ f, s: j, e: k + 1, soort: "tekst", waarde: f.src.slice(j + 1, k), idx: j });
+        j = k;
+    }
+    return uit;
+}
+
+/**
+ * Waaraan een doel te herkennen is: de waarden waar het op uitkomt (een naam als "Vexa's lair", een
+ * getal). Is het niet te herleiden, dan de tekst van de uitdrukking met de plek waar elke naam erin
+ * gedeclareerd is (dus niet die van een ander bestand met dezelfde naam). Staat er een naam in die
+ * nergens gedeclareerd is (een parameter, ook in een sjabloon), dan wijst het niets aan.
+ */
+function kenmerken(f, s, e, ctx) {
+    const node = uitdrukking(f, s, e);
+    if (node.soort === "functie") return new Set();
+    const w = waarden(node, ctx);
+    if (w.length) return new Set(w.map((x) => `waarde:${x.waarde}`));
+    const plekken = [];
+    // De $ van ${ in een sjabloon is geen naam.
+    for (const [, naam] of f.m.slice(node.s, node.e).replace(/\$\{/g, " {").matchAll(NAAM_OF_LID)) {
+        if (JS_WOORDEN.has(naam)) continue;
+        const plek = herkomst(f, naam, ctx);
+        if (!plek) return new Set();
+        plekken.push(plek);
+    }
+    return new Set([`tekst:${f.src.slice(node.s, node.e).replace(/\s+/g, "")}|${plekken.join(",")}`]);
+}
+
+/** Het scherm van een knop: X in `X << 16`, ook via een constante, of een knop-id als getal. */
+function schermKenmerken(f, s, e, ctx, gezien = new Set()) {
     const uit = new Set();
     const node = uitdrukking(f, s, e);
     if (node.soort === "functie") return uit;
-    for (const w of waarden(node, ctx)) uit.add(`waarde:${w.waarde}`);
-    const m = f.m.slice(node.s, node.e);
-    for (const hit of m.matchAll(/(?<![\w$])([A-Za-z_$][\w$]*)(?!\s*[.(\w$])/g)) {
-        if (JS_WOORDEN.has(hit[1])) continue;
-        uit.add(`naam:${hit[1]}`);
-        if (!diep) continue;
-        for (const d of definities(f, hit[1], ctx)) {
-            const plek = `${d.f.rel}:${d.s}`;
-            if (gezien.has(plek)) continue;
-            gezien.add(plek);
-            for (const k of kenmerken(d.f, d.s, d.e, ctx, true, gezien)) uit.add(k);
-        }
+    if (node.soort === "getal") return new Set([`waarde:${node.waarde >>> 16}`]);
+    if (node.soort === "naam") {
+        for (const n of ontleed(node, ctx, gezien)) for (const k of schermKenmerken(n.f, n.s, n.e, ctx, gezien)) uit.add(k);
+        return uit;
     }
-    if (diep) for (const hit of m.matchAll(/(?<![\w$.])(\d+)(?![\w$.])/g)) uit.add(`waarde:${Number(hit[1])}`);
+    const m = f.m.slice(node.s, node.e);
+    for (const hit of m.matchAll(/([A-Za-z_$][\w$]*(?:\s*\.\s*[A-Za-z_$][\w$]*)*|\d+)\s*<<\s*16(?![\w$])/g)) {
+        if (/^\d+$/.test(hit[1])) uit.add(`waarde:${Number(hit[1])}`);
+        else for (const k of kenmerken(f, node.s + hit.index, node.s + hit.index + hit[1].length, ctx)) uit.add(k);
+    }
     return uit;
+}
+
+/** De elementen van een doel: de items als het een lijst is (ook via een constante of een spreiding), anders het doel zelf. */
+function elementen(f, a, b, ctx) {
+    const node = uitdrukking(f, a, b);
+    const lijsten = ontleed(node, ctx).filter((n) => n.soort === "lijst");
+    if (!lijsten.length) return [node];
+    return lijsten.flatMap((n) => n.items).flatMap((it) => (it.soort === "spreid" ? elementen(it.f, it.binnen.s, it.binnen.e, ctx) : [it]));
 }
 
 // ---------------------------------------------------------------- regel 1: de teksten in de ontwerpdata
@@ -478,29 +826,45 @@ function regel1(basis, fouten) {
 
 // ---------------------------------------------------------------- regel 2: geen interactie zonder guard
 
-/** De namen van de functies en constanten van een plugin die de guard of het register vragen. */
+/**
+ * Per bestand: de namen van zijn functies en constanten die de guard of het register vragen, zelf of via
+ * een andere zo'n naam die het bestand kent.
+ */
 function guardNamen(code, ctx) {
-    const namen = new Set();
+    const gs = new Map(code.map((f) => [f.rel, new Set()]));
     for (const f of code) {
         for (const [naam, defs] of f.constanten) {
-            if (defs.some((d) => GUARD_VRAGEN.includes(waarden(uitdrukking(d.f, d.s, d.e), ctx)[0]?.waarde))) namen.add(naam);
+            if (defs.some((d) => waarden(uitdrukking(d.f, d.s, d.e), ctx).some((w) => GUARD_VRAGEN.includes(w.waarde)))) gs.get(f.rel).add(naam);
         }
     }
-    const functies = code.flatMap((f) => f.functies);
     let groei = true;
     while (groei) {
         groei = false;
-        for (const fn of functies) {
-            if (namen.has(fn.naam) || !vraagtGuard(fn.f, fn.s, fn.e, namen)) continue;
-            namen.add(fn.naam);
-            groei = true;
+        for (const f of code) {
+            const eigen = gs.get(f.rel);
+            for (const fn of f.functies) {
+                if (eigen.has(fn.naam) || !vraagtGuard(f, fn.s, fn.e, gs, ctx)) continue;
+                eigen.add(fn.naam);
+                groei = true;
+            }
         }
     }
-    return namen;
+    return gs;
 }
 
-/** Vraagt de code tussen s en e de guard of het register, direct of via een van namen? */
-function vraagtGuard(f, s, e, namen) {
+/** Is naam (uit module spec van f) daar een guard-naam? */
+function guardIn(f, spec, naam, gs, ctx) {
+    const doel = ctx.vind(f, spec);
+    const t = doel && ctx.perRel.get(doel);
+    return Boolean(t && gs.get(doel)?.has(lokaleNaam(t, naam, ctx)));
+}
+
+/**
+ * Vraagt de code tussen s en e de guard of het register: met de tekst zelf, met een eigen guard-naam,
+ * met een geïmporteerde, of met een lid van een geïmporteerde module (Gate.mayEnter). Een lid van iets
+ * anders (bank.open) telt niet, ook niet als het bestand zelf een bewaakte open heeft.
+ */
+function vraagtGuard(f, s, e, gs, ctx) {
     const stuk = f.src.slice(s, e);
     for (const vraag of GUARD_VRAGEN) {
         for (let k = stuk.indexOf(vraag); k >= 1; k = stuk.indexOf(vraag, k + 1)) {
@@ -508,27 +872,91 @@ function vraagtGuard(f, s, e, namen) {
             if (`"'\``.includes(f.m[s + k - 1])) return true;
         }
     }
-    return namenIn(f.m.slice(s, e)).some((naam) => namen.has(naam));
+    const eigen = gs.get(f.rel) ?? new Set();
+    for (const [, naam, lid] of f.m.slice(s, e).matchAll(NAAM_OF_LID)) {
+        if (lid !== undefined && f.aliassen.has(naam)) {
+            if (guardIn(f, f.aliassen.get(naam), lid, gs, ctx)) return true;
+            continue;
+        }
+        if (eigen.has(naam)) return true;
+        const imp = f.imports.get(naam);
+        if (imp && guardIn(f, imp.spec, imp.naam, gs, ctx)) return true;
+    }
+    return false;
 }
 
-/** Per soort ingang: de kenmerken van de doelen die de plugin in ascendia:entrances noemt. */
-function ingangen(code, ctx) {
-    const uit = Object.fromEntries(Object.keys(VELD).map((soort) => [soort, new Set()]));
-    for (const f of code) {
-        for (const hit of f.m.matchAll(/(?<![\w$.])kind\s*:/g)) {
-            const s = hit.index + hit[0].length;
-            const soort = uitdrukking(f, s, eindVanUitdrukking(f.m, s));
-            if (soort.soort !== "tekst" || !VELD[soort.waarde]) continue;
-            const open = omhullend(f.m, hit.index);
-            if (open < 0) continue;
-            for (const [a, b] of delen(f.m, open + 1, sluit(f.m, open))) {
-                const dp = dubbelePunt(f.m, a, b);
-                if (f.m.slice(a, dp < 0 ? b : dp).trim() !== VELD[soort.waarde]) continue;
-                for (const k of kenmerken(f, dp < 0 ? a : dp + 1, b, ctx, soort.waarde === "screen")) uit[soort.waarde].add(k);
-            }
+/**
+ * De ingangen die een bestand noemt, elk met haar soort, de kenmerken van haar doel en haar optie (klein
+ * geschreven; null: elke optie). Alleen een object met kind, een doel en een key telt.
+ */
+function ingangenVan(f, ctx) {
+    const uit = [];
+    for (const hit of f.m.matchAll(/(?<![\w$.])kind\s*:/g)) {
+        const s = hit.index + hit[0].length;
+        const w = waarden(uitdrukking(f, s, eindVanUitdrukking(f.m, s)), ctx);
+        const soort = w.length === 1 ? w[0].waarde : null;
+        if (!VELD[soort]) continue;
+        const open = omhullend(f.m, hit.index);
+        if (open < 0) continue;
+        const velden = new Map(eigenschappen(f, open, ctx).filter((p) => p.naam !== ONLEESBAAR).map((p) => [p.naam, p.waarde]));
+        const doel = velden.get(VELD[soort]);
+        if (!doel || !velden.has("key")) continue;
+        let optie = null;
+        if (velden.has("option")) {
+            const o = waarden(uitdrukking(f, ...velden.get("option")), ctx);
+            optie = o.length === 1 && typeof o[0].waarde === "string" ? o[0].waarde.toLowerCase() : ONLEESBAAR;
         }
+        uit.push({ soort, kenmerken: kenmerken(f, ...doel, ctx), optie });
     }
     return uit;
+}
+
+/** Alle bestanden die start laden via relatieve requires en imports, start zelf inbegrepen. */
+function sluiting(start, ctx) {
+    const gezien = new Map(start.map((f) => [f.rel, f]));
+    const rij = [...start];
+    while (rij.length) {
+        const f = rij.pop();
+        for (const spec of f.specs) {
+            const doel = ctx.vind(f, spec);
+            if (!doel || gezien.has(doel)) continue;
+            gezien.set(doel, ctx.perRel.get(doel));
+            rij.push(ctx.perRel.get(doel));
+        }
+    }
+    return [...gezien.values()];
+}
+
+/**
+ * De bestanden waarvan de ingangen een map dekken: de map zelf, de mappen erboven (behalve de bovenste),
+ * de mappen eronder, en wat die bestanden via require laden. Niet een map ernaast.
+ */
+function zicht(groep, ctx) {
+    const start = ctx.code.filter(
+        (f) => f.groep === groep || (groep !== "" && inMap(f.groep, groep)) || (f.groep !== "" && inMap(groep, f.groep)),
+    );
+    return sluiting(start, ctx);
+}
+
+/** De opties van een object met afhandelingen, klein geschreven; een spreiding wordt gevolgd. */
+function optieNamen(n, ctx, gezien) {
+    const uit = [];
+    for (const p of eigenschappen(n.f, n.s, ctx)) {
+        if (p.vorm === "spreid") {
+            const bron = ontleed(uitdrukking(n.f, ...p.waarde), ctx, gezien).filter((x) => x.soort === "object");
+            if (!bron.length) uit.push(ONLEESBAAR);
+            for (const b of bron) uit.push(...optieNamen(b, ctx, gezien));
+        } else uit.push(p.naam === ONLEESBAAR ? ONLEESBAAR : p.naam.toLowerCase());
+    }
+    return uit;
+}
+
+/** De opties die een haak afhandelt, of [null] als ze niet te lezen zijn: dan moet een ingang elke optie dekken. */
+function opties(f, def, args, ctx) {
+    if (def.acties === undefined || !args[def.acties]) return [null];
+    const objecten = ontleed(uitdrukking(f, ...args[def.acties]), ctx).filter((n) => n.soort === "object");
+    const namen = objecten.flatMap((n) => optieNamen(n, ctx, new Set()));
+    return namen.length ? [...new Set(namen)] : [null];
 }
 
 function heeftMarkering(f, lijn) {
@@ -539,23 +967,32 @@ function heeftMarkering(f, lijn) {
     return false;
 }
 
+const beschrijfOptie = (o) => (o === null ? "elke optie" : o === ONLEESBAAR ? "een optie die de controle niet kan lezen" : `de optie '${o}'`);
+
+/** Dekken de ingangen die het bestand ziet deze haak? Geeft ook de opties die geen ingang hebben. */
 function gedekt(f, def, args, ctx, ing) {
-    if (!def.soort || !def.doel.length) return false;
-    const bekend = ing[def.soort];
-    const raakt = (k) => [...k].some((x) => bekend.has(x));
+    if (!def.soort || !def.doel.length) return { ok: false, missen: [] };
+    const lijst = ing[def.soort];
+    const nodig = opties(f, def, args, ctx);
+    const kenmerk = def.soort === "screen" ? schermKenmerken : kenmerken;
+    const missen = new Set();
+    const dekt = (en, o) => en.optie === null || (o !== null && o !== ONLEESBAAR && en.optie === o);
+    const doelGedekt = ([a, b]) =>
+        elementen(f, a, b, ctx).every((el) => {
+            const k = kenmerk(el.f, el.s, el.e, ctx);
+            const passend = lijst.filter((en) => [...en.kenmerken].some((x) => k.has(x)));
+            if (!passend.length) return false;
+            const open = nodig.filter((o) => !passend.some((en) => dekt(en, o)));
+            open.forEach((o) => missen.add(beschrijfOptie(o)));
+            return !open.length;
+        });
     const doelen = def.doel.map((i) => args[i]).filter(Boolean);
-    if (!doelen.length) return false;
-    if (def.lijst) {
-        const node = uitdrukking(f, ...doelen[0]);
-        if (node.soort === "lijst") return node.items.length > 0 && node.items.every((it) => raakt(kenmerken(f, it.s, it.e, ctx, false)));
-        const w = waarden(node, ctx);
-        return w.length > 0 && w.every((x) => bekend.has(`waarde:${x.waarde}`));
-    }
-    const ok = doelen.map(([a, b]) => raakt(kenmerken(f, a, b, ctx, def.soort === "screen")));
-    return def.eenVan ? ok.some(Boolean) : ok.every(Boolean);
+    if (!doelen.length) return { ok: false, missen: [] };
+    const ok = def.eenVan ? doelen.some(doelGedekt) : doelen.every(doelGedekt);
+    return { ok, missen: [...missen] };
 }
 
-function regel2(f, ctx, namen, ing, fouten, tel) {
+function regel2(f, ctx, gs, ing, fouten, tel) {
     for (const hit of f.m.matchAll(HAAK)) {
         const haak = hit[1];
         const def = HAKEN[haak];
@@ -563,17 +1000,23 @@ function regel2(f, ctx, namen, ing, fouten, tel) {
         const dicht = sluit(f.m, open);
         const lijn = f.lijn(hit.index + hit[0].indexOf(haak));
         tel.haken++;
-        if (heeftMarkering(f, lijn) || vraagtGuard(f, open, dicht, namen)) continue;
+        if (heeftMarkering(f, lijn) || vraagtGuard(f, open, dicht, gs, ctx)) continue;
         const args = delen(f.m, open + 1, dicht);
-        if (gedekt(f, def, args, ctx, ing)) continue;
+        const { ok, missen } = gedekt(f, def, args, ctx, ing);
+        if (ok) continue;
         const eerste = args[0] && uitdrukking(f, ...args[0]);
         const doel = eerste && eerste.soort !== "functie" ? f.src.slice(eerste.s, eerste.e).replace(/\s+/g, " ").slice(0, 60) : "...";
-        const ingang = def.soort && def.doel.length ? `Noem het doel als ingang (kind "${def.soort}") in ascendia:entrances, vraag ` : "Vraag ";
+        const zonder = missen.length ? ` (geen ingang voor ${opsom(missen)})` : "";
+        const ingang = def.naamVorm
+            ? `Een ingang noemt een naam, geen id: gebruik ${def.naamVorm}(name, ...) en noem die naam als ingang (kind "${def.soort}", met key) in ascendia:entrances, vraag `
+            : def.soort && def.doel.length
+              ? `Noem het doel met elke optie als ingang (kind "${def.soort}", met key) in ascendia:entrances, vraag `
+              : "Vraag ";
         fouten.push({
             regel: 2,
             plek: `${f.rel}:${lijn}`,
             wat:
-                `${haak}(${doel}) sluit een interactie aan zonder guard. ${ingang}ascendia:guard in de afhandeling, ` +
+                `${haak}(${doel}) sluit een interactie aan zonder guard${zonder}. ${ingang}ascendia:guard in de afhandeling, ` +
                 "of zet direct erboven // ascendia-open: <reden> als ze bewust voor iedereen open is.",
         });
     }
@@ -585,7 +1028,7 @@ function regel2(f, ctx, namen, ing, fouten, tel) {
 function sleutelplekken(f, ctx) {
     const uit = [];
     const neem = (node) => {
-        for (const w of waarden(node, ctx)) if (typeof w.waarde === "string" && SLEUTELVORM.test(w.waarde)) uit.push(w);
+        for (const w of waarden(node, ctx, new Set(), true)) if (typeof w.waarde === "string" && SLEUTELVORM.test(w.waarde)) uit.push(w);
     };
     const na = (re) => {
         for (const hit of f.m.matchAll(re)) {
@@ -595,6 +1038,7 @@ function sleutelplekken(f, ctx) {
     };
     na(/(?<![\w$.])key\s*:(?!:)/g);
     na(/\.\s*key\s*=(?![=>])/g);
+    for (const hit of f.m.matchAll(/(?<=[{,]\s*)key(?=\s*[,}])/g)) neem({ f, s: hit.index, e: hit.index + 3, soort: "naam", ketting: ["key"] });
     for (const hit of f.m.matchAll(/\.\s*keys\s*\.\s*push\s*\(/g)) {
         const open = hit.index + hit[0].length - 1;
         for (const [a, b] of delen(f.m, open + 1, sluit(f.m, open))) neem(uitdrukking(f, a, b));
@@ -605,34 +1049,55 @@ function sleutelplekken(f, ctx) {
     return uit;
 }
 
-/** De teksten in een stuk code, uit de aanhalingstekens die het masker liet staan. */
-function tekstenIn(f, s, e) {
-    const uit = [];
-    for (let j = s; j < e; j++) {
-        const q = f.m[j];
-        if (q !== '"' && q !== "'" && q !== "`") continue;
-        const k = f.m.indexOf(q, j + 1);
-        if (k < 0 || k > e) break;
-        uit.push(f.src.slice(j + 1, k));
-        j = k;
+/**
+ * De mappen (onder plugins/ascendia/) waaruit een test code laadt: van elk bestand dat een tekst met
+ * plugins/ascendia/<pad> noemt (een map: elk bestand eronder), en van wat die bestanden via require laden.
+ */
+function geladenMappen(f, basis, ctx) {
+    const mappen = new Set();
+    const geladen = [];
+    for (const t of tekstenIn(f, 0, f.m.length)) {
+        for (const hit of t.waarde.matchAll(/plugins\/ascendia\/([\w.-]+(?:\/[\w.-]+)*)/g)) {
+            const rest = path.posix.normalize(hit[1]);
+            const pad = `${PLUGINS}/${rest}`;
+            const bestand = vindPad(ctx.perRel, pad);
+            if (bestand) {
+                geladen.push(ctx.perRel.get(bestand));
+                continue;
+            }
+            const abs = path.join(basis, pad);
+            if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
+                geladen.push(...ctx.code.filter((c) => c.rel.startsWith(`${pad}/`)));
+                continue;
+            }
+            const map = /\.[^/]*$/.test(rest) ? path.posix.dirname(rest) : rest;
+            mappen.add(map === "." ? "" : map);
+        }
     }
-    return uit;
+    for (const g of sluiting(geladen, ctx)) mappen.add(g.groep);
+    return mappen;
 }
 
-/** Elke sleutel die een test noemt waarvan de titel zegt dat er geweigerd wordt. */
+/**
+ * Per sleutel: de mappen waarvan een test code laadt, met een titel die zegt dat er geweigerd wordt, en
+ * die de sleutel noemt. De test noemt een sleutel letterlijk, of via een naam die hij zelf declareert of
+ * importeert.
+ */
 function getestSleutels(basis, ctx) {
-    const uit = new Set();
+    const uit = new Map();
     for (const rel of bestanden(basis, TESTS, TEST_NAAM)) {
         const f = leesCode(basis, rel, false);
+        const mappen = geladenMappen(f, basis, ctx);
+        if (!mappen.size) continue;
         for (const hit of f.m.matchAll(/(?<![\w$.])(?:test|it)\s*\(/g)) {
             const open = hit.index + hit[0].length - 1;
             const dicht = sluit(f.m, open);
             const args = delen(f.m, open + 1, dicht);
             if (!args.length || !WEIGERT.test(f.src.slice(...args[0]))) continue;
-            const s = args[0][1];
-            for (const t of tekstenIn(f, s, dicht)) uit.add(t);
-            for (const naam of namenIn(f.m.slice(s, dicht))) {
-                for (const d of f.constanten.get(naam) ?? []) for (const w of waarden(uitdrukking(d.f, d.s, d.e), ctx)) uit.add(w.waarde);
+            const lichaam = { f, s: args[0][1], e: dicht, soort: "anders" };
+            for (const w of waarden(lichaam, ctx, new Set(), true)) {
+                if (!uit.has(w.waarde)) uit.set(w.waarde, new Set());
+                for (const map of mappen) uit.get(w.waarde).add(map);
             }
         }
     }
@@ -657,15 +1122,18 @@ function scan(basis) {
     const tel = { haken: 0, sleutels: 0 };
     const ontwerp = regel1(basis, fouten);
     const code = [...bestanden(basis, PLUGINS, CODE)].map((rel) => leesCode(basis, rel, true));
+    const perRel = new Map(code.map((f) => [f.rel, f]));
+    const ctx = { code, perRel, vind: maakVind(perRel) };
+    const gs = guardNamen(code, ctx);
+    const ingangenPer = new Map(code.map((f) => [f.rel, ingangenVan(f, ctx)]));
     const groepen = new Map();
     for (const f of code) groepen.set(f.groep, [...(groepen.get(f.groep) ?? []), f]);
-    const ctx = { groepen };
 
     for (const [groep, deel] of groepen) {
-        if (groep === KERN) continue;
-        const namen = guardNamen(deel, ctx);
-        const ing = ingangen(deel, ctx);
-        for (const f of deel) regel2(f, ctx, namen, ing, fouten, tel);
+        if (inMap(groep, KERN)) continue;
+        const ing = Object.fromEntries(Object.keys(VELD).map((soort) => [soort, []]));
+        for (const z of zicht(groep, ctx)) for (const i of ingangenPer.get(z.rel)) ing[i.soort].push(i);
+        for (const f of deel) regel2(f, ctx, gs, ing, fouten, tel);
     }
 
     if (ontwerp) {
@@ -680,31 +1148,33 @@ function scan(basis) {
         for (const w of plekken) {
             tel.sleutels++;
             const plek = `${w.f.rel}:${w.f.lijn(w.idx)}`;
-            if (!ontwerp.ids.has(w.waarde) && !(w.f.groep === DEV && dev.has(w.waarde))) {
-                const uitDev = dev.has(w.waarde)
+            if (!ontwerp.ids.has(w.waarde) && !(inMap(w.f.groep, DEV) && dev.has(w.waarde))) {
+                const waarom = dev.has(w.waarde)
                     ? `komt uit de dev-data en mag alleen in ${PLUGINS}/${DEV}/. `
                     : "staat niet in unlocks.json (sleutels en kleine sloten). ";
                 fouten.push({
                     regel: 4,
                     plek,
-                    wat: `sleutel "${w.waarde}" ${uitDev}Gebruik een sleutel uit de ontwerpdata, of stel een nieuwe voor in de speckaart.`,
+                    wat: `sleutel "${w.waarde}" ${waarom}Gebruik een sleutel uit de ontwerpdata, of stel een nieuwe voor in de speckaart.`,
                 });
                 continue;
             }
-            if (getest.has(w.waarde) || gemeld.has(w.waarde)) continue;
-            gemeld.add(w.waarde);
+            const bewezen = getest.get(w.waarde)?.has(w.f.groep) ?? false;
+            if (bewezen || gemeld.has(`${w.waarde} ${w.f.groep}`)) continue;
+            gemeld.add(`${w.waarde} ${w.f.groep}`);
             fouten.push({
                 regel: 3,
                 plek,
                 wat:
-                    `sleutel "${w.waarde}" heeft geen test die bewijst dat de ingang zonder sleutel weigert. ` +
-                    `Schrijf in ${TESTS}/ascendia-<onderdeel>.test.cjs een test met refuse, sealed, closed of locked in de titel die deze sleutel noemt.`,
+                    `sleutel "${w.waarde}" heeft geen test die bewijst dat de ingang van ${mapVan(w.f.groep)} zonder sleutel weigert. ` +
+                    `Schrijf in ${TESTS}/ascendia-<onderdeel>.test.cjs een test met refuse, sealed, closed of locked in de titel, ` +
+                    `die deze sleutel noemt en een bestand uit ${mapVan(w.f.groep)} laadt (zelf, of via een require van het bestand dat de test laadt).`,
             });
         }
     }
 
     const volgorde = (p) => p.plek.replace(/:(\d+)$/, (_, n) => `:${n.padStart(6, "0")}`);
-    fouten.sort((a, b) => volgorde(a).localeCompare(volgorde(b)));
+    fouten.sort((a, b) => volgorde(a).localeCompare(volgorde(b)) || a.regel - b.regel);
     return { fouten, tel, ontwerp };
 }
 
@@ -721,9 +1191,13 @@ if (process.argv.includes("--zelftest")) {
         if (!fout.some((f) => f.regel === regel)) problemen.push(`regel ${regel} gaat niet af op het foute voorbeeld`);
     }
     const sleutel = (f) => `${f.regel} ${f.plek}`;
-    const gevonden = new Set(fout.map(sleutel));
+    const gevonden = new Map(fout.map((f) => [sleutel(f), f]));
     const gewenst = new Set(verwacht.map(sleutel));
-    for (const v of verwacht) if (!gevonden.has(sleutel(v))) problemen.push(`gemist: regel ${v.regel} op ${v.plek}`);
+    for (const v of verwacht) {
+        const f = gevonden.get(sleutel(v));
+        if (!f) problemen.push(`gemist: regel ${v.regel} op ${v.plek}`);
+        else if (v.bevat && !f.wat.includes(v.bevat)) problemen.push(`de melding op ${v.plek} zegt niet "${v.bevat}": ${f.wat}`);
+    }
     for (const f of fout) if (!gewenst.has(sleutel(f))) problemen.push(`onverwacht: regel ${f.regel}: ${tekst(f)}`);
     if (fout.some((f) => !/^[^:]+:\d+: \S/.test(tekst(f)))) problemen.push("een melding noemt geen bestand en regel");
     if (problemen.length) {

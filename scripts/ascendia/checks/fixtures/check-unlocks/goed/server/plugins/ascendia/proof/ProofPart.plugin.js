@@ -1,7 +1,8 @@
 // Fixture for check-unlocks --zelftest: every interaction is named as an entrance, asks the guard
 // itself, or says why it is open.
-const { GATE, HARD_GATE, WARDEN, COMMAND, SCREEN, SCREEN_BUTTON } = require("./Names.ProofPart");
+const { RAID_KEY, GATE, HARD_GATE, WARDEN, COMMAND, SCREEN, SCREEN_BUTTON } = require("./Names.ProofPart");
 const Entrances = require("./Entrances.ProofPart");
+const Room = require("./rooms/Room.ProofPart");
 
 // A `key:` the way TSPS uses it (a spot in a quest), not a key of the register: it has no dot.
 const SPOTS = [{ key: "proofspot", x: 3200, y: 3200, label: "Proof spot" }];
@@ -22,13 +23,23 @@ module.exports = {
   register(api) {
     api.onCustomEvent("ascendia:unlock-keys", Entrances.nameKeys);
     api.onCustomEvent("ascendia:entrances", Entrances.nameEntrances);
+    Room.registerRoom(api);
     api.onObjectInteraction(GATE, { Enter: ({ player }) => player.sendMessage("In.") });
+    // Named as an entrance in the folder below.
+    api.onObjectInteraction("Proof room chest", { Open: ({ player }) => player.sendMessage("Gold.") });
     api.onObjectInteraction(HARD_GATE, { Enter: ({ player }) => player.sendMessage("In.") });
     api.onNpcsInteraction([WARDEN], { "Talk-to": ({ player }) => player.sendMessage("Hello.") });
     api.registerCommand(COMMAND, ({ player }) => player.sendMessage("Done."));
     api.onButton(SCREEN_BUTTON, (event) => openScreen(api, event));
+    api.onButton([(SCREEN << 16) | 1, (SCREEN << 16) | 2], ({ player }) => player.sendMessage("Pressed."));
+    api.onPlayerOption((event) => {
+      const request = { player: event.player, key: RAID_KEY, access: null };
+      api.emitCustomEvent("ascendia:has-unlock", request);
+      if (request.access === "open") event.player.sendMessage("Traded.");
+    });
     // ascendia-open: a map anyone may read; it opens nothing
     api.onItemAction("Proof map", { Read: ({ player }) => player.sendMessage("A map.") });
+    api.onSpellCast((event) => event); // ascendia-open: a spell cast on nothing opens nothing
     api.onNpcDeath((event) => countBoss(api, event));
   },
 };

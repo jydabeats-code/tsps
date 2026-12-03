@@ -2,11 +2,12 @@
 // itself before it opens its screen.
 const { RAID_KEY, HARD_KEY, SCREEN_KEY, GATE, HARD_GATE, WARDEN, COMMAND, SCREEN } = require("./Names.ProofPart");
 
-const KEYS = [RAID_KEY, HARD_KEY, SCREEN_KEY];
+const KEYS = [RAID_KEY, SCREEN_KEY];
+const LOCK_KEYS = Object.freeze({ hard: HARD_KEY });
 const GUARD = "ascendia:guard";
 
 function nameKeys(request) {
-  request.keys.push(...KEYS);
+  request.keys.push(...KEYS, ...Object.values(LOCK_KEYS));
 }
 
 function nameEntrances(request) {
