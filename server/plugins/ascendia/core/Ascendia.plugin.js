@@ -4,13 +4,14 @@
  */
 module.exports = {
   name: "Ascendia",
-  description: "Ascendia's core: loads and checks the design data at startup, guards the custom id blocks, keeps each account's counters, answers which keys an account holds and adds ::asc for owners.",
+  description: "Ascendia's core: loads and checks the design data at startup, guards the custom id blocks, keeps each account's counters, answers which keys an account holds, refuses every sealed entrance with the lock message and adds ::asc for owners.",
   enabled: false,
   register(api) {
     require("./DesignData.Ascendia").register(api);
     require("./IdBlocks.Ascendia").register(api);
     require("./Counters.Ascendia").register(api);
     require("./Unlocks.Ascendia").register(api);
+    require("./Guards.Ascendia").register(api);
     require("./Command.Ascendia").register(api);
   },
 };
