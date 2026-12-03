@@ -262,11 +262,7 @@
           "id": "asc6.warden",
           "type": "boss_kill",
           "tekst": "Versla een Lunar Warden",
-          "een_van": [
-            "lunar_warden_crimson",
-            "lunar_warden_azure",
-            "lunar_warden_umbral"
-          ],
+          "boss": "lunar_wardens",
           "aantal": 1
         },
         {
