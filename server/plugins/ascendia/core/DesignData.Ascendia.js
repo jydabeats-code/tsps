@@ -1,7 +1,8 @@
 /**
  * Ascendia's design data (plugins/ascendia/data/design): read and checked once at startup, then
- * kept for the other parts. Ids are unique, every reference resolves and every step type is known;
- * a mistake stops the start (Startup.Ascendia).
+ * kept for the other parts. Ids are unique, every reference resolves, every step type is known and
+ * every name or step a player reads has its English text; a mistake stops the start
+ * (Startup.Ascendia).
  *
  *   api.emitCustomEvent("ascendia:design", request)   -> request.design (frozen; null before load):
  *     { ascensions, unlocks, content, idBlocks, lexicon }, one property per design file
@@ -92,6 +93,27 @@ function checkStep(step, where, known, errors) {
   }
 }
 
+const isText = (value) => typeof value === "string" && value.trim().length > 0;
+
+/**
+ * The English a player reads (naam_en, tekst_en) that is missing: the lock message names every key
+ * and small lock, a small lock's requirement and the steps of a Climb.
+ */
+function missingEnglish(unlocks, steps) {
+  const errors = [];
+  for (const key of unlocks.sleutels) {
+    if (!isText(key.naam_en)) errors.push(`Key "${key.id}" has no English name (naam_en)`);
+  }
+  for (const lock of unlocks.kleine_sloten) {
+    if (!isText(lock.naam_en)) errors.push(`Small lock "${lock.id}" has no English name (naam_en)`);
+    if (!isText(lock.tekst_en)) errors.push(`Small lock "${lock.id}" has no English requirement (tekst_en)`);
+  }
+  for (const step of steps) {
+    if (!isText(step.tekst_en)) errors.push(`Step "${step.id}" has no English text (tekst_en)`);
+  }
+  return errors;
+}
+
 /** Every mistake in the design data, as readable messages; empty when there is none. */
 function validateDesign(read, skillNames) {
   const { ascensions: ascensionData, unlocks, content, idBlocks } = read;
@@ -144,6 +166,7 @@ function validateDesign(read, skillNames) {
     if (!keys.has(lock.ouder) && !locks.has(lock.ouder)) errors.push(`Small lock "${lock.id}" has unknown parent "${lock.ouder}"`);
     if (lock.vereist) checkStep(lock.vereist, `Small lock "${lock.id}"`, known, errors);
   }
+  errors.push(...missingEnglish(unlocks, steps));
   for (const [list, entries] of contentLists(content)) {
     for (const entry of entries) {
       if (entry.sleutel !== undefined && !keys.has(entry.sleutel)) {

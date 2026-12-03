@@ -9,9 +9,11 @@ this folder, one line each:
 | `IdBlocks.Ascendia.js` | Once every plugin has loaded, checks the custom ids against the id blocks. |
 | `Counters.Ascendia.js` | Keeps what each account has done under fixed names, listed in `data/counters.json`. See [Counters](#counters). |
 | `Unlocks.Ascendia.js` | The register: says whether an account holds a key, for every entrance. See [Register](#register). |
+| `Guards.Ascendia.js` | One guard per kind of entrance: asks the register and refuses a sealed entrance on the server. See [Guards](#guards). |
 | `Command.Ascendia.js` | `::asc` for owners, never on production. Every use is logged. |
 | `Startup.Ascendia.js` | Stops the server with a readable message when the data is wrong. |
 | `Chat.Ascendia.js` | A helper, not a part: breaks `::asc info` lines to fit the chatbox. |
+| `LockMessage.Ascendia.js` | A helper of the guards, not a part: the lock message a refused player gets. |
 
 A mistake in the design data or the id blocks stops the start: a plugin that throws is only
 logged by the loader, and the server would run without Ascendia.
@@ -59,7 +61,10 @@ it straight after.
 | `ascendia:unlocks` | `{ player, ascension, keys }` | The register sets `ascension` to the highest completed Ascension (0: none) and `keys` to every open key and small lock, frozen. |
 | `ascendia:complete-ascension` | `{ player, number }` | The register sets `completed = true` when `number` is the next Ascension, `already = true` when it was completed before, or `error`. |
 | `ascendia:unlock-keys` | `{ keys }` | Asked once every plugin has loaded. A part that asks the register pushes every key it asks about; one that is neither a key nor a small lock stops the start. |
-| `ascendia:step-met` | `{ player, lock, step, met }` | Asked by the register. The step engine sets `met = true` when `step`, the requirement of small lock `lock` from `unlocks.json`, was ever met: a set worn once counts, also when it is off by the time the register asks. |
+| `ascendia:step-met` | `{ player, lock, step, met }` | Asked by the register. The step engine sets `met = true` when `step`, the requirement of small lock `lock` from `unlocks.json`, was ever met: a set worn once counts, also when it is off by the time the register asks. The lock message asks it too, with `lock: null` and a Climb step from `ascensions.json` as `step`. |
+| `ascendia:entrances` | `{ entrances }` | Asked once every plugin has loaded. A part pushes every entrance it seals: see [Guards](#guards). A mistake in one stops the start; so does a key the register does not know. |
+| `ascendia:guard` | `{ player, key, leader }` | The guards set `allowed`, `access` and `uniqueDrops`, for content that decides at its own moment. A refusal has sent the lock message. `leader` is optional; with one, a guest is allowed. An unknown key is refused and sets `error`. |
+| `ascendia:open-guide` | `{ player, key, opened }` | Sent when a refused player picks 'Open The Ascent'. The guide opens the tile of `key` and sets `opened = true`; without an answer the player is told the guide is not there yet. |
 
 ```js
 function askDesign(api) {
@@ -178,6 +183,77 @@ function mayEnter(api, player, leader) {
   return request; // request.access: "open", "guest" or "closed"
 }
 ```
+
+## Guards
+
+`Guards.Ascendia.js` keeps every sealed entrance shut (design.md › De regels van vergrendelen, rules
+8 and 9). A part names its entrances; on every request the guard of that kind asks the register
+(`ascendia:has-unlock`). Without the key it refuses the request on the server before any content
+runs, so a refusal changes nothing: no teleport, no item, no currency. A button the client hides is
+never the only lock: a forged click or a typed command meets the same guard.
+
+A part names its entrances once every plugin has loaded, in `ascendia:entrances`:
+
+| Kind | Fields | What the guard refuses |
+| --- | --- | --- |
+| `object` | `name`, `option`?, `key` | An option on an object with that name, before every `onObjectInteraction` handler. Without `option`: every option. |
+| `npc` | `name`, `option`?, `key` | An option on an NPC with that name, before every `onNpcInteraction` handler. Without `option`: every option. On `Attack`, or without `option`, also every attack a player makes on it, a spell and auto-retaliate included (TSPS's `onCanAttack`; TSPS says the first line of the lock message). |
+| `item` | `name`, `option`?, `key` | A click on an item with that name (TSPS's `onCanUseItem`). Without `option`: also using it on something and a spell on it. On `Wear`, `Wield`, `Equip` or `Hold`, or without `option`, also putting it on from the inventory or the bank (`onCanEquip`); a part that fills a worn slot itself (a preset) asks `ascendia:guard` first. |
+| `teleport` | `area`, `key` | Every teleport that asks TSPS's teleport check (`teleport:can-start`) and lands in `area` `{ minX, maxX, minY, maxY, levels? }`: spells, tablets, jewellery, teleport menus and NPC teleports from data. Without `levels`: every level. |
+| `screen` | `group`, `key` | Every click in interface group `group`; the screen is closed. Content also asks `ascendia:guard` before it opens the screen. |
+| `command` | `command`, `key` | `::command`, before its handler and before the rank check. |
+
+An option matches whatever its case: the object listener passes it lower-cased, an item click
+carries the client's text.
+
+```js
+// GATE, RAID_AREA and RAID_SCREEN come from the part's own speckaart and data.
+function nameEntrances(request) {
+  request.entrances.push(
+    { kind: "object", name: GATE, option: "Enter", key: "raid.skyhold" },
+    { kind: "teleport", area: RAID_AREA, key: "raid.skyhold" },
+    { kind: "screen", group: RAID_SCREEN, key: "raid.skyhold" },
+  );
+}
+
+function mayOpenScreen(api, player) {
+  const request = { player, key: "raid.skyhold", allowed: false };
+  api.emitCustomEvent("ascendia:guard", request);
+  return request.allowed;
+}
+```
+
+The guards name the keys of the entrances to the register, so a key the design data lacks stops the
+start, as does an entrance without a key, with an unknown kind or with a field the guard cannot use.
+An entrance names no leader: guests come along only through content that asks `ascendia:guard` with
+one. Items are the one kind where TSPS lets the first plugin that answers decide; no TSPS plugin
+answers for Ascendia's own items. `::asc info` shows how many entrances are guarded.
+
+What the guards do not see, because TSPS asks no plugin first (notes/ascendia/findings.md):
+
+- An NPC's options from NPC interaction data (`api.registerNpcInteraction`: a shop, a teleport, a
+  dialogue) run before any NPC hook. A guarded NPC gets its options from `onNpcInteraction`.
+- An item's submenu entry (Rub › a destination) runs without the click check. A teleport it starts
+  still meets the teleport guard; content behind a submenu asks `ascendia:guard` itself.
+- A move that is not a teleport (a ladder, stairs, a quest's move, walking) meets no teleport guard.
+  It is guarded at the object or NPC that starts it; a part that moves a player itself (R0-018's
+  'take me there') first asks `api.core.TeleportHandler.destinationAllowed`.
+- A refused object or NPC click still counts as done for `object:operated` and `npc:operated`.
+
+**The lock message** (`LockMessage.Ascendia.js`) names the part, the Ascension that opens it and the
+first step still missing, in the English of the design data (`naam_en`, `tekst_en`):
+
+```
+Raid: The Skyhold is sealed.
+It opens with Ascension IV: Sworn.
+Next step (Ascension III: Proven): Reach a Slayer streak of 10.
+```
+
+The first missing step is on the Climb after the last completed Ascension: the first step the step
+engine does not answer as met (`ascendia:step-met` with `lock: null`). For a small lock whose key is
+open, the message names the requirement of the first small lock still closed:
+`Next step (The Skyhold on Hard): One clear on Normal.` A choice follows: 'Open The Ascent' sends
+`ascendia:open-guide` with the key, 'Not now' closes it.
 
 ## Player data
 
