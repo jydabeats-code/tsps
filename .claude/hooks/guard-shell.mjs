@@ -65,24 +65,75 @@ const naarPad = (s) => {
 // Een 'cd' in het commando verandert de map waarvan een relatief pad afhangt (R0-006).
 // Is die map niet te bepalen ($VAR, ~, -, popd, cd zonder map), dan telt elk pad vanaf alle drie de mogelijke mappen.
 const cds = [
-    ...[...cmd.matchAll(/(?:^|[;&|(\n]\s*)(?:cd|pushd|Set-Location|sl)\s+("[^"]+"|'[^']+'|[^\s;&|()]+)/gi)].map((m) => ({
+    ...[...cmd.matchAll(/(?:^|[;&|(\n]\s*)(?:cd|pushd|Push-Location|Set-Location|sl)\s+("[^"]+"|'[^']+'|[^\s;&|()]+)/gi)].map((m) => ({
         index: m.index,
         map: ontquote(m[1]),
     })),
-    ...[...cmd.matchAll(/(?:^|[;&|(\n]\s*)(?:(?:cd|pushd|Set-Location|sl)\s*(?=$|[;&|)\n])|popd\b|Pop-Location\b)/gi)].map((m) => ({
+    ...[...cmd.matchAll(/(?:^|[;&|(\n]\s*)(?:(?:cd|pushd|Push-Location|Set-Location|sl)\s*(?=$|[;&|)\n])|popd\b|Pop-Location\b)/gi)].map((m) => ({
         index: m.index,
         map: "~",
     })),
+    // 'git -C <map>' werkt als een cd, maar alleen tot het einde van dat ene git-commando (R0-006, tweede ronde).
+    ...[...cmd.matchAll(/\bgit\s+-C\s+("[^"]+"|'[^']+'|[^\s;&|()]+)/g)].map((m) => {
+        const eind = cmd.slice(m.index).search(/[;&|\n]/);
+        return { index: m.index, map: ontquote(m[1]), eind: eind < 0 ? Infinity : m.index + eind };
+    }),
 ].sort((a, b) => a.index - b.index);
 function mappen(index) {
     let map = cwd;
     let onzeker = false;
     for (const c of cds) {
         if (c.index >= index) break;
+        if (c.eind !== undefined && index >= c.eind) continue;
         if (/^[$~%-]/.test(c.map)) onzeker = true;
         else map = path.resolve(map, naarPad(c.map));
     }
     return onzeker ? [map, cwd, root] : [map];
+}
+
+// Geheimen en saves, ook met jokertekens of na een cd (R0-006, tweede ronde). De vaste regels hierboven zien alleen
+// de letterlijke tekst. Hier telt elk woord dat een pad kan zijn, gerekend vanaf de map waar het commando dan staat.
+// Voor .env telt een deel met een punt vooraan en een jokerteken, als de vaste tekst vóór het eerste jokerteken bij
+// '.env' past ('.*', '.e?v', '.env*', '.env?'). Een jokerteken zonder punt vooraan ('*') telt niet: Bash neemt dan geen
+// verborgen bestanden mee.
+function globNaarRegex(g) {
+    try {
+        const re = g.replace(/[.+^${}()|\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]").replace(/\[!/g, "[^");
+        return new RegExp(`^${re}$`, "i");
+    } catch {
+        return /(?!)/;
+    }
+}
+const isGlob = (s) => /[*?[]/.test(s);
+const deelPast = (deel, naam) => (isGlob(deel) ? globNaarRegex(deel).test(naam) : deel.toLowerCase() === naam);
+function raaktGeheim(rel) {
+    const delen = rel.split("/");
+    if (delen.length >= 3 && ["server", "data", "saves"].every((naam, i) => deelPast(delen[i], naam))) {
+        return "Dit commando raakt server/data/saves/. Spelersgegevens raakt Claude Code nooit aan, ook niet via de shell.";
+    }
+    for (const deel of delen) {
+        if (!deel.startsWith(".") || !isGlob(deel)) continue;
+        const vast = deel.slice(0, deel.search(/[*?[]/)).toLowerCase();
+        if (".env".startsWith(vast) || vast.startsWith(".env")) {
+            return "Dit commando kan een .env-bestand raken. Geheimen raakt Claude Code nooit aan, ook niet via de shell.";
+        }
+    }
+    return null;
+}
+for (const w of cmd.matchAll(/"[^"]*"|'[^']*'|[^\s;&|<>()]+/g)) {
+    let woord = ontquote(w[0]);
+    if (woord.startsWith("-")) {
+        const is = woord.indexOf("=");
+        if (is < 0) continue;
+        woord = woord.slice(is + 1);
+    }
+    if (!woord || woord.startsWith("$") || /^[a-z][\w+.-]*:\/\//i.test(woord)) continue;
+    for (const map of mappen(w.index)) {
+        const rel = path.relative(root, path.resolve(map, naarPad(woord))).split(path.sep).join("/");
+        if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) continue;
+        const reden = raaktGeheim(rel);
+        if (reden) weiger(reden);
+    }
 }
 const doelen = [];
 const voegToe = (ruw, index) => doelen.push({ ruw, index });
