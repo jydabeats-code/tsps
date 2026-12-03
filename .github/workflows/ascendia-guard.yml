@@ -1,0 +1,42 @@
+name: Ascendia paden
+
+# Controleert welke bestanden een pull request wijzigt, met de regels zoals ze op de hoofdbranch staan.
+# 'pull_request_target' draait deze workflow altijd in de versie van de hoofdbranch, dus een pull request
+# kan deze controle niet zelf uitzetten of versoepelen. De job voert geen code uit de pull request uit:
+# hij leest alleen de namen van de gewijzigde bestanden. Maak deze check verplicht in de branch-bescherming.
+# Alleen de eigenaar wijzigt dit bestand, met de hand, op een branch eigenaar/...
+on:
+    pull_request_target:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    paden:
+        name: Ascendia paden
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Regels van de hoofdbranch ophalen
+              uses: actions/checkout@v4
+              with:
+                  ref: ${{ github.event.pull_request.base.sha }}
+                  fetch-depth: 0
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+            - name: Namen van de gewijzigde bestanden
+              env:
+                  BASE: ${{ github.event.pull_request.base.sha }}
+                  NUMMER: ${{ github.event.pull_request.number }}
+              run: |
+                  git fetch --no-tags --quiet origin "pull/${NUMMER}/head:refs/remotes/pr/head"
+                  git diff --name-only "${BASE}...refs/remotes/pr/head" > "$RUNNER_TEMP/gewijzigd.txt"
+                  echo "Gewijzigde bestanden:"
+                  cat "$RUNNER_TEMP/gewijzigd.txt"
+            - name: Padenbeleid
+              env:
+                  BRANCH: ${{ github.event.pull_request.head.ref }}
+              run: node scripts/ascendia/checks/check-scope.mjs --ci --branch "$BRANCH" --lijst "$RUNNER_TEMP/gewijzigd.txt"

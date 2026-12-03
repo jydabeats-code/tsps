@@ -1,0 +1,4937 @@
+{
+  "uitleg": "Machineleesbare lijst van alle taken. De controles en status.mjs lezen dit bestand. Alleen de eigenaar wijzigt het.",
+  "altijdToegestaan": [
+    "notes/ascendia/**"
+  ],
+  "taken": [
+    {
+      "id": "R0-001",
+      "key": "kit",
+      "slug": "kit",
+      "release": 0,
+      "titel": "Fork maken en het bouwpakket installeren",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-002",
+      "key": "github",
+      "slug": "github",
+      "release": 0,
+      "titel": "GitHub beveiligen: beschermde hoofdbranch, CODEOWNERS en verplichte checks",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R0-001"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-003",
+      "key": "verkenning",
+      "slug": "verkenning",
+      "release": 0,
+      "titel": "TSPS verkennen en de aannames van deze roadmap bevestigen",
+      "soort": "VERKENNING",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-001"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-004",
+      "key": "aannames",
+      "slug": "aannames",
+      "release": 0,
+      "titel": "Aannames en paden bijwerken na de verkenning",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R0-003"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-005",
+      "key": "ci",
+      "slug": "ci",
+      "release": 0,
+      "titel": "CI laten slagen op de fork",
+      "soort": "WORKFLOW",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-004"
+      ],
+      "paden": [
+        ".github/workflows/ascendia-ci.yml"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": true,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-006",
+      "key": "proef-sessie",
+      "slug": "proef-sessie",
+      "release": 0,
+      "titel": "Proef: de regels in de sessie houden stand",
+      "soort": "PROEF",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-004"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-007",
+      "key": "skelet",
+      "slug": "skelet",
+      "release": 0,
+      "titel": "Het plugin-skelet van Ascendia en het laden van de ontwerpdata",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/core/**",
+        "server/tests/ascendia-core*.test.cjs",
+        "server/data/definitions/world.json"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-008",
+      "key": "tellers",
+      "slug": "tellers",
+      "release": 0,
+      "titel": "Tellers: één plek die bijhoudt wat een account gedaan heeft",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-007"
+      ],
+      "paden": [
+        "server/plugins/ascendia/core/**",
+        "server/tests/ascendia-counters*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-009",
+      "key": "register",
+      "slug": "register",
+      "release": 0,
+      "titel": "Het register: sleutels en sloten op één plek",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-008"
+      ],
+      "paden": [
+        "server/plugins/ascendia/core/**",
+        "server/tests/ascendia-unlocks*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-010",
+      "key": "guards",
+      "slug": "guards",
+      "release": 0,
+      "titel": "Guards en de slot-melding voor elke soort ingang",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-009"
+      ],
+      "paden": [
+        "server/plugins/ascendia/core/**",
+        "server/tests/ascendia-guards*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-011",
+      "key": "check-unlocks",
+      "slug": "check-unlocks",
+      "release": 0,
+      "titel": "Controle `check-unlocks`",
+      "soort": "CONTROLE",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-010"
+      ],
+      "paden": [
+        "scripts/ascendia/checks/check-unlocks.mjs",
+        "scripts/ascendia/checks/fixtures/check-unlocks/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": true,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-012",
+      "key": "bonus",
+      "slug": "bonus",
+      "release": 0,
+      "titel": "De bonusfunctie: één som voor damage en drop rate",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-007"
+      ],
+      "paden": [
+        "server/plugins/ascendia/core/**",
+        "server/tests/ascendia-bonus*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-013",
+      "key": "check-bonus",
+      "slug": "check-bonus",
+      "release": 0,
+      "titel": "Controle `check-bonus`",
+      "soort": "CONTROLE",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-012"
+      ],
+      "paden": [
+        "scripts/ascendia/checks/check-bonus.mjs",
+        "scripts/ascendia/checks/fixtures/check-bonus/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": true,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-014",
+      "key": "stappen",
+      "slug": "stappen",
+      "release": 0,
+      "titel": "De stappen-motor: dertien staptypes",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-008"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-steps*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-015",
+      "key": "gidsdata",
+      "slug": "gidsdata",
+      "release": 0,
+      "titel": "Ascensions, Climbs, tegels en Trails",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-014",
+        "R0-009"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-guide*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-016",
+      "key": "check-guide",
+      "slug": "check-guide",
+      "release": 0,
+      "titel": "Controle `check-guide`",
+      "soort": "CONTROLE",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-015"
+      ],
+      "paden": [
+        "scripts/ascendia/checks/check-guide.mjs",
+        "scripts/ascendia/checks/fixtures/check-guide/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": true,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-017",
+      "key": "gidsscherm",
+      "slug": "gidsscherm",
+      "release": 0,
+      "titel": "Het gidsscherm",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-015"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-guide-ui*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-018",
+      "key": "pin",
+      "slug": "pin",
+      "release": 0,
+      "titel": "De vastgepinde stap en 'breng me erheen'",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-017"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-guide-pin*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-019",
+      "key": "highgate",
+      "slug": "highgate",
+      "release": 0,
+      "titel": "Highgate, de basis: regio, start, bank en Warden Elyra",
+      "soort": "GEBIED",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-007",
+        "R0-017"
+      ],
+      "paden": [
+        "server/plugins/ascendia/world/highgate/**",
+        "server/tests/ascendia-highgate*.test.cjs",
+        "server/data/definitions/world.json"
+      ],
+      "spec": "specs/ascendia/R0-019-highgate.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-020",
+      "key": "modi",
+      "slug": "modi",
+      "release": 0,
+      "titel": "De vier modi en het keuzescherm",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-007"
+      ],
+      "paden": [
+        "server/plugins/ascendia/modes/**",
+        "server/tests/ascendia-modes*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R0-020-modi.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-021",
+      "key": "start",
+      "slug": "start",
+      "release": 0,
+      "titel": "De eerste tien minuten: rondleiding en starterkit",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-019",
+        "R0-020",
+        "R0-018"
+      ],
+      "paden": [
+        "server/plugins/ascendia/onboarding/**",
+        "server/tests/ascendia-onboarding*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-022",
+      "key": "check-design",
+      "slug": "check-design",
+      "release": 0,
+      "titel": "Controle `check-design`",
+      "soort": "CONTROLE",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-015",
+        "R0-012"
+      ],
+      "paden": [
+        "scripts/ascendia/checks/check-design.mjs",
+        "scripts/ascendia/checks/fixtures/check-design/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": true,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-023",
+      "key": "balanskader",
+      "slug": "balanskader",
+      "release": 0,
+      "titel": "Het balanskader: de krachtcurve per Ascension",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R0-003"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R0-023-balanskader.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-024",
+      "key": "balans-sim",
+      "slug": "balans-sim",
+      "release": 0,
+      "titel": "De balans-simulatie",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-023",
+        "R0-012"
+      ],
+      "paden": [
+        "scripts/ascendia/sim/**",
+        "server/plugins/ascendia/balance/**",
+        "server/tests/ascendia-balance*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": true,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-025",
+      "key": "proefslot",
+      "slug": "proefslot",
+      "release": 0,
+      "titel": "Het proef-slot: van gids tot weigering, bewezen in het spel",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-010",
+        "R0-018",
+        "R0-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/dev/**",
+        "server/tests/ascendia-proefslot*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-026",
+      "key": "proef-ci",
+      "slug": "proef-ci",
+      "release": 0,
+      "titel": "Proef: de controles vangen wat ze moeten vangen",
+      "soort": "PROEF",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-005",
+        "R0-011",
+        "R0-013",
+        "R0-016",
+        "R0-022",
+        "R0-025"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-027",
+      "key": "skills",
+      "slug": "skills",
+      "release": 0,
+      "titel": "Skills aanscherpen met wat release 0 geleerd heeft",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R0-025"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-028",
+      "key": "sync0",
+      "slug": "sync0",
+      "release": 0,
+      "titel": "Eerste upstream-merge als oefening",
+      "soort": "SYNC",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-026"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R0-029",
+      "key": "poort0",
+      "slug": "poort0",
+      "release": 0,
+      "titel": "Poort van release 0",
+      "soort": "POORT",
+      "fasen": [],
+      "deps": [
+        "R0-006",
+        "R0-026",
+        "R0-021",
+        "R0-024",
+        "R0-027",
+        "R0-028",
+        "R0-002"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-001",
+      "key": "levels",
+      "slug": "levels",
+      "release": 1,
+      "titel": "Onderzoek: levels boven 99 en het XP-plafond",
+      "soort": "VERKENNING",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-002",
+      "key": "valuta",
+      "slug": "valuta",
+      "release": 1,
+      "titel": "Valuta als data, met de acht soorten van release 1 actief",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/economy/**",
+        "server/tests/ascendia-economy*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51000,
+        51099
+      ]
+    },
+    {
+      "id": "R1-003",
+      "key": "teleport",
+      "slug": "teleport",
+      "release": 1,
+      "titel": "Het teleport-netwerk en de teleport-interface met sloten",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/travel/**",
+        "server/tests/ascendia-travel*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-004",
+      "key": "trainingsvelden",
+      "slug": "trainingsvelden",
+      "release": 1,
+      "titel": "De trainingsvelden: monsters voor Ascension I tot III",
+      "soort": "GEBIED",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003",
+        "R1-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/world/fields/**",
+        "server/tests/ascendia-fields*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-004-trainingsvelden.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-005",
+      "key": "forging",
+      "slug": "forging",
+      "release": 1,
+      "titel": "Forging en The Anvil",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-002",
+        "R1-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/forging/**",
+        "server/tests/ascendia-forging*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-005-forging.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-006",
+      "key": "gear-start",
+      "slug": "gear-start",
+      "release": 1,
+      "titel": "Gear, trede Start: Ironbark, Duskweave en Stormhide",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-005",
+        "R1-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/start/**",
+        "server/tests/ascendia-gear-start*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R1-006-gear-start.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51100,
+        51199
+      ]
+    },
+    {
+      "id": "R1-007",
+      "key": "presets",
+      "slug": "presets",
+      "release": 1,
+      "titel": "Presets",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/presets/**",
+        "server/tests/ascendia-presets*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-007-presets.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-008",
+      "key": "outfits",
+      "slug": "outfits",
+      "release": 1,
+      "titel": "Outfits",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/outfits/**",
+        "server/tests/ascendia-outfits*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-008-outfits.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-009",
+      "key": "slayer-field",
+      "slug": "slayer-field",
+      "release": 1,
+      "titel": "Slayer: de lijst Field, de meesters en de puntenwinkel",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-004",
+        "R1-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/slayer/**",
+        "server/tests/ascendia-slayer-field*.test.cjs",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R1-009-slayer-field.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-010",
+      "key": "slayer-streak",
+      "slug": "slayer-streak",
+      "release": 1,
+      "titel": "Slayer-streak, streak ward, hunt keys en de Keymaster's Coffer",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-009"
+      ],
+      "paden": [
+        "server/plugins/ascendia/slayer/**",
+        "server/tests/ascendia-slayer-streak*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-010-slayer-streak.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51200,
+        51299
+      ]
+    },
+    {
+      "id": "R1-011",
+      "key": "logs",
+      "slug": "logs",
+      "release": 1,
+      "titel": "Collection logs met beloningen bij mijlpalen",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/logs/**",
+        "server/tests/ascendia-logs*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-011-logs.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-012",
+      "key": "ledger",
+      "slug": "ledger",
+      "release": 1,
+      "titel": "The Ledger: profiel, bonussen en voortgang",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/ledger/**",
+        "server/tests/ascendia-ledger*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-012-ledger.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-013",
+      "key": "glade",
+      "slug": "glade",
+      "release": 1,
+      "titel": "Greenhollow Glade",
+      "soort": "GEBIED",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/world/glade/**",
+        "server/tests/ascendia-glade*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-013-glade.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-014",
+      "key": "quarry",
+      "slug": "quarry",
+      "release": 1,
+      "titel": "Ironvein Quarry",
+      "soort": "GEBIED",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/world/quarry/**",
+        "server/tests/ascendia-quarry*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-014-quarry.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-015",
+      "key": "ponds",
+      "slug": "ponds",
+      "release": 1,
+      "titel": "Silverfin Ponds",
+      "soort": "GEBIED",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/world/ponds/**",
+        "server/tests/ascendia-ponds*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-015-ponds.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-016",
+      "key": "skilling-extra",
+      "slug": "skilling-extra",
+      "release": 1,
+      "titel": "Cutpurse marks, Skyfowl hunting, Building sites en de Spire-baan",
+      "soort": "GEBIED",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003",
+        "R0-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/skilling/extra/**",
+        "server/tests/ascendia-skilling-extra*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-016-skilling-extra.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-017",
+      "key": "glyphcrafting",
+      "slug": "glyphcrafting",
+      "release": 1,
+      "titel": "Glyphcrafting",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/skilling/glyphcrafting/**",
+        "server/tests/ascendia-glyphcrafting*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-017-glyphcrafting.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51300,
+        51399
+      ]
+    },
+    {
+      "id": "R1-018",
+      "key": "gatherer",
+      "slug": "gatherer",
+      "release": 1,
+      "titel": "De Gatherer's Ledger, briefpapier en dozen",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-013",
+        "R1-014",
+        "R1-015"
+      ],
+      "paden": [
+        "server/plugins/ascendia/skilling/gatherer/**",
+        "server/tests/ascendia-gatherer*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-018-gatherer.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51400,
+        51499
+      ]
+    },
+    {
+      "id": "R1-019",
+      "key": "skill-highscores",
+      "slug": "skill-highscores",
+      "release": 1,
+      "titel": "Skill-highscores in het spel",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/highscores/**",
+        "server/tests/ascendia-highscores*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-019-skill-highscores.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-020",
+      "key": "boons",
+      "slug": "boons",
+      "release": 1,
+      "titel": "Boons",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-005"
+      ],
+      "paden": [
+        "server/plugins/ascendia/boons/**",
+        "server/tests/ascendia-boons*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-020-boons.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-021",
+      "key": "bastion-kern",
+      "slug": "bastion-kern",
+      "release": 1,
+      "titel": "Bastion Watch: Standard",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-002",
+        "R1-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bastion/**",
+        "server/tests/ascendia-bastion*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-021-bastion-kern.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-022",
+      "key": "bastion-bosses",
+      "slug": "bastion-bosses",
+      "release": 1,
+      "titel": "Bastion Watch: de boss-golven op 25, 50, 75 en 100",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-021"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bastion/**",
+        "server/tests/ascendia-bastion-bosses*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-021-bastion-kern.md",
+      "specVan": "R1-021",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-023",
+      "key": "bastion-winkel",
+      "slug": "bastion-winkel",
+      "release": 1,
+      "titel": "Bastion Watch: Bastion marks, Watch tickets, de winkel en de Hallowed ring",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-022"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bastion/**",
+        "server/tests/ascendia-bastion-shop*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R1-021-bastion-kern.md",
+      "specVan": "R1-021",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51500,
+        51599
+      ]
+    },
+    {
+      "id": "R1-024",
+      "key": "companions",
+      "slug": "companions",
+      "release": 1,
+      "titel": "Companions: het Lead-slot en tiers tot 10",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-011"
+      ],
+      "paden": [
+        "server/plugins/ascendia/companions/**",
+        "server/tests/ascendia-companions*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-024-companions.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51600,
+        51699
+      ]
+    },
+    {
+      "id": "R1-025",
+      "key": "wisp",
+      "slug": "wisp",
+      "release": 1,
+      "titel": "Wisp, de skilling-companion",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-024",
+        "R1-013"
+      ],
+      "paden": [
+        "server/plugins/ascendia/skilling/wisp/**",
+        "server/tests/ascendia-wisp*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-025-wisp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-026",
+      "key": "market",
+      "slug": "market",
+      "release": 1,
+      "titel": "De Market Board",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-002",
+        "R0-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/market/**",
+        "server/tests/ascendia-market*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-026-market.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-027",
+      "key": "vexa",
+      "slug": "vexa",
+      "release": 1,
+      "titel": "Vexa, the Dune Matriarch",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-003",
+        "R1-011",
+        "R1-024",
+        "R1-006"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/vexa/**",
+        "server/tests/ascendia-vexa*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-027-vexa.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51700,
+        51799
+      ]
+    },
+    {
+      "id": "R1-028",
+      "key": "attunement",
+      "slug": "attunement",
+      "release": 1,
+      "titel": "Weapon Attunement: levels 1 tot 45 en vijf technieken",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-006"
+      ],
+      "paden": [
+        "server/plugins/ascendia/attunement/**",
+        "server/tests/ascendia-attunement*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-028-attunement.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51800,
+        51899
+      ]
+    },
+    {
+      "id": "R1-029",
+      "key": "chambers",
+      "slug": "chambers",
+      "release": 1,
+      "titel": "Private chambers",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-027"
+      ],
+      "paden": [
+        "server/plugins/ascendia/chambers/**",
+        "server/tests/ascendia-chambers*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-029-chambers.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-030",
+      "key": "shardback",
+      "slug": "shardback",
+      "release": 1,
+      "titel": "The Shardback, de wereldboss",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-027"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/shardback/**",
+        "server/tests/ascendia-shardback*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R1-030-shardback.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        51900,
+        51999
+      ]
+    },
+    {
+      "id": "R1-031",
+      "key": "winkels",
+      "slug": "winkels",
+      "release": 1,
+      "titel": "De winkels van Highgate en Hunters' Hall",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-002",
+        "R0-019",
+        "R1-009"
+      ],
+      "paden": [
+        "server/plugins/ascendia/shops/**",
+        "server/tests/ascendia-shops*.test.cjs",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-032",
+      "key": "annals-kader",
+      "slug": "annals-kader",
+      "release": 1,
+      "titel": "Annals: het raamwerk",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/annals/**",
+        "server/tests/ascendia-annals*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-032-annals-kader.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-033",
+      "key": "annals-1",
+      "slug": "annals-1",
+      "release": 1,
+      "titel": "Annals: de taken voor de content van release 1",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-032",
+        "R1-027",
+        "R1-023",
+        "R1-010",
+        "R1-020"
+      ],
+      "paden": [
+        "server/plugins/ascendia/annals/**",
+        "server/tests/ascendia-annals-1*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-032-annals-kader.md",
+      "specVan": "R1-032",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-034",
+      "key": "skill-trails",
+      "slug": "skill-trails",
+      "release": 1,
+      "titel": "De Trails voor de vijftien skills",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-013",
+        "R1-014",
+        "R1-015",
+        "R1-016",
+        "R1-017"
+      ],
+      "paden": [
+        "server/plugins/ascendia/skilling/trails/**",
+        "server/tests/ascendia-skill-trails*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-035",
+      "key": "climb-1-3",
+      "slug": "climb-1-3",
+      "release": 1,
+      "titel": "De Climbs van Ascension I, II en III van begin tot eind",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-005",
+        "R1-007",
+        "R1-010",
+        "R1-006",
+        "R1-020",
+        "R1-022",
+        "R1-028",
+        "R1-026",
+        "R1-029",
+        "R1-030",
+        "R1-034",
+        "R1-012",
+        "R1-008",
+        "R1-031",
+        "R1-025",
+        "R1-018",
+        "R1-019",
+        "R1-033"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-climb-1-3*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-036",
+      "key": "alfa-server",
+      "slug": "alfa-server",
+      "release": 1,
+      "titel": "De alfa-server: hosting, back-ups en toegang voor testers",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R0-029"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-037",
+      "key": "balans1",
+      "slug": "balans1",
+      "release": 1,
+      "titel": "Balansronde van release 1",
+      "soort": "BALANS",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-035"
+      ],
+      "paden": [
+        "server/plugins/ascendia/balance/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-038",
+      "key": "sync1",
+      "slug": "sync1",
+      "release": 1,
+      "titel": "Upstream-merge vóór de poort",
+      "soort": "SYNC",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-037"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R1-039",
+      "key": "poort1",
+      "slug": "poort1",
+      "release": 1,
+      "titel": "Poort van release 1: besloten alfa",
+      "soort": "POORT",
+      "fasen": [],
+      "deps": [
+        "R1-038",
+        "R1-036",
+        "R1-001"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-001",
+      "key": "orders",
+      "slug": "orders",
+      "release": 2,
+      "titel": "Orders: een vaste groep tot twaalf spelers",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/orders/**",
+        "server/tests/ascendia-orders*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-001-orders.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-002",
+      "key": "orders-extra",
+      "slug": "orders-extra",
+      "release": 2,
+      "titel": "Order Bond, weektaken, de kist en de streak",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-001"
+      ],
+      "paden": [
+        "server/plugins/ascendia/orders/**",
+        "server/tests/ascendia-orders-bond*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-001-orders.md",
+      "specVan": "R2-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-003",
+      "key": "raid-kader",
+      "slug": "raid-kader",
+      "release": 2,
+      "titel": "Het raid-raamwerk: party, instantie, eigen roll, standen en meelopen",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/core/**",
+        "server/tests/ascendia-raids-core*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-003-raid-kader.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-004",
+      "key": "skyhold-ontwerp",
+      "slug": "skyhold-ontwerp",
+      "release": 2,
+      "titel": "The Skyhold: de speckaart van de hele raid",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R2-003"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R2-004-skyhold-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-005",
+      "key": "skyhold-kamers",
+      "slug": "skyhold-kamers",
+      "release": 2,
+      "titel": "The Skyhold: de kamers",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/skyhold/**",
+        "server/tests/ascendia-skyhold-rooms*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-004-skyhold-ontwerp.md",
+      "specVan": "R2-004",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-006",
+      "key": "skyhold-eindboss",
+      "slug": "skyhold-eindboss",
+      "release": 2,
+      "titel": "The Skyhold: de eindboss",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-005"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/skyhold/**",
+        "server/tests/ascendia-skyhold-boss*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-004-skyhold-ontwerp.md",
+      "specVan": "R2-004",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-007",
+      "key": "skyhold-buit",
+      "slug": "skyhold-buit",
+      "release": 2,
+      "titel": "The Skyhold: beloningen, Hard en Expert",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-006"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/skyhold/**",
+        "server/tests/ascendia-skyhold-loot*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R2-004-skyhold-ontwerp.md",
+      "specVan": "R2-004",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52000,
+        52099
+      ]
+    },
+    {
+      "id": "R2-008",
+      "key": "rimevault-ontwerp",
+      "slug": "rimevault-ontwerp",
+      "release": 2,
+      "titel": "Rimevault: de speckaart van de hele raid",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R2-003"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R2-008-rimevault-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-009",
+      "key": "rimevault-kamers",
+      "slug": "rimevault-kamers",
+      "release": 2,
+      "titel": "Rimevault: de kamers",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-008"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/rimevault/**",
+        "server/tests/ascendia-rimevault-rooms*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-008-rimevault-ontwerp.md",
+      "specVan": "R2-008",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-010",
+      "key": "rimevault-eindboss",
+      "slug": "rimevault-eindboss",
+      "release": 2,
+      "titel": "Rimevault: de eindboss",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-009"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/rimevault/**",
+        "server/tests/ascendia-rimevault-boss*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-008-rimevault-ontwerp.md",
+      "specVan": "R2-008",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-011",
+      "key": "rimevault-buit",
+      "slug": "rimevault-buit",
+      "release": 2,
+      "titel": "Rimevault: beloningen",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-010"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/rimevault/**",
+        "server/tests/ascendia-rimevault-loot*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R2-008-rimevault-ontwerp.md",
+      "specVan": "R2-008",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52100,
+        52199
+      ]
+    },
+    {
+      "id": "R2-012",
+      "key": "bastion-siege",
+      "slug": "bastion-siege",
+      "release": 2,
+      "titel": "Bastion Watch: Siege met zes decrees",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bastion/**",
+        "server/tests/ascendia-bastion-siege*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-012-bastion-siege.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-013",
+      "key": "bastion-daily",
+      "slug": "bastion-daily",
+      "release": 2,
+      "titel": "Bastion Watch: de Daily Watch",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-012"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bastion/**",
+        "server/tests/ascendia-bastion-daily*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-012-bastion-siege.md",
+      "specVan": "R2-012",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-014",
+      "key": "companions-elite",
+      "slug": "companions-elite",
+      "release": 2,
+      "titel": "Het Elite-slot en de elf hulp-companions",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/companions/**",
+        "server/tests/ascendia-companions-elite*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-014-companions-elite.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52200,
+        52299
+      ]
+    },
+    {
+      "id": "R2-015",
+      "key": "slijtage",
+      "slug": "slijtage",
+      "release": 2,
+      "titel": "Slijtage: gear die vergaat door combat-tijd",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/core/**",
+        "server/tests/ascendia-gear-wear*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-016",
+      "key": "colossi",
+      "slug": "colossi",
+      "release": 2,
+      "titel": "The Colossi",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/colossi/**",
+        "server/tests/ascendia-colossi*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-016-colossi.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52300,
+        52399
+      ]
+    },
+    {
+      "id": "R2-017",
+      "key": "colossus-staffs",
+      "slug": "colossus-staffs",
+      "release": 2,
+      "titel": "De Colossus staffs",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-016"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/colossus/**",
+        "server/tests/ascendia-colossus-staffs*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R2-017-colossus-staffs.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52400,
+        52499
+      ]
+    },
+    {
+      "id": "R2-018",
+      "key": "lunar-wardens",
+      "slug": "lunar-wardens",
+      "release": 2,
+      "titel": "The Lunar Wardens: Crimson, Azure en Umbral",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-015"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/lunar/**",
+        "server/tests/ascendia-lunar-wardens*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-018-lunar-wardens.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52500,
+        52599
+      ]
+    },
+    {
+      "id": "R2-019",
+      "key": "lunarite",
+      "slug": "lunarite",
+      "release": 2,
+      "titel": "Lunarite en de lunar swords",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-018"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/lunarite/**",
+        "server/tests/ascendia-lunarite*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R2-019-lunarite.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52600,
+        52699
+      ]
+    },
+    {
+      "id": "R2-020",
+      "key": "starborn",
+      "slug": "starborn",
+      "release": 2,
+      "titel": "The Starborn",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-018"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/starborn/**",
+        "server/tests/ascendia-starborn*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-020-starborn.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52700,
+        52799
+      ]
+    },
+    {
+      "id": "R2-021",
+      "key": "zenith-trial",
+      "slug": "zenith-trial",
+      "release": 2,
+      "titel": "The Zenith Trial",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/zenith/**",
+        "server/tests/ascendia-zenith-trial*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-021-zenith-trial.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52800,
+        52899
+      ]
+    },
+    {
+      "id": "R2-022",
+      "key": "zenith-sentinel",
+      "slug": "zenith-sentinel",
+      "release": 2,
+      "titel": "The Zenith Sentinel",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-021"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/sentinel/**",
+        "server/tests/ascendia-zenith-sentinel*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-022-zenith-sentinel.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        52900,
+        52999
+      ]
+    },
+    {
+      "id": "R2-023",
+      "key": "proving-pit",
+      "slug": "proving-pit",
+      "release": 2,
+      "titel": "The Proving Pit",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/pit/**",
+        "server/tests/ascendia-proving-pit*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-023-proving-pit.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-024",
+      "key": "skirmishes",
+      "slug": "skirmishes",
+      "release": 2,
+      "titel": "Skirmishes",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/skirmishes/**",
+        "server/tests/ascendia-skirmishes*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-024-skirmishes.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-025",
+      "key": "emblems",
+      "slug": "emblems",
+      "release": 2,
+      "titel": "Emblems en de emblem satchel",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/emblems/**",
+        "server/tests/ascendia-emblems*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-025-emblems.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53000,
+        53099
+      ]
+    },
+    {
+      "id": "R2-026",
+      "key": "halos",
+      "slug": "halos",
+      "release": 2,
+      "titel": "Halos",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/halos/**",
+        "server/tests/ascendia-halos*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-026-halos.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53100,
+        53199
+      ]
+    },
+    {
+      "id": "R2-027",
+      "key": "wards",
+      "slug": "wards",
+      "release": 2,
+      "titel": "Wards",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-026"
+      ],
+      "paden": [
+        "server/plugins/ascendia/wards/**",
+        "server/tests/ascendia-wards*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R2-027-wards.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53200,
+        53299
+      ]
+    },
+    {
+      "id": "R2-028",
+      "key": "eternal-boons",
+      "slug": "eternal-boons",
+      "release": 2,
+      "titel": "Eternal boons",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R1-039"
+      ],
+      "paden": [
+        "server/plugins/ascendia/boons/**",
+        "server/tests/ascendia-eternal-boons*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R2-028-eternal-boons.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-029",
+      "key": "gear-midden",
+      "slug": "gear-midden",
+      "release": 2,
+      "titel": "Gear, trede Midden: Wyrmscale, Tidecaller, Prismshard en Aetherite",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-016",
+        "R2-007",
+        "R2-011"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/midden/**",
+        "server/tests/ascendia-gear-midden*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R2-029-gear-midden.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53300,
+        53399
+      ]
+    },
+    {
+      "id": "R2-030",
+      "key": "annals-2",
+      "slug": "annals-2",
+      "release": 2,
+      "titel": "Annals: de taken voor de content van release 2",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-007",
+        "R2-011",
+        "R2-020",
+        "R2-022",
+        "R2-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/annals/**",
+        "server/tests/ascendia-annals-2*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-032-annals-kader.md",
+      "specVan": "R1-032",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-031",
+      "key": "climb-4-5",
+      "slug": "climb-4-5",
+      "release": 2,
+      "titel": "De Climbs van Ascension IV en V van begin tot eind",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-002",
+        "R2-007",
+        "R2-011",
+        "R2-013",
+        "R2-014",
+        "R2-017",
+        "R2-019",
+        "R2-020",
+        "R2-022",
+        "R2-023",
+        "R2-024",
+        "R2-025",
+        "R2-027",
+        "R2-028",
+        "R2-029",
+        "R2-030"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-climb-4-5*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-032",
+      "key": "balans2",
+      "slug": "balans2",
+      "release": 2,
+      "titel": "Balansronde van release 2",
+      "soort": "BALANS",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-031"
+      ],
+      "paden": [
+        "server/plugins/ascendia/balance/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-033",
+      "key": "sync2",
+      "slug": "sync2",
+      "release": 2,
+      "titel": "Upstream-merge vóór de poort",
+      "soort": "SYNC",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-032"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R2-034",
+      "key": "poort2",
+      "slug": "poort2",
+      "release": 2,
+      "titel": "Poort van release 2: alfa met raids",
+      "soort": "POORT",
+      "fasen": [],
+      "deps": [
+        "R2-033"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-001",
+      "key": "slayer-alpha",
+      "slug": "slayer-alpha",
+      "release": 3,
+      "titel": "Slayer: de lijst Alpha en de keuze van lijst",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/slayer/**",
+        "server/tests/ascendia-slayer-alpha*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-001-slayer-alpha.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53400,
+        53499
+      ]
+    },
+    {
+      "id": "R3-002",
+      "key": "gravewarden",
+      "slug": "gravewarden",
+      "release": 3,
+      "titel": "The Gravewarden",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-001"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/gravewarden/**",
+        "server/tests/ascendia-gravewarden*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-002-gravewarden.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53500,
+        53599
+      ]
+    },
+    {
+      "id": "R3-003",
+      "key": "obsidian-wyrm",
+      "slug": "obsidian-wyrm",
+      "release": 3,
+      "titel": "The Obsidian Wyrm",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/wyrm/**",
+        "server/tests/ascendia-obsidian-wyrm*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-003-obsidian-wyrm.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53600,
+        53699
+      ]
+    },
+    {
+      "id": "R3-004",
+      "key": "maelstrom-ontwerp",
+      "slug": "maelstrom-ontwerp",
+      "release": 3,
+      "titel": "The Maelstrom: de speckaart van de hele raid",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R2-003",
+        "R2-034"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R3-004-maelstrom-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-005",
+      "key": "maelstrom-kamers",
+      "slug": "maelstrom-kamers",
+      "release": 3,
+      "titel": "The Maelstrom: de kamers",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/maelstrom/**",
+        "server/tests/ascendia-maelstrom-rooms*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-004-maelstrom-ontwerp.md",
+      "specVan": "R3-004",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-006",
+      "key": "maelstrom-eindboss",
+      "slug": "maelstrom-eindboss",
+      "release": 3,
+      "titel": "The Maelstrom: de eindboss",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-005"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/maelstrom/**",
+        "server/tests/ascendia-maelstrom-boss*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-004-maelstrom-ontwerp.md",
+      "specVan": "R3-004",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-007",
+      "key": "maelstrom-buit",
+      "slug": "maelstrom-buit",
+      "release": 3,
+      "titel": "The Maelstrom: beloningen en de Maelstrom-winkel",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-006"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/maelstrom/**",
+        "server/tests/ascendia-maelstrom-loot*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R3-004-maelstrom-ontwerp.md",
+      "specVan": "R3-004",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53700,
+        53799
+      ]
+    },
+    {
+      "id": "R3-008",
+      "key": "companions-empowered",
+      "slug": "companions-empowered",
+      "release": 3,
+      "titel": "Het Empowered-slot en companion-fusie",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/companions/**",
+        "server/tests/ascendia-companions-fusion*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-008-companions-empowered.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53800,
+        53899
+      ]
+    },
+    {
+      "id": "R3-009",
+      "key": "wheel",
+      "slug": "wheel",
+      "release": 3,
+      "titel": "Wheel of Stars",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/wheel/**",
+        "server/tests/ascendia-wheel*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-009-wheel.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        53900,
+        53999
+      ]
+    },
+    {
+      "id": "R3-010",
+      "key": "maulgar",
+      "slug": "maulgar",
+      "release": 3,
+      "titel": "Maulgar the Devourer",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/maulgar/**",
+        "server/tests/ascendia-maulgar*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-010-maulgar.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54000,
+        54099
+      ]
+    },
+    {
+      "id": "R3-011",
+      "key": "devourer",
+      "slug": "devourer",
+      "release": 3,
+      "titel": "De Devourer-set",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-010"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/devourer/**",
+        "server/tests/ascendia-devourer*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R3-011-devourer.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54100,
+        54199
+      ]
+    },
+    {
+      "id": "R3-012",
+      "key": "hydra",
+      "slug": "hydra",
+      "release": 3,
+      "titel": "The Venomcrest Hydra",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/hydra/**",
+        "server/tests/ascendia-hydra*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-012-hydra.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54200,
+        54299
+      ]
+    },
+    {
+      "id": "R3-013",
+      "key": "venomcrest",
+      "slug": "venomcrest",
+      "release": 3,
+      "titel": "Venomcrest: de set en de claws",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-012"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/venomcrest/**",
+        "server/tests/ascendia-venomcrest*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R3-013-venomcrest.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54300,
+        54399
+      ]
+    },
+    {
+      "id": "R3-014",
+      "key": "terrath",
+      "slug": "terrath",
+      "release": 3,
+      "titel": "Terrath, the Living Mountain",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/terrath/**",
+        "server/tests/ascendia-terrath*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-014-terrath.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54400,
+        54499
+      ]
+    },
+    {
+      "id": "R3-015",
+      "key": "tithe",
+      "slug": "tithe",
+      "release": 3,
+      "titel": "The Tithe Vault en de Tithe Store",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/tithe/**",
+        "server/tests/ascendia-tithe*.test.cjs",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R3-015-tithe.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-016",
+      "key": "tithe-rounds",
+      "slug": "tithe-rounds",
+      "release": 3,
+      "titel": "Tithe Rounds",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-015"
+      ],
+      "paden": [
+        "server/plugins/ascendia/tithe/**",
+        "server/tests/ascendia-tithe-rounds*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-016-tithe-rounds.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-017",
+      "key": "auction",
+      "slug": "auction",
+      "release": 3,
+      "titel": "The High Auction",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/auction/**",
+        "server/tests/ascendia-auction*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-017-auction.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-018",
+      "key": "draw",
+      "slug": "draw",
+      "release": 3,
+      "titel": "The Sunday Draw",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/draw/**",
+        "server/tests/ascendia-draw*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-018-draw.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-019",
+      "key": "wishkeeper",
+      "slug": "wishkeeper",
+      "release": 3,
+      "titel": "Wishkeeper's Gifts",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/wishkeeper/**",
+        "server/tests/ascendia-wishkeeper*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R3-019-wishkeeper.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54500,
+        54599
+      ]
+    },
+    {
+      "id": "R3-020",
+      "key": "gear-laat",
+      "slug": "gear-laat",
+      "release": 3,
+      "titel": "Gear, trede Laat: Umbral, Skyforged, Abyssal en Forsworn",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-001",
+        "R3-007",
+        "R3-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/laat/**",
+        "server/tests/ascendia-gear-laat*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R3-020-gear-laat.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54600,
+        54699
+      ]
+    },
+    {
+      "id": "R3-021",
+      "key": "crown-ring",
+      "slug": "crown-ring",
+      "release": 3,
+      "titel": "De Crown en de Ring of Ascendia",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-015",
+        "R3-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/regalia/**",
+        "server/tests/ascendia-crown-ring*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R3-021-crown-ring.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54700,
+        54799
+      ]
+    },
+    {
+      "id": "R3-022",
+      "key": "elite-chambers",
+      "slug": "elite-chambers",
+      "release": 3,
+      "titel": "Elite chambers",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/chambers/**",
+        "server/tests/ascendia-elite-chambers*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-022-elite-chambers.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-023",
+      "key": "brazier",
+      "slug": "brazier",
+      "release": 3,
+      "titel": "De Offering Brazier",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/brazier/**",
+        "server/tests/ascendia-brazier*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-023-brazier.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-024",
+      "key": "away",
+      "slug": "away",
+      "release": 3,
+      "titel": "Away mode",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/qol/away/**",
+        "server/tests/ascendia-away*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-025",
+      "key": "bulk",
+      "slug": "bulk",
+      "release": 3,
+      "titel": "Bulk openen",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/qol/bulk/**",
+        "server/tests/ascendia-bulk*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-026",
+      "key": "vrienden",
+      "slug": "vrienden",
+      "release": 3,
+      "titel": "De vriendenlijst met wereld, activiteit en Order",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/qol/friends/**",
+        "server/tests/ascendia-friends*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-027",
+      "key": "anti-afk",
+      "slug": "anti-afk",
+      "release": 3,
+      "titel": "AFK-controle bij bosses en één account per speler",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [
+        "server/plugins/ascendia/fairplay/**",
+        "server/tests/ascendia-fairplay*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R3-027-anti-afk.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-028",
+      "key": "annals-3",
+      "slug": "annals-3",
+      "release": 3,
+      "titel": "Annals: de taken voor de content van release 3",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-007",
+        "R3-014",
+        "R3-012",
+        "R3-010",
+        "R3-016"
+      ],
+      "paden": [
+        "server/plugins/ascendia/annals/**",
+        "server/tests/ascendia-annals-3*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-032-annals-kader.md",
+      "specVan": "R1-032",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-029",
+      "key": "climb-6-7",
+      "slug": "climb-6-7",
+      "release": 3,
+      "titel": "De Climbs van Ascension VI en VII van begin tot eind",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-002",
+        "R3-007",
+        "R3-008",
+        "R3-009",
+        "R3-011",
+        "R3-013",
+        "R3-014",
+        "R3-016",
+        "R3-017",
+        "R3-018",
+        "R3-021",
+        "R3-020",
+        "R3-022",
+        "R3-023",
+        "R3-024",
+        "R3-025",
+        "R3-026",
+        "R3-027",
+        "R3-028"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-climb-6-7*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-030",
+      "key": "beta-voorbereiding",
+      "slug": "beta-voorbereiding",
+      "release": 3,
+      "titel": "Open bèta voorbereiden: website, regels en meldpunt",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R2-034"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-031",
+      "key": "balans3",
+      "slug": "balans3",
+      "release": 3,
+      "titel": "Balansronde van release 3",
+      "soort": "BALANS",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/balance/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-032",
+      "key": "sync3",
+      "slug": "sync3",
+      "release": 3,
+      "titel": "Upstream-merge vóór de poort",
+      "soort": "SYNC",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R3-031"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R3-033",
+      "key": "poort3",
+      "slug": "poort3",
+      "release": 3,
+      "titel": "Poort van release 3: open bèta",
+      "soort": "POORT",
+      "fasen": [],
+      "deps": [
+        "R3-032",
+        "R3-030"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-001",
+      "key": "sanctum-ontwerp",
+      "slug": "sanctum-ontwerp",
+      "release": 4,
+      "titel": "Sanctum of Echoes: de speckaart van de hele raid",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-002",
+      "key": "sanctum-hal",
+      "slug": "sanctum-hal",
+      "release": 4,
+      "titel": "Sanctum of Echoes: de Echo Hall",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-001"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/sanctum/**",
+        "server/tests/ascendia-sanctum-hall*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": "R4-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-003",
+      "key": "echo-morvane",
+      "slug": "echo-morvane",
+      "release": 4,
+      "titel": "Sanctum of Echoes: Morvane",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/sanctum/**",
+        "server/tests/ascendia-echo-morvane*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": "R4-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-004",
+      "key": "echo-twin-sirens",
+      "slug": "echo-twin-sirens",
+      "release": 4,
+      "titel": "Sanctum of Echoes: the Twin Sirens",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/sanctum/**",
+        "server/tests/ascendia-echo-twin-sirens*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": "R4-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-005",
+      "key": "echo-calderis",
+      "slug": "echo-calderis",
+      "release": 4,
+      "titel": "Sanctum of Echoes: Calderis",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/sanctum/**",
+        "server/tests/ascendia-echo-calderis*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": "R4-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-006",
+      "key": "echo-nyxara",
+      "slug": "echo-nyxara",
+      "release": 4,
+      "titel": "Sanctum of Echoes: Lady Nyxara",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-002"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/sanctum/**",
+        "server/tests/ascendia-echo-nyxara*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": "R4-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-007",
+      "key": "sanctum-buit",
+      "slug": "sanctum-buit",
+      "release": 4,
+      "titel": "Sanctum of Echoes: de zeldzame tafel, Spirit points en de winkel",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-003",
+        "R4-004",
+        "R4-005",
+        "R4-006"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/sanctum/**",
+        "server/tests/ascendia-sanctum-loot*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
+      "specVan": "R4-001",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54800,
+        54899
+      ]
+    },
+    {
+      "id": "R4-008",
+      "key": "contracts",
+      "slug": "contracts",
+      "release": 4,
+      "titel": "Contracts",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-007"
+      ],
+      "paden": [
+        "server/plugins/ascendia/contracts/**",
+        "server/tests/ascendia-contracts*.test.cjs",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R4-008-contracts.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-009",
+      "key": "warfields-ontwerp",
+      "slug": "warfields-ontwerp",
+      "release": 4,
+      "titel": "The Warfields: de speckaart van de hele raid",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R4-009-warfields-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-010",
+      "key": "warfields-eiland",
+      "slug": "warfields-eiland",
+      "release": 4,
+      "titel": "The Warfields: het eiland en de zes war-camps",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-009"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/warfields/**",
+        "server/tests/ascendia-warfields-island*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-009-warfields-ontwerp.md",
+      "specVan": "R4-009",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-011",
+      "key": "warfields-gear",
+      "slug": "warfields-gear",
+      "release": 4,
+      "titel": "The Warfields: war gear, draughts en War tokens",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-010"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/warfields/**",
+        "server/tests/ascendia-warfields-gear*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R4-009-warfields-ontwerp.md",
+      "specVan": "R4-009",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        54900,
+        54999
+      ]
+    },
+    {
+      "id": "R4-012",
+      "key": "warfields-warlords-1",
+      "slug": "warfields-warlords-1",
+      "release": 4,
+      "titel": "The Warfields: Brakkar, Vel'Sharra en High Marshal Idris",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-011"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/warfields/**",
+        "server/tests/ascendia-warfields-warlords-a*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-009-warfields-ontwerp.md",
+      "specVan": "R4-009",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-013",
+      "key": "warfields-warlords-2",
+      "slug": "warfields-warlords-2",
+      "release": 4,
+      "titel": "The Warfields: the Stonehide, Ky'Zuul en Aelira",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-012"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/warfields/**",
+        "server/tests/ascendia-warfields-warlords-b*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-009-warfields-ontwerp.md",
+      "specVan": "R4-009",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-014",
+      "key": "warfields-buit",
+      "slug": "warfields-buit",
+      "release": 4,
+      "titel": "The Warfields: crests, de Warlord-set en de stand Hard",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-013"
+      ],
+      "paden": [
+        "server/plugins/ascendia/raids/warfields/**",
+        "server/plugins/ascendia/gear/warlord/**",
+        "server/tests/ascendia-warfields-loot*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R4-009-warfields-ontwerp.md",
+      "specVan": "R4-009",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55000,
+        55099
+      ]
+    },
+    {
+      "id": "R4-015",
+      "key": "bastion-last-stand",
+      "slug": "bastion-last-stand",
+      "release": 4,
+      "titel": "Bastion Watch: Last Stand",
+      "soort": "MINIGAME",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bastion/**",
+        "server/tests/ascendia-bastion-last-stand*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-015-bastion-last-stand.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-016",
+      "key": "ancient-ontwerp",
+      "slug": "ancient-ontwerp",
+      "release": 4,
+      "titel": "The Ancient Hunt: de speckaart",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R4-016-ancient-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-017",
+      "key": "ancient-wezens-1",
+      "slug": "ancient-wezens-1",
+      "release": 4,
+      "titel": "The Ancient Hunt: de eerste zeven wezens",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-016"
+      ],
+      "paden": [
+        "server/plugins/ascendia/ancient/**",
+        "server/tests/ascendia-ancient-a*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R4-016-ancient-ontwerp.md",
+      "specVan": "R4-016",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55100,
+        55199
+      ]
+    },
+    {
+      "id": "R4-018",
+      "key": "ancient-wezens-2",
+      "slug": "ancient-wezens-2",
+      "release": 4,
+      "titel": "The Ancient Hunt: de laatste zes wezens",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-017"
+      ],
+      "paden": [
+        "server/plugins/ascendia/ancient/**",
+        "server/tests/ascendia-ancient-b*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R4-016-ancient-ontwerp.md",
+      "specVan": "R4-016",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55200,
+        55299
+      ]
+    },
+    {
+      "id": "R4-019",
+      "key": "ancient-codex",
+      "slug": "ancient-codex",
+      "release": 4,
+      "titel": "The Ancient Hunt: de Codex, de Circle, het Regent-zegel en de winkel",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-018"
+      ],
+      "paden": [
+        "server/plugins/ascendia/ancient/**",
+        "server/tests/ascendia-ancient-codex*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R4-016-ancient-ontwerp.md",
+      "specVan": "R4-016",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55300,
+        55399
+      ]
+    },
+    {
+      "id": "R4-020",
+      "key": "regent",
+      "slug": "regent",
+      "release": 4,
+      "titel": "The Infernal Regent",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/regent/**",
+        "server/tests/ascendia-regent*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R4-020-regent.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55400,
+        55499
+      ]
+    },
+    {
+      "id": "R4-021",
+      "key": "grimoire",
+      "slug": "grimoire",
+      "release": 4,
+      "titel": "Het Huntsman's Grimoire",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/grimoire/**",
+        "server/tests/ascendia-grimoire*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R4-021-grimoire.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55500,
+        55599
+      ]
+    },
+    {
+      "id": "R4-022",
+      "key": "infernal-devourer",
+      "slug": "infernal-devourer",
+      "release": 4,
+      "titel": "Infernal Devourer",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-020"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/infernal/**",
+        "server/tests/ascendia-infernal-devourer*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R4-022-infernal-devourer.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55600,
+        55699
+      ]
+    },
+    {
+      "id": "R4-023",
+      "key": "wings",
+      "slug": "wings",
+      "release": 4,
+      "titel": "Het vleugel-slot",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [
+        "server/plugins/ascendia/wings/**",
+        "server/tests/ascendia-wings*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-023-wings.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-024",
+      "key": "sovereign",
+      "slug": "sovereign",
+      "release": 4,
+      "titel": "The First Sovereign",
+      "soort": "BOSS",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-020",
+        "R4-023"
+      ],
+      "paden": [
+        "server/plugins/ascendia/bosses/sovereign/**",
+        "server/tests/ascendia-sovereign*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R4-024-sovereign.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55700,
+        55799
+      ]
+    },
+    {
+      "id": "R4-025",
+      "key": "sovereign-gear",
+      "slug": "sovereign-gear",
+      "release": 4,
+      "titel": "De Sovereign's Edge en de Sovereign's wings",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-024"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/sovereign/**",
+        "server/tests/ascendia-sovereign-gear*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R4-025-sovereign-gear.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55800,
+        55899
+      ]
+    },
+    {
+      "id": "R4-026",
+      "key": "dawnbringer",
+      "slug": "dawnbringer",
+      "release": 4,
+      "titel": "De Dawnbringer sword en crossbow",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-019"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/dawnbringer/**",
+        "server/tests/ascendia-dawnbringer*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R4-026-dawnbringer.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        55900,
+        55999
+      ]
+    },
+    {
+      "id": "R4-027",
+      "key": "annals-4",
+      "slug": "annals-4",
+      "release": 4,
+      "titel": "Annals: alle zeven boeken en vier rangen compleet",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-007",
+        "R4-014",
+        "R4-024",
+        "R4-021"
+      ],
+      "paden": [
+        "server/plugins/ascendia/annals/**",
+        "server/tests/ascendia-annals-4*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R1-032-annals-kader.md",
+      "specVan": "R1-032",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-028",
+      "key": "mantle",
+      "slug": "mantle",
+      "release": 4,
+      "titel": "De Mantle of Ascendia en de titel Ascended",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-027",
+        "R4-024"
+      ],
+      "paden": [
+        "server/plugins/ascendia/mantle/**",
+        "server/tests/ascendia-mantle*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R4-028-mantle.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        56000,
+        56099
+      ]
+    },
+    {
+      "id": "R4-029",
+      "key": "highscores",
+      "slug": "highscores",
+      "release": 4,
+      "titel": "Highscores: kills, snelste clears en de export voor de site",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [
+        "server/plugins/ascendia/highscores/**",
+        "server/tests/ascendia-highscores-full*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-029-highscores.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-030",
+      "key": "beheer",
+      "slug": "beheer",
+      "release": 4,
+      "titel": "Beheer: sancties, logboek en terugdraaien",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [
+        "server/plugins/ascendia/staff/**",
+        "server/tests/ascendia-staff*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R4-030-beheer.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-031",
+      "key": "climb-8-10",
+      "slug": "climb-8-10",
+      "release": 4,
+      "titel": "De Climbs van Ascension VIII, IX en X van begin tot eind",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-008",
+        "R4-014",
+        "R4-015",
+        "R4-022",
+        "R4-025",
+        "R4-026",
+        "R4-028",
+        "R4-021",
+        "R4-029"
+      ],
+      "paden": [
+        "server/plugins/ascendia/guide/**",
+        "server/tests/ascendia-climb-8-10*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-032",
+      "key": "loadtest",
+      "slug": "loadtest",
+      "release": 4,
+      "titel": "Belastingproef en beveiligingsronde",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-031",
+        "R4-030"
+      ],
+      "paden": [
+        "server/plugins/ascendia/dev/**",
+        "server/tests/ascendia-load*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-033",
+      "key": "productie",
+      "slug": "productie",
+      "release": 4,
+      "titel": "De productieserver: hosting, back-ups, bewaking en een noodplan",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R3-033"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-034",
+      "key": "website",
+      "slug": "website",
+      "release": 4,
+      "titel": "De site met speel-link, regels en highscores",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R4-029"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-035",
+      "key": "balans4",
+      "slug": "balans4",
+      "release": 4,
+      "titel": "Balansronde van release 4",
+      "soort": "BALANS",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-031"
+      ],
+      "paden": [
+        "server/plugins/ascendia/balance/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-036",
+      "key": "sync4",
+      "slug": "sync4",
+      "release": 4,
+      "titel": "Upstream-merge vóór de poort",
+      "soort": "SYNC",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-035",
+        "R4-032"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R4-037",
+      "key": "poort4",
+      "slug": "poort4",
+      "release": 4,
+      "titel": "Poort van release 4: launch",
+      "soort": "POORT",
+      "fasen": [],
+      "deps": [
+        "R4-036",
+        "R4-033",
+        "R4-034"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-001",
+      "key": "juridisch",
+      "slug": "juridisch",
+      "release": 5,
+      "titel": "De juridische toets van store, ranks en kans-pakketten",
+      "soort": "EIGENAAR",
+      "fasen": [],
+      "deps": [
+        "R4-037"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-002",
+      "key": "era-kader",
+      "slug": "era-kader",
+      "release": 5,
+      "titel": "Het Era-raamwerk: één plugin per Era, aan en uit per wereld",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-037"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/core/**",
+        "server/tests/ascendia-eras-core*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-002-era-kader.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-003",
+      "key": "beasts-ontwerp",
+      "slug": "beasts-ontwerp",
+      "release": 5,
+      "titel": "Era of Beasts: de speckaart van de hele Era",
+      "soort": "SPECKAART",
+      "fasen": [
+        "a"
+      ],
+      "deps": [
+        "R5-002"
+      ],
+      "paden": [],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-004",
+      "key": "beasts-gebied",
+      "slug": "beasts-gebied",
+      "release": 5,
+      "titel": "Era of Beasts: het gebied en de monsters",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-003"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/beasts/**",
+        "server/tests/ascendia-beasts-area*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": "R5-003",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        56100,
+        56199
+      ]
+    },
+    {
+      "id": "R5-005",
+      "key": "beasts-rangen",
+      "slug": "beasts-rangen",
+      "release": 5,
+      "titel": "Era of Beasts: de zes rangen en Era pact points",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/beasts/**",
+        "server/tests/ascendia-beasts-ranks*.test.cjs",
+        "server/data/definitions/shops.json"
+      ],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": "R5-003",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-006",
+      "key": "beasts-altar",
+      "slug": "beasts-altar",
+      "release": 5,
+      "titel": "Era of Beasts: de Era Altar en prestige",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-005"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/beasts/**",
+        "server/tests/ascendia-beasts-altar*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": "R5-003",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-007",
+      "key": "beasts-legends",
+      "slug": "beasts-legends",
+      "release": 5,
+      "titel": "Era of Beasts: de drie Era Legends",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/beasts/**",
+        "server/tests/ascendia-beasts-legends*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": "R5-003",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        56200,
+        56299
+      ]
+    },
+    {
+      "id": "R5-008",
+      "key": "beasts-standen",
+      "slug": "beasts-standen",
+      "release": 5,
+      "titel": "Era of Beasts: de zes moeilijkheden van de Era Legends",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-007"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/beasts/**",
+        "server/tests/ascendia-beasts-tiers*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": "R5-003",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-009",
+      "key": "hexbound",
+      "slug": "hexbound",
+      "release": 5,
+      "titel": "De Hexbound-set",
+      "soort": "GEAR",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R5-004"
+      ],
+      "paden": [
+        "server/plugins/ascendia/gear/hexbound/**",
+        "server/tests/ascendia-hexbound*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R5-009-hexbound.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": [
+        56300,
+        56399
+      ]
+    },
+    {
+      "id": "R5-010",
+      "key": "era-pass",
+      "slug": "era-pass",
+      "release": 5,
+      "titel": "De Era Pass: 30 tiers, Iron en Gilded",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R5-005"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/pass/**",
+        "server/tests/ascendia-era-pass*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-010-era-pass.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-011",
+      "key": "era-trail",
+      "slug": "era-trail",
+      "release": 5,
+      "titel": "De Era-Trail, het Era-boek van de Annals en de rang Vanquisher",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-006",
+        "R5-008",
+        "R5-009",
+        "R5-010"
+      ],
+      "paden": [
+        "server/plugins/ascendia/eras/beasts/**",
+        "server/plugins/ascendia/annals/**",
+        "server/tests/ascendia-era-trail*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
+      "specVan": "R5-003",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-012",
+      "key": "ranks",
+      "slug": "ranks",
+      "release": 5,
+      "titel": "De negen supporter-ranks en Patron's Rest",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R5-001"
+      ],
+      "paden": [
+        "server/plugins/ascendia/supporters/**",
+        "server/plugins/ascendia/world/patrons-rest/**",
+        "server/tests/ascendia-supporters*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-012-ranks.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": true,
+      "itemIds": null
+    },
+    {
+      "id": "R5-013",
+      "key": "store",
+      "slug": "store",
+      "release": 5,
+      "titel": "De store-plugin, Ascendia credits en `::claim`",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R5-001"
+      ],
+      "paden": [
+        "server/plugins/ascendia/store/**",
+        "server/tests/ascendia-store*.test.cjs",
+        "server/data/definitions/custom-items.json"
+      ],
+      "spec": "specs/ascendia/R5-013-store.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": true,
+      "itemIds": [
+        56400,
+        56499
+      ]
+    },
+    {
+      "id": "R5-014",
+      "key": "vote",
+      "slug": "vote",
+      "release": 5,
+      "titel": "Stemmen en `::claimvote`",
+      "soort": "SYSTEEM",
+      "fasen": [
+        "a",
+        "b"
+      ],
+      "deps": [
+        "R4-037"
+      ],
+      "paden": [
+        "server/plugins/ascendia/vote/**",
+        "server/tests/ascendia-vote*.test.cjs"
+      ],
+      "spec": "specs/ascendia/R5-014-vote.md",
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-015",
+      "key": "store-items",
+      "slug": "store-items",
+      "release": 5,
+      "titel": "De Patron Scroll, de Radiant Cache, de Ancient Cache en de Gilded Era Pass",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-013",
+        "R5-012",
+        "R5-010"
+      ],
+      "paden": [
+        "server/plugins/ascendia/store/**",
+        "server/tests/ascendia-store-items*.test.cjs",
+        "server/data/definitions/custom-items.json",
+        "server/data/models/**"
+      ],
+      "spec": "specs/ascendia/R5-013-store.md",
+      "specVan": "R5-013",
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": true,
+      "itemIds": [
+        56500,
+        56599
+      ]
+    },
+    {
+      "id": "R5-016",
+      "key": "caches",
+      "slug": "caches",
+      "release": 5,
+      "titel": "Hidden caches in Highgate",
+      "soort": "RAAMWERK",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R4-037"
+      ],
+      "paden": [
+        "server/plugins/ascendia/world/highgate/**",
+        "server/tests/ascendia-caches*.test.cjs"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-017",
+      "key": "balans5",
+      "slug": "balans5",
+      "release": 5,
+      "titel": "Balansronde van release 5",
+      "soort": "BALANS",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-011",
+        "R5-016",
+        "R5-014"
+      ],
+      "paden": [
+        "server/plugins/ascendia/balance/**"
+      ],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-018",
+      "key": "sync5",
+      "slug": "sync5",
+      "release": 5,
+      "titel": "Upstream-merge vóór de poort",
+      "soort": "SYNC",
+      "fasen": [
+        ""
+      ],
+      "deps": [
+        "R5-017"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": false,
+      "voorwaardelijk": false,
+      "itemIds": null
+    },
+    {
+      "id": "R5-019",
+      "key": "poort5",
+      "slug": "poort5",
+      "release": 5,
+      "titel": "Poort van release 5",
+      "soort": "POORT",
+      "fasen": [],
+      "deps": [
+        "R5-018",
+        "R5-001"
+      ],
+      "paden": [],
+      "spec": null,
+      "specVan": null,
+      "kern": false,
+      "eigenaar": true,
+      "voorwaardelijk": false,
+      "itemIds": null
+    }
+  ]
+}

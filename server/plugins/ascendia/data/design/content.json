@@ -1,0 +1,548 @@
+{
+  "uitleg": "Vaste cijfers en namen uit het ontwerp. Alleen de eigenaar wijzigt dit bestand. hp null betekent: de speckaart legt het vast.",
+  "bonusplafond_procent": 1000,
+  "bosses": [
+    {
+      "key": "vexa",
+      "naam": "Vexa, the Dune Matriarch",
+      "hp": 12000,
+      "soort": "Greater foe; de eerste echte boss",
+      "sleutel": "boss.vexa"
+    },
+    {
+      "key": "shardback",
+      "naam": "The Shardback",
+      "hp": null,
+      "soort": "Wereldboss, elke 4 uur, HP schaalt mee, eigen drop rate",
+      "sleutel": "boss.shardback"
+    },
+    {
+      "key": "colossi",
+      "naam": "The Colossi",
+      "hp": 60000,
+      "soort": "Drie reuzen, één per combat-stijl",
+      "sleutel": "boss.colossi"
+    },
+    {
+      "key": "lunar_wardens",
+      "naam": "The Lunar Wardens",
+      "hp": 600000,
+      "soort": "Crimson, Azure en Umbral; droppen Lunarite",
+      "sleutel": "boss.lunar_wardens"
+    },
+    {
+      "key": "starborn",
+      "naam": "The Starborn",
+      "hp": 600000,
+      "soort": "Tegenhangers van de Wardens met eigen mechanieken",
+      "sleutel": "boss.starborn"
+    },
+    {
+      "key": "zenith_sentinel",
+      "naam": "The Zenith Sentinel",
+      "hp": null,
+      "soort": "Bewaker van de Zenith Trial",
+      "sleutel": "boss.zenith_sentinel"
+    },
+    {
+      "key": "gravewarden",
+      "naam": "The Gravewarden",
+      "hp": 30000,
+      "soort": "Alpha-monster van Slayer",
+      "sleutel": "boss.gravewarden"
+    },
+    {
+      "key": "obsidian_wyrm",
+      "naam": "The Obsidian Wyrm",
+      "hp": 1000000,
+      "soort": "Draak met één lange fase",
+      "sleutel": "boss.obsidian_wyrm"
+    },
+    {
+      "key": "maulgar",
+      "naam": "Maulgar the Devourer",
+      "hp": 2000000,
+      "soort": "Loopt tussen voedselbronnen; basis van de Devourer-lijn",
+      "sleutel": "boss.maulgar"
+    },
+    {
+      "key": "venomcrest_hydra",
+      "naam": "The Venomcrest Hydra",
+      "hp": 1500000,
+      "soort": "Vraagt 50.000 schade voor buit",
+      "sleutel": "boss.venomcrest_hydra"
+    },
+    {
+      "key": "terrath",
+      "naam": "Terrath, the Living Mountain",
+      "hp": null,
+      "soort": "Pilaren die geen spatschade nemen",
+      "sleutel": "boss.terrath"
+    },
+    {
+      "key": "infernal_regent",
+      "naam": "The Infernal Regent",
+      "hp": 4000000,
+      "soort": "Sleutel-boss; toegang met een Regent-zegel",
+      "sleutel": "boss.infernal_regent"
+    },
+    {
+      "key": "first_sovereign",
+      "naam": "The First Sovereign",
+      "hp": 10000000,
+      "soort": "Eindboss, 1 tot 8 spelers; +2.000.000 HP per extra speler",
+      "sleutel": "boss.first_sovereign"
+    }
+  ],
+  "raids": [
+    {
+      "key": "skyhold",
+      "naam": "The Skyhold",
+      "vorm": "Kamers met een eindboss",
+      "standen": [
+        "normal",
+        "hard",
+        "expert"
+      ],
+      "sleutel": "raid.skyhold"
+    },
+    {
+      "key": "rimevault",
+      "naam": "Rimevault",
+      "vorm": "Kamers met een ijsthema; de eerste kamer zonder tijdslimiet",
+      "standen": [
+        "normal"
+      ],
+      "sleutel": "raid.rimevault"
+    },
+    {
+      "key": "maelstrom",
+      "naam": "The Maelstrom",
+      "vorm": "Zee-raid met eigen punten",
+      "standen": [
+        "normal"
+      ],
+      "sleutel": "raid.maelstrom"
+    },
+    {
+      "key": "sanctum",
+      "naam": "Sanctum of Echoes",
+      "vorm": "De Echo Hall leidt naar één van vier Echo Lords",
+      "standen": [
+        "normal"
+      ],
+      "sleutel": "raid.sanctum"
+    },
+    {
+      "key": "warfields",
+      "naam": "The Warfields",
+      "vorm": "Zes war-camps en een kasteel met zes Warlords",
+      "standen": [
+        "easy",
+        "hard"
+      ],
+      "sleutel": "raid.warfields"
+    }
+  ],
+  "echo_lords": [
+    {
+      "key": "echo_morvane",
+      "naam": "Morvane"
+    },
+    {
+      "key": "echo_twin_sirens",
+      "naam": "the Twin Sirens"
+    },
+    {
+      "key": "echo_calderis",
+      "naam": "Calderis"
+    },
+    {
+      "key": "echo_nyxara",
+      "naam": "Lady Nyxara"
+    }
+  ],
+  "warlords": [
+    "Brakkar",
+    "Vel'Sharra",
+    "High Marshal Idris",
+    "the Stonehide",
+    "Ky'Zuul",
+    "Aelira"
+  ],
+  "war_gear": [
+    "Crude",
+    "Tempered",
+    "Masterwork",
+    "Exalted"
+  ],
+  "war_draughts": [
+    "Sweep",
+    "Wrath",
+    "Swiftness",
+    "Bounty"
+  ],
+  "minigames": [
+    {
+      "key": "bastion.standard",
+      "naam": "Bastion Watch: Standard",
+      "sleutel": "minigame.bastion.standard"
+    },
+    {
+      "key": "bastion.siege",
+      "naam": "Bastion Watch: Siege",
+      "sleutel": "minigame.bastion.siege"
+    },
+    {
+      "key": "bastion.daily",
+      "naam": "Bastion Watch: Daily Watch",
+      "sleutel": "minigame.bastion.daily"
+    },
+    {
+      "key": "bastion.last_stand",
+      "naam": "Bastion Watch: Last Stand",
+      "sleutel": "minigame.bastion.last_stand"
+    },
+    {
+      "key": "zenith_trial",
+      "naam": "The Zenith Trial",
+      "sleutel": "minigame.zenith_trial"
+    },
+    {
+      "key": "proving_pit",
+      "naam": "The Proving Pit",
+      "sleutel": "minigame.proving_pit"
+    },
+    {
+      "key": "skirmishes",
+      "naam": "Skirmishes",
+      "sleutel": "minigame.skirmishes"
+    },
+    {
+      "key": "wheel_of_stars",
+      "naam": "Wheel of Stars",
+      "sleutel": "minigame.wheel_of_stars"
+    },
+    {
+      "key": "tithe_rounds",
+      "naam": "Tithe Rounds",
+      "sleutel": "minigame.tithe_rounds"
+    }
+  ],
+  "valuta": [
+    {
+      "key": "coins",
+      "naam": "Coins",
+      "bron": "Alles",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "sunmarks",
+      "naam": "Sunmarks",
+      "bron": "1.000 coins per stuk",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "sunseals",
+      "naam": "Sunseals",
+      "bron": "De grootste eenheid, voor dure handel",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "trophy_tickets",
+      "naam": "Trophy tickets",
+      "bron": "Kills op monsters en bosses",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "trophy_seals",
+      "naam": "Trophy seals",
+      "bron": "Gebundelde Trophy tickets",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "slayer_points",
+      "naam": "Slayer points",
+      "bron": "Slayer-taken",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "bastion_marks",
+      "naam": "Bastion marks",
+      "bron": "Bastion Watch",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "watch_tickets",
+      "naam": "Watch tickets",
+      "bron": "Bastion Watch",
+      "actief_vanaf_release": 1
+    },
+    {
+      "key": "maelstrom_points",
+      "naam": "Maelstrom points",
+      "bron": "The Maelstrom",
+      "actief_vanaf_release": 3
+    },
+    {
+      "key": "tithe_coins",
+      "naam": "Tithe coins",
+      "bron": "Drops inleveren bij The Tithe Vault",
+      "actief_vanaf_release": 3
+    },
+    {
+      "key": "contract_points",
+      "naam": "Contract points",
+      "bron": "Contracts",
+      "actief_vanaf_release": 4
+    },
+    {
+      "key": "spirit_points",
+      "naam": "Spirit points",
+      "bron": "Sanctum of Echoes",
+      "actief_vanaf_release": 4
+    },
+    {
+      "key": "war_tokens",
+      "naam": "War tokens",
+      "bron": "The Warfields",
+      "actief_vanaf_release": 4
+    },
+    {
+      "key": "ancient_hunt_points",
+      "naam": "Ancient hunt points",
+      "bron": "The Ancient Hunt",
+      "actief_vanaf_release": 4
+    },
+    {
+      "key": "era_pact_points",
+      "naam": "Era pact points",
+      "bron": "Het Era-gebied",
+      "actief_vanaf_release": 5
+    },
+    {
+      "key": "ascendia_credits",
+      "naam": "Ascendia credits",
+      "bron": "De store",
+      "actief_vanaf_release": 5
+    }
+  ],
+  "gear_ladder": [
+    {
+      "tier": 1,
+      "key": "ironbark",
+      "naam": "Ironbark",
+      "trede": "Start"
+    },
+    {
+      "tier": 2,
+      "key": "duskweave",
+      "naam": "Duskweave",
+      "trede": "Start"
+    },
+    {
+      "tier": 3,
+      "key": "stormhide",
+      "naam": "Stormhide",
+      "trede": "Start"
+    },
+    {
+      "tier": 4,
+      "key": "wyrmscale",
+      "naam": "Wyrmscale",
+      "trede": "Midden"
+    },
+    {
+      "tier": 5,
+      "key": "tidecaller",
+      "naam": "Tidecaller",
+      "trede": "Midden"
+    },
+    {
+      "tier": 6,
+      "key": "prismshard",
+      "naam": "Prismshard",
+      "trede": "Midden"
+    },
+    {
+      "tier": 7,
+      "key": "aetherite",
+      "naam": "Aetherite",
+      "trede": "Midden"
+    },
+    {
+      "tier": 8,
+      "key": "umbral",
+      "naam": "Umbral",
+      "trede": "Laat"
+    },
+    {
+      "tier": 9,
+      "key": "skyforged",
+      "naam": "Skyforged",
+      "trede": "Laat"
+    },
+    {
+      "tier": 10,
+      "key": "abyssal",
+      "naam": "Abyssal",
+      "trede": "Laat"
+    },
+    {
+      "tier": 11,
+      "key": "forsworn",
+      "naam": "Forsworn",
+      "trede": "Laat"
+    }
+  ],
+  "speciale_gear": [
+    {
+      "key": "devourer",
+      "naam": "Devourer",
+      "bron": "Maulgar the Devourer"
+    },
+    {
+      "key": "hexbound",
+      "naam": "Hexbound",
+      "bron": "Het Era-gebied; opwaardering van de Era-set"
+    },
+    {
+      "key": "warlord",
+      "naam": "Warlord",
+      "bron": "The Warfields op Hard; dropt als gebroken stukken"
+    },
+    {
+      "key": "venomcrest",
+      "naam": "Venomcrest",
+      "bron": "The Venomcrest Hydra"
+    },
+    {
+      "key": "infernal_devourer",
+      "naam": "Infernal Devourer",
+      "bron": "Gesmeed uit Devourer; valt na 27 tot 45 uur combat terug"
+    },
+    {
+      "key": "lunarite",
+      "naam": "Lunarite",
+      "bron": "Lunar Wardens en Starborn; 250% drop rate als set, vergaat na 2,5 uur combat"
+    }
+  ],
+  "modi": [
+    {
+      "key": "standard",
+      "naam": "Standard"
+    },
+    {
+      "key": "ironsworn",
+      "naam": "Ironsworn"
+    },
+    {
+      "key": "oathsworn",
+      "naam": "Oathsworn"
+    },
+    {
+      "key": "ironband",
+      "naam": "Ironband"
+    }
+  ],
+  "technieken": [
+    "Quickhand",
+    "Arc",
+    "Crushing Blow",
+    "Double Strike",
+    "Overwhelm"
+  ],
+  "eras": [
+    "Era of Frost",
+    "Era of the North",
+    "Era of the Black Tide",
+    "Era of Beasts"
+  ],
+  "era_rangen": [
+    "Initiate",
+    "Tracker",
+    "Warcaller",
+    "Beastmaster",
+    "Primeval",
+    "Vanquisher"
+  ],
+  "supporter_rangen": [
+    "Patron",
+    "Benefactor",
+    "Luminary",
+    "Paragon",
+    "Exalted",
+    "Highborn",
+    "Seraphic",
+    "Mythic",
+    "Peerless"
+  ],
+  "vaste_cijfers": {
+    "private_chamber_trophy_tickets": 25000,
+    "elite_chamber_hp": 200000,
+    "zenith_trial_trophy_tickets": 10000,
+    "sunmark_in_coins": 1000,
+    "market_koopaanbieding_dagen": 14,
+    "forging_standaardkans_procent": 85,
+    "lunar_sword_kans_procent": 40,
+    "lunarite_set_droprate_procent": 250,
+    "lunarite_combat_uren": 2.5,
+    "infernal_devourer_combat_uren": [
+      27,
+      45
+    ],
+    "oathsworn_tithe_factor": 1.3,
+    "order_max_leden": 12,
+    "order_bond_max_procent": 12,
+    "slayer_streak_max_bij": 250,
+    "slayer_streak_max_bonus_procent": 50,
+    "alpha_slayer_level": 110,
+    "contract_afkoop_punten": 500,
+    "sanctum_zeldzame_kans": "1/10",
+    "sanctum_zeldzame_tafel": 39,
+    "hydra_schade_voor_buit": 50000,
+    "sovereign_hp_per_extra_speler": 2000000,
+    "sovereign_max_spelers": 8,
+    "sovereigns_edge_procent_per_scherf": 5,
+    "sovereigns_edge_max_procent": 105,
+    "grimoire_paginas_per_tier": 48,
+    "grimoire_tiers": 5,
+    "grimoire_droprate_malus_procent": 25,
+    "codex_paginas": 15,
+    "ancient_hunt_wezens": 13,
+    "tithe_rounds_max_rolls": 480,
+    "tithe_rounds_schatten": 120,
+    "sunday_draw_winnaar_procent": 90,
+    "wheel_duur_minuten": [
+      15,
+      60
+    ],
+    "wheel_bonus_procent": [
+      100,
+      500
+    ],
+    "wheel_bewaarde_uitkomsten": 5,
+    "wheel_garantie_na": 10,
+    "bulk_openen_max": 10000,
+    "crown_ring_tithe_coins": 50000000,
+    "attunement_max_level": 45,
+    "companion_max_tier": 10,
+    "hulp_companions": 11,
+    "raid_max_spelers": 6,
+    "shardback_uren": 4,
+    "era_altar_levels": 120,
+    "era_prestige_procent": 5,
+    "era_prestige_max_procent": 50,
+    "era_pass_tiers": 30,
+    "annals_boeken": 7,
+    "annals_rangen": 4,
+    "bastion_boss_golven": [
+      25,
+      50,
+      75,
+      100
+    ],
+    "bastion_last_stand_golven": 50,
+    "bastion_max_decrees": 6
+  }
+}

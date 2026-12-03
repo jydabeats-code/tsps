@@ -1,0 +1,6 @@
+{
+  "uitleg": "Gegenereerde bestanden van TSPS die nooit met de hand bewerkt mogen worden. De taak 'aannames' in release 0 vult deze lijst met globs.",
+  "gegenereerd": [
+    "server/data/**/npc-dialogues.json"
+  ]
+}

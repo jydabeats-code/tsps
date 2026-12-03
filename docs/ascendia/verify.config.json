@@ -1,0 +1,19 @@
+{
+  "uitleg": "De commando's waarmee verify.mjs bouwt en test. Ze zijn afgeleid uit de documentatie van TSPS. De eigenaar zet 'bevestigd' op true zodra de verkenning (R0-003) ze gedraaid heeft. Alleen de eigenaar wijzigt dit bestand.",
+  "bevestigd": false,
+  "build": {
+    "cwd": "server",
+    "cmd": "yarn build"
+  },
+  "test": {
+    "cwd": "server",
+    "cmd": "node --test",
+    "dir": "tests",
+    "patroon": "^ascendia-.*\\.test\\.cjs$"
+  },
+  "codePrefixes": [
+    "server/",
+    "scripts/",
+    "client/"
+  ]
+}

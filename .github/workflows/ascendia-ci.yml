@@ -1,0 +1,37 @@
+name: Ascendia CI
+
+# Draait op elke pull request naar de hoofdbranch. Maak deze check verplicht in de branch-bescherming.
+# De workflows van TSPS zelf draaien alleen in hun eigen repository; dit is de onze.
+# De installatiestap is afgeleid uit de documentatie van TSPS; de taak 'ci' in release 0 maakt hem passend.
+on:
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ascendia-ci-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    verify:
+        name: Ascendia CI
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        env:
+            ASCENDIA_BRANCH: ${{ github.head_ref }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+            - run: corepack enable
+            - name: Paden en namen
+              run: node scripts/ascendia/verify.mjs --ci --alleen-paden
+            - name: Afhankelijkheden
+              run: npm run setup
+            - name: Build, tests en controles
+              run: node scripts/ascendia/verify.mjs --ci

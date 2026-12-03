@@ -1,0 +1,491 @@
+{
+  "uitleg": "De tien Ascensions en hun Climbs. Alleen de eigenaar wijzigt dit bestand. Een stap-id verdwijnt nooit; een Climb die live is, verandert niet.",
+  "staptypes": [
+    "boss_kill",
+    "npc_kill",
+    "skill_level",
+    "own_item",
+    "own_set",
+    "log_complete",
+    "raid_clear",
+    "minigame_wave",
+    "mastery_level",
+    "slayer_streak",
+    "counter",
+    "path_complete",
+    "flag"
+  ],
+  "verboden_op_climb": [
+    "own_item",
+    "log_complete"
+  ],
+  "ascensions": [
+    {
+      "nummer": 1,
+      "romeins": "I",
+      "naam": "First Light",
+      "climb": [
+        {
+          "id": "asc1.modus",
+          "type": "flag",
+          "tekst": "Kies je modus",
+          "vlag": "mode-chosen"
+        },
+        {
+          "id": "asc1.rondleiding",
+          "type": "flag",
+          "tekst": "Volg de rondleiding door Highgate",
+          "vlag": "tour-done"
+        },
+        {
+          "id": "asc1.kills",
+          "type": "counter",
+          "tekst": "Versla tien monsters",
+          "teller": "kills.total",
+          "aantal": 10
+        },
+        {
+          "id": "asc1.smeden",
+          "type": "counter",
+          "tekst": "Smeed je eerste item bij The Anvil",
+          "teller": "forge.total",
+          "aantal": 1
+        },
+        {
+          "id": "asc1.preset",
+          "type": "counter",
+          "tekst": "Bewaar een preset",
+          "teller": "presets.saved",
+          "aantal": 1
+        }
+      ],
+      "opent": [
+        "travel.network",
+        "slayer.field",
+        "forge.tier2",
+        "log.collection"
+      ]
+    },
+    {
+      "nummer": 2,
+      "romeins": "II",
+      "naam": "Tempered",
+      "climb": [
+        {
+          "id": "asc2.slayer",
+          "type": "counter",
+          "tekst": "Voltooi je eerste Slayer-taak",
+          "teller": "slayer.tasks",
+          "aantal": 1
+        },
+        {
+          "id": "asc2.set",
+          "type": "own_set",
+          "tekst": "Draag een volledige starter-set",
+          "een_van": [
+            "ironbark",
+            "duskweave",
+            "stormhide"
+          ]
+        },
+        {
+          "id": "asc2.verzamelskill",
+          "type": "skill_level",
+          "tekst": "Haal level 30 in Woodcutting, Mining of Fishing",
+          "een_van": [
+            "woodcutting",
+            "mining",
+            "fishing"
+          ],
+          "level": 30
+        },
+        {
+          "id": "asc2.combat",
+          "type": "skill_level",
+          "tekst": "Haal level 40 in Attack, Strength, Ranged of Magic",
+          "een_van": [
+            "attack",
+            "strength",
+            "ranged",
+            "magic"
+          ],
+          "level": 40
+        }
+      ],
+      "opent": [
+        "system.boons",
+        "minigame.bastion.standard",
+        "companion.slot.lead",
+        "market.board"
+      ]
+    },
+    {
+      "nummer": 3,
+      "romeins": "III",
+      "naam": "Proven",
+      "climb": [
+        {
+          "id": "asc3.streak",
+          "type": "slayer_streak",
+          "tekst": "Haal een Slayer-streak van 10",
+          "aantal": 10
+        },
+        {
+          "id": "asc3.boon",
+          "type": "counter",
+          "tekst": "Open je eerste boon",
+          "teller": "boons.unlocked",
+          "aantal": 1
+        },
+        {
+          "id": "asc3.bastion",
+          "type": "minigame_wave",
+          "tekst": "Haal golf 10 in Bastion Watch",
+          "minigame": "bastion.standard",
+          "golf": 10
+        },
+        {
+          "id": "asc3.tier2",
+          "type": "counter",
+          "tekst": "Smeed een item van de tweede tier",
+          "teller": "forge.tier2",
+          "aantal": 1
+        }
+      ],
+      "opent": [
+        "boss.vexa",
+        "system.attunement",
+        "chambers.private",
+        "boss.shardback",
+        "era.area"
+      ]
+    },
+    {
+      "nummer": 4,
+      "romeins": "IV",
+      "naam": "Sworn",
+      "climb": [
+        {
+          "id": "asc4.vexa",
+          "type": "boss_kill",
+          "tekst": "Versla Vexa, the Dune Matriarch",
+          "boss": "vexa",
+          "aantal": 1
+        },
+        {
+          "id": "asc4.attunement",
+          "type": "mastery_level",
+          "tekst": "Breng een wapen naar attunement level 10",
+          "level": 10
+        },
+        {
+          "id": "asc4.bastion",
+          "type": "minigame_wave",
+          "tekst": "Versla de boss van golf 25 in Bastion Watch",
+          "minigame": "bastion.standard",
+          "golf": 25
+        },
+        {
+          "id": "asc4.set",
+          "type": "own_set",
+          "tekst": "Draag een volledige Stormhide-set",
+          "een_van": [
+            "stormhide"
+          ]
+        }
+      ],
+      "opent": [
+        "system.orders",
+        "raid.skyhold",
+        "raid.rimevault",
+        "minigame.bastion.siege",
+        "minigame.bastion.daily",
+        "companion.slot.elite",
+        "companion.helpers"
+      ]
+    },
+    {
+      "nummer": 5,
+      "romeins": "V",
+      "naam": "Starbound",
+      "climb": [
+        {
+          "id": "asc5.raid",
+          "type": "raid_clear",
+          "tekst": "Voltooi The Skyhold of Rimevault",
+          "een_van": [
+            "skyhold",
+            "rimevault"
+          ],
+          "aantal": 1
+        },
+        {
+          "id": "asc5.order",
+          "type": "flag",
+          "tekst": "Sluit je aan bij een Order of richt er zelf een op",
+          "vlag": "order-member"
+        },
+        {
+          "id": "asc5.attunement",
+          "type": "mastery_level",
+          "tekst": "Breng een wapen naar attunement level 20",
+          "level": 20
+        },
+        {
+          "id": "asc5.siege",
+          "type": "minigame_wave",
+          "tekst": "Haal golf 25 in Bastion Watch op Siege",
+          "minigame": "bastion.siege",
+          "golf": 25
+        }
+      ],
+      "opent": [
+        "boss.colossi",
+        "boss.lunar_wardens",
+        "boss.starborn",
+        "boss.zenith_sentinel",
+        "minigame.zenith_trial",
+        "minigame.proving_pit",
+        "minigame.skirmishes",
+        "system.emblems",
+        "system.halos",
+        "system.wards",
+        "system.eternal_boons"
+      ]
+    },
+    {
+      "nummer": 6,
+      "romeins": "VI",
+      "naam": "Alpha",
+      "climb": [
+        {
+          "id": "asc6.warden",
+          "type": "boss_kill",
+          "tekst": "Versla een Lunar Warden",
+          "een_van": [
+            "lunar_warden_crimson",
+            "lunar_warden_azure",
+            "lunar_warden_umbral"
+          ],
+          "aantal": 1
+        },
+        {
+          "id": "asc6.trial",
+          "type": "counter",
+          "tekst": "Haal The Zenith Trial",
+          "teller": "zenith_trial.clears",
+          "aantal": 1
+        },
+        {
+          "id": "asc6.slayer",
+          "type": "skill_level",
+          "tekst": "Haal Slayer-level 110",
+          "een_van": [
+            "slayer"
+          ],
+          "level": 110
+        },
+        {
+          "id": "asc6.attunement",
+          "type": "mastery_level",
+          "tekst": "Breng een wapen naar attunement level 25",
+          "level": 25
+        }
+      ],
+      "opent": [
+        "slayer.alpha",
+        "boss.gravewarden",
+        "boss.obsidian_wyrm",
+        "raid.maelstrom",
+        "companion.slot.empowered",
+        "companion.fusion",
+        "minigame.wheel_of_stars",
+        "chambers.elite"
+      ]
+    },
+    {
+      "nummer": 7,
+      "romeins": "VII",
+      "naam": "Giantsbane",
+      "climb": [
+        {
+          "id": "asc7.alpha",
+          "type": "counter",
+          "tekst": "Voltooi een Alpha-taak",
+          "teller": "slayer.alpha_tasks",
+          "aantal": 1
+        },
+        {
+          "id": "asc7.gravewarden",
+          "type": "boss_kill",
+          "tekst": "Versla The Gravewarden",
+          "boss": "gravewarden",
+          "aantal": 1
+        },
+        {
+          "id": "asc7.wyrm",
+          "type": "boss_kill",
+          "tekst": "Versla The Obsidian Wyrm",
+          "boss": "obsidian_wyrm",
+          "aantal": 1
+        },
+        {
+          "id": "asc7.maelstrom",
+          "type": "raid_clear",
+          "tekst": "Voltooi The Maelstrom",
+          "een_van": [
+            "maelstrom"
+          ],
+          "aantal": 1
+        }
+      ],
+      "opent": [
+        "boss.maulgar",
+        "boss.venomcrest_hydra",
+        "boss.terrath",
+        "tithe.vault",
+        "minigame.tithe_rounds",
+        "event.high_auction",
+        "event.sunday_draw",
+        "system.wishkeeper"
+      ]
+    },
+    {
+      "nummer": 8,
+      "romeins": "VIII",
+      "naam": "Warbound",
+      "climb": [
+        {
+          "id": "asc8.maulgar",
+          "type": "boss_kill",
+          "tekst": "Versla Maulgar the Devourer",
+          "boss": "maulgar",
+          "aantal": 1
+        },
+        {
+          "id": "asc8.hydra",
+          "type": "boss_kill",
+          "tekst": "Versla The Venomcrest Hydra",
+          "boss": "venomcrest_hydra",
+          "aantal": 1
+        },
+        {
+          "id": "asc8.terrath",
+          "type": "boss_kill",
+          "tekst": "Versla Terrath, the Living Mountain",
+          "boss": "terrath",
+          "aantal": 1
+        },
+        {
+          "id": "asc8.tithe",
+          "type": "counter",
+          "tekst": "Lever een item in bij The Tithe Vault",
+          "teller": "tithe.deposits",
+          "aantal": 1
+        }
+      ],
+      "opent": [
+        "raid.sanctum",
+        "raid.warfields",
+        "slayer.contracts",
+        "minigame.bastion.last_stand"
+      ]
+    },
+    {
+      "nummer": 9,
+      "romeins": "IX",
+      "naam": "Ancient",
+      "climb": [
+        {
+          "id": "asc9.morvane",
+          "type": "boss_kill",
+          "tekst": "Versla Echo Lord Morvane",
+          "boss": "echo_morvane",
+          "aantal": 1
+        },
+        {
+          "id": "asc9.sirens",
+          "type": "boss_kill",
+          "tekst": "Versla the Twin Sirens",
+          "boss": "echo_twin_sirens",
+          "aantal": 1
+        },
+        {
+          "id": "asc9.calderis",
+          "type": "boss_kill",
+          "tekst": "Versla Echo Lord Calderis",
+          "boss": "echo_calderis",
+          "aantal": 1
+        },
+        {
+          "id": "asc9.nyxara",
+          "type": "boss_kill",
+          "tekst": "Versla Lady Nyxara",
+          "boss": "echo_nyxara",
+          "aantal": 1
+        },
+        {
+          "id": "asc9.warfields",
+          "type": "raid_clear",
+          "tekst": "Voltooi The Warfields op Hard",
+          "een_van": [
+            "warfields"
+          ],
+          "stand": "hard",
+          "aantal": 1
+        },
+        {
+          "id": "asc9.laststand",
+          "type": "minigame_wave",
+          "tekst": "Haal golf 25 in Last Stand",
+          "minigame": "bastion.last_stand",
+          "golf": 25
+        }
+      ],
+      "opent": [
+        "slayer.ancient_hunt",
+        "boss.infernal_regent",
+        "system.grimoire",
+        "gear.infernal_devourer"
+      ]
+    },
+    {
+      "nummer": 10,
+      "romeins": "X",
+      "naam": "Ascended",
+      "climb": [
+        {
+          "id": "asc10.circle",
+          "type": "counter",
+          "tekst": "Voltooi een Ancient Circle",
+          "teller": "ancient.circles",
+          "aantal": 1
+        },
+        {
+          "id": "asc10.regent",
+          "type": "boss_kill",
+          "tekst": "Versla The Infernal Regent",
+          "boss": "infernal_regent",
+          "aantal": 1
+        },
+        {
+          "id": "asc10.attunement",
+          "type": "mastery_level",
+          "tekst": "Breng een wapen naar attunement level 35",
+          "level": 35
+        },
+        {
+          "id": "asc10.contracts",
+          "type": "counter",
+          "tekst": "Voltooi tien Contracts",
+          "teller": "contracts.completed",
+          "aantal": 10
+        }
+      ],
+      "opent": [
+        "boss.first_sovereign",
+        "title.ascended"
+      ]
+    }
+  ]
+}

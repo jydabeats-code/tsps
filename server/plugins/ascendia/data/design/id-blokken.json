@@ -1,0 +1,343 @@
+{
+  "uitleg": "Vaste blokken item-ids, één per taak die items toevoegt. Ids onder 51000 blijven voor TSPS. Alleen de eigenaar wijzigt dit bestand.",
+  "start": 51000,
+  "grootte": 100,
+  "blokken": [
+    {
+      "taak": "R1-002",
+      "sleutel": "valuta",
+      "van": 51000,
+      "tot": 51099
+    },
+    {
+      "taak": "R1-006",
+      "sleutel": "gear-start",
+      "van": 51100,
+      "tot": 51199
+    },
+    {
+      "taak": "R1-010",
+      "sleutel": "slayer-streak",
+      "van": 51200,
+      "tot": 51299
+    },
+    {
+      "taak": "R1-017",
+      "sleutel": "glyphcrafting",
+      "van": 51300,
+      "tot": 51399
+    },
+    {
+      "taak": "R1-018",
+      "sleutel": "gatherer",
+      "van": 51400,
+      "tot": 51499
+    },
+    {
+      "taak": "R1-023",
+      "sleutel": "bastion-winkel",
+      "van": 51500,
+      "tot": 51599
+    },
+    {
+      "taak": "R1-024",
+      "sleutel": "companions",
+      "van": 51600,
+      "tot": 51699
+    },
+    {
+      "taak": "R1-027",
+      "sleutel": "vexa",
+      "van": 51700,
+      "tot": 51799
+    },
+    {
+      "taak": "R1-028",
+      "sleutel": "attunement",
+      "van": 51800,
+      "tot": 51899
+    },
+    {
+      "taak": "R1-030",
+      "sleutel": "shardback",
+      "van": 51900,
+      "tot": 51999
+    },
+    {
+      "taak": "R2-007",
+      "sleutel": "skyhold-buit",
+      "van": 52000,
+      "tot": 52099
+    },
+    {
+      "taak": "R2-011",
+      "sleutel": "rimevault-buit",
+      "van": 52100,
+      "tot": 52199
+    },
+    {
+      "taak": "R2-014",
+      "sleutel": "companions-elite",
+      "van": 52200,
+      "tot": 52299
+    },
+    {
+      "taak": "R2-016",
+      "sleutel": "colossi",
+      "van": 52300,
+      "tot": 52399
+    },
+    {
+      "taak": "R2-017",
+      "sleutel": "colossus-staffs",
+      "van": 52400,
+      "tot": 52499
+    },
+    {
+      "taak": "R2-018",
+      "sleutel": "lunar-wardens",
+      "van": 52500,
+      "tot": 52599
+    },
+    {
+      "taak": "R2-019",
+      "sleutel": "lunarite",
+      "van": 52600,
+      "tot": 52699
+    },
+    {
+      "taak": "R2-020",
+      "sleutel": "starborn",
+      "van": 52700,
+      "tot": 52799
+    },
+    {
+      "taak": "R2-021",
+      "sleutel": "zenith-trial",
+      "van": 52800,
+      "tot": 52899
+    },
+    {
+      "taak": "R2-022",
+      "sleutel": "zenith-sentinel",
+      "van": 52900,
+      "tot": 52999
+    },
+    {
+      "taak": "R2-025",
+      "sleutel": "emblems",
+      "van": 53000,
+      "tot": 53099
+    },
+    {
+      "taak": "R2-026",
+      "sleutel": "halos",
+      "van": 53100,
+      "tot": 53199
+    },
+    {
+      "taak": "R2-027",
+      "sleutel": "wards",
+      "van": 53200,
+      "tot": 53299
+    },
+    {
+      "taak": "R2-029",
+      "sleutel": "gear-midden",
+      "van": 53300,
+      "tot": 53399
+    },
+    {
+      "taak": "R3-001",
+      "sleutel": "slayer-alpha",
+      "van": 53400,
+      "tot": 53499
+    },
+    {
+      "taak": "R3-002",
+      "sleutel": "gravewarden",
+      "van": 53500,
+      "tot": 53599
+    },
+    {
+      "taak": "R3-003",
+      "sleutel": "obsidian-wyrm",
+      "van": 53600,
+      "tot": 53699
+    },
+    {
+      "taak": "R3-007",
+      "sleutel": "maelstrom-buit",
+      "van": 53700,
+      "tot": 53799
+    },
+    {
+      "taak": "R3-008",
+      "sleutel": "companions-empowered",
+      "van": 53800,
+      "tot": 53899
+    },
+    {
+      "taak": "R3-009",
+      "sleutel": "wheel",
+      "van": 53900,
+      "tot": 53999
+    },
+    {
+      "taak": "R3-010",
+      "sleutel": "maulgar",
+      "van": 54000,
+      "tot": 54099
+    },
+    {
+      "taak": "R3-011",
+      "sleutel": "devourer",
+      "van": 54100,
+      "tot": 54199
+    },
+    {
+      "taak": "R3-012",
+      "sleutel": "hydra",
+      "van": 54200,
+      "tot": 54299
+    },
+    {
+      "taak": "R3-013",
+      "sleutel": "venomcrest",
+      "van": 54300,
+      "tot": 54399
+    },
+    {
+      "taak": "R3-014",
+      "sleutel": "terrath",
+      "van": 54400,
+      "tot": 54499
+    },
+    {
+      "taak": "R3-019",
+      "sleutel": "wishkeeper",
+      "van": 54500,
+      "tot": 54599
+    },
+    {
+      "taak": "R3-020",
+      "sleutel": "gear-laat",
+      "van": 54600,
+      "tot": 54699
+    },
+    {
+      "taak": "R3-021",
+      "sleutel": "crown-ring",
+      "van": 54700,
+      "tot": 54799
+    },
+    {
+      "taak": "R4-007",
+      "sleutel": "sanctum-buit",
+      "van": 54800,
+      "tot": 54899
+    },
+    {
+      "taak": "R4-011",
+      "sleutel": "warfields-gear",
+      "van": 54900,
+      "tot": 54999
+    },
+    {
+      "taak": "R4-014",
+      "sleutel": "warfields-buit",
+      "van": 55000,
+      "tot": 55099
+    },
+    {
+      "taak": "R4-017",
+      "sleutel": "ancient-wezens-1",
+      "van": 55100,
+      "tot": 55199
+    },
+    {
+      "taak": "R4-018",
+      "sleutel": "ancient-wezens-2",
+      "van": 55200,
+      "tot": 55299
+    },
+    {
+      "taak": "R4-019",
+      "sleutel": "ancient-codex",
+      "van": 55300,
+      "tot": 55399
+    },
+    {
+      "taak": "R4-020",
+      "sleutel": "regent",
+      "van": 55400,
+      "tot": 55499
+    },
+    {
+      "taak": "R4-021",
+      "sleutel": "grimoire",
+      "van": 55500,
+      "tot": 55599
+    },
+    {
+      "taak": "R4-022",
+      "sleutel": "infernal-devourer",
+      "van": 55600,
+      "tot": 55699
+    },
+    {
+      "taak": "R4-024",
+      "sleutel": "sovereign",
+      "van": 55700,
+      "tot": 55799
+    },
+    {
+      "taak": "R4-025",
+      "sleutel": "sovereign-gear",
+      "van": 55800,
+      "tot": 55899
+    },
+    {
+      "taak": "R4-026",
+      "sleutel": "dawnbringer",
+      "van": 55900,
+      "tot": 55999
+    },
+    {
+      "taak": "R4-028",
+      "sleutel": "mantle",
+      "van": 56000,
+      "tot": 56099
+    },
+    {
+      "taak": "R5-004",
+      "sleutel": "beasts-gebied",
+      "van": 56100,
+      "tot": 56199
+    },
+    {
+      "taak": "R5-007",
+      "sleutel": "beasts-legends",
+      "van": 56200,
+      "tot": 56299
+    },
+    {
+      "taak": "R5-009",
+      "sleutel": "hexbound",
+      "van": 56300,
+      "tot": 56399
+    },
+    {
+      "taak": "R5-013",
+      "sleutel": "store",
+      "van": 56400,
+      "tot": 56499
+    },
+    {
+      "taak": "R5-015",
+      "sleutel": "store-items",
+      "van": 56500,
+      "tot": 56599
+    }
+  ]
+}

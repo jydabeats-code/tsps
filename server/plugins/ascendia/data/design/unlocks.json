@@ -1,0 +1,600 @@
+{
+  "uitleg": "Het register. Alleen de eigenaar wijzigt dit bestand. Een sleutel verdwijnt nooit en wisselt nooit van Ascension naar een latere.",
+  "sleutels": [
+    {
+      "id": "travel.network",
+      "naam": "Het teleport-netwerk",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "Teleports naar monsters, bosses, raids en minigames. Skilling-plekken en Highgate zijn altijd bereikbaar."
+    },
+    {
+      "id": "slayer.field",
+      "naam": "Slayer: de lijst Field",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "De gewone takenlijst bij de meesters in Hunters' Hall."
+    },
+    {
+      "id": "forge.tier2",
+      "naam": "Forging: de tweede tier",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "Recepten voor de tweede set op de gear-ladder."
+    },
+    {
+      "id": "log.collection",
+      "naam": "Collection logs",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "Een log per boss, raid en minigame, met beloningen bij mijlpalen."
+    },
+    {
+      "id": "system.boons",
+      "naam": "Boons",
+      "ascension": 2,
+      "release": 1,
+      "beschrijving": "Blijvende voordelen die je opent en verhoogt door items te offeren."
+    },
+    {
+      "id": "minigame.bastion.standard",
+      "naam": "Bastion Watch: Standard",
+      "ascension": 2,
+      "release": 1,
+      "beschrijving": "Golven verdedigen bij het kasteel, met een boss op golf 25, 50, 75 en 100."
+    },
+    {
+      "id": "companion.slot.lead",
+      "naam": "Companions: het Lead-slot",
+      "ascension": 2,
+      "release": 1,
+      "beschrijving": "Het eerste slot voor een companion."
+    },
+    {
+      "id": "market.board",
+      "naam": "De Market Board",
+      "ascension": 2,
+      "release": 1,
+      "beschrijving": "Koop- en verkoopaanbiedingen op het Exchange Court."
+    },
+    {
+      "id": "boss.vexa",
+      "naam": "Vexa, the Dune Matriarch",
+      "ascension": 3,
+      "release": 1,
+      "beschrijving": "De eerste Greater foe."
+    },
+    {
+      "id": "system.attunement",
+      "naam": "Weapon Attunement",
+      "ascension": 3,
+      "release": 1,
+      "beschrijving": "Wapens levelen van 1 tot 45 en krijgen technieken."
+    },
+    {
+      "id": "chambers.private",
+      "naam": "Private chambers",
+      "ascension": 3,
+      "release": 1,
+      "beschrijving": "Een eigen boss-kamer voor ongeveer een half uur."
+    },
+    {
+      "id": "boss.shardback",
+      "naam": "The Shardback",
+      "ascension": 3,
+      "release": 1,
+      "beschrijving": "De wereldboss die elke vier uur verschijnt."
+    },
+    {
+      "id": "era.area",
+      "naam": "Het Era-gebied",
+      "ascension": 3,
+      "release": 5,
+      "beschrijving": "Het tijdelijke gebied van het lopende seizoen."
+    },
+    {
+      "id": "system.orders",
+      "naam": "Orders",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "Een vaste groep tot twaalf spelers."
+    },
+    {
+      "id": "raid.skyhold",
+      "naam": "Raid: The Skyhold",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "Kamers met een eindboss, op Normal, Hard en Expert."
+    },
+    {
+      "id": "raid.rimevault",
+      "naam": "Raid: Rimevault",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "Kamers met een ijsthema."
+    },
+    {
+      "id": "minigame.bastion.siege",
+      "naam": "Bastion Watch: Siege",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "De groep kiest tot zes decrees die het zwaarder maken."
+    },
+    {
+      "id": "minigame.bastion.daily",
+      "naam": "Bastion Watch: Daily Watch",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "Eén vaste opstelling per dag."
+    },
+    {
+      "id": "companion.slot.elite",
+      "naam": "Companions: het Elite-slot",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "Het tweede slot voor een companion."
+    },
+    {
+      "id": "companion.helpers",
+      "naam": "Hulp-companions",
+      "ascension": 4,
+      "release": 2,
+      "beschrijving": "Elf helpers die buit rapen, botten begraven of relics sparen."
+    },
+    {
+      "id": "boss.colossi",
+      "naam": "The Colossi",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Drie reuzen, één per combat-stijl."
+    },
+    {
+      "id": "boss.lunar_wardens",
+      "naam": "The Lunar Wardens",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Crimson, Azure en Umbral; de bron van Lunarite."
+    },
+    {
+      "id": "boss.starborn",
+      "naam": "The Starborn",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Tegenhangers van de Wardens met eigen mechanieken."
+    },
+    {
+      "id": "boss.zenith_sentinel",
+      "naam": "The Zenith Sentinel",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "De bewaker van de Zenith Trial."
+    },
+    {
+      "id": "minigame.zenith_trial",
+      "naam": "The Zenith Trial",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Solo-arena met vier ankers en hun bewakers."
+    },
+    {
+      "id": "minigame.proving_pit",
+      "naam": "The Proving Pit",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Gevechten tegen kampioenen."
+    },
+    {
+      "id": "minigame.skirmishes",
+      "naam": "Skirmishes",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Kampen die op vaste tijden verschijnen."
+    },
+    {
+      "id": "system.emblems",
+      "naam": "Emblems",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Uitrustbare bonussen, met een satchel om er meer te dragen."
+    },
+    {
+      "id": "system.halos",
+      "naam": "Halos",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Tijdelijke bonussen met een looptijd en een wachttijd."
+    },
+    {
+      "id": "system.wards",
+      "naam": "Wards",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Verbruikbare versterkingen in het halo-slot."
+    },
+    {
+      "id": "system.eternal_boons",
+      "naam": "Eternal boons",
+      "ascension": 5,
+      "release": 2,
+      "beschrijving": "Boons zonder eindpunt."
+    },
+    {
+      "id": "slayer.alpha",
+      "naam": "Slayer: de lijst Alpha",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Zwaardere monsters met eigen drops. Vraagt ook Slayer-level 110."
+    },
+    {
+      "id": "boss.gravewarden",
+      "naam": "The Gravewarden",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Alpha-monster van Slayer."
+    },
+    {
+      "id": "boss.obsidian_wyrm",
+      "naam": "The Obsidian Wyrm",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Draak met één lange fase."
+    },
+    {
+      "id": "raid.maelstrom",
+      "naam": "Raid: The Maelstrom",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Zee-raid met eigen punten."
+    },
+    {
+      "id": "companion.slot.empowered",
+      "naam": "Companions: het Empowered-slot",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Het derde slot voor een companion."
+    },
+    {
+      "id": "companion.fusion",
+      "naam": "Companion-fusie",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Twee companions samensmelten tot een sterkere."
+    },
+    {
+      "id": "minigame.wheel_of_stars",
+      "naam": "Wheel of Stars",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Een rad dat een tijdelijke boost rolt."
+    },
+    {
+      "id": "chambers.elite",
+      "naam": "Elite chambers",
+      "ascension": 6,
+      "release": 3,
+      "beschrijving": "Zwaardere boss-kamers met 200.000 HP."
+    },
+    {
+      "id": "boss.maulgar",
+      "naam": "Maulgar the Devourer",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Loopt tussen voedselbronnen; basis van de Devourer-lijn."
+    },
+    {
+      "id": "boss.venomcrest_hydra",
+      "naam": "The Venomcrest Hydra",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Vraagt 50.000 schade voor buit."
+    },
+    {
+      "id": "boss.terrath",
+      "naam": "Terrath, the Living Mountain",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Boss met pilaren die geen spatschade nemen."
+    },
+    {
+      "id": "tithe.vault",
+      "naam": "The Tithe Vault en de Tithe Store",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Drops inleveren voor Tithe coins."
+    },
+    {
+      "id": "minigame.tithe_rounds",
+      "naam": "Tithe Rounds",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "AFK-activiteit die tot 480 rolls opspaart."
+    },
+    {
+      "id": "event.high_auction",
+      "naam": "The High Auction",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Eén item per week, bieden in Sunseals."
+    },
+    {
+      "id": "event.sunday_draw",
+      "naam": "The Sunday Draw",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Wekelijkse loterij; de winnaar krijgt 90% van de pot."
+    },
+    {
+      "id": "system.wishkeeper",
+      "naam": "Wishkeeper's Gifts",
+      "ascension": 7,
+      "release": 3,
+      "beschrijving": "Negen items die samen blijvende sets vormen."
+    },
+    {
+      "id": "raid.sanctum",
+      "naam": "Raid: Sanctum of Echoes",
+      "ascension": 8,
+      "release": 4,
+      "beschrijving": "Een hal die naar één van vier Echo Lords leidt."
+    },
+    {
+      "id": "raid.warfields",
+      "naam": "Raid: The Warfields",
+      "ascension": 8,
+      "release": 4,
+      "beschrijving": "Een eiland met zes kampen en een kasteel met zes Warlords."
+    },
+    {
+      "id": "slayer.contracts",
+      "naam": "Contracts",
+      "ascension": 8,
+      "release": 4,
+      "beschrijving": "Opdrachten op de Echo Lords."
+    },
+    {
+      "id": "minigame.bastion.last_stand",
+      "naam": "Bastion Watch: Last Stand",
+      "ascension": 8,
+      "release": 4,
+      "beschrijving": "Vijftig golven op de zwaarste stand."
+    },
+    {
+      "id": "slayer.ancient_hunt",
+      "naam": "The Ancient Hunt",
+      "ascension": 9,
+      "release": 4,
+      "beschrijving": "Een aparte Slayer-laag met dertien wezens."
+    },
+    {
+      "id": "boss.infernal_regent",
+      "naam": "The Infernal Regent",
+      "ascension": 9,
+      "release": 4,
+      "beschrijving": "Sleutel-boss; elke poging kost een Regent-zegel."
+    },
+    {
+      "id": "system.grimoire",
+      "naam": "Het Huntsman's Grimoire",
+      "ascension": 9,
+      "release": 4,
+      "beschrijving": "48 pagina's per tier, vijf tiers."
+    },
+    {
+      "id": "gear.infernal_devourer",
+      "naam": "Infernal Devourer-gear",
+      "ascension": 9,
+      "release": 4,
+      "beschrijving": "Gesmeed uit Devourer met onderdelen van de Infernal Regent."
+    },
+    {
+      "id": "boss.first_sovereign",
+      "naam": "The First Sovereign",
+      "ascension": 10,
+      "release": 4,
+      "beschrijving": "De eindboss voor één tot acht spelers."
+    },
+    {
+      "id": "title.ascended",
+      "naam": "De titel Ascended",
+      "ascension": 10,
+      "release": 4,
+      "beschrijving": "Voor wie alle tien Ascensions heeft voltooid."
+    }
+  ],
+  "kleine_sloten": [
+    {
+      "id": "raid.skyhold.hard",
+      "naam": "The Skyhold op Hard",
+      "ouder": "raid.skyhold",
+      "vereist": {
+        "type": "raid_clear",
+        "raid": "skyhold",
+        "stand": "normal",
+        "aantal": 1
+      },
+      "tekst": "Eén clear op Normal."
+    },
+    {
+      "id": "raid.skyhold.expert",
+      "naam": "The Skyhold op Expert",
+      "ouder": "raid.skyhold",
+      "vereist": {
+        "type": "raid_clear",
+        "raid": "skyhold",
+        "stand": "hard",
+        "aantal": 1
+      },
+      "tekst": "Eén clear op Hard."
+    },
+    {
+      "id": "raid.warfields.hard",
+      "naam": "The Warfields op Hard",
+      "ouder": "raid.warfields",
+      "vereist": {
+        "type": "raid_clear",
+        "raid": "warfields",
+        "stand": "easy",
+        "aantal": 1
+      },
+      "tekst": "Eén clear op Easy."
+    },
+    {
+      "id": "minigame.bastion.last_stand.entry",
+      "naam": "Toegang tot Last Stand",
+      "ouder": "minigame.bastion.last_stand",
+      "vereist": {
+        "type": "counter",
+        "teller": "bastion.siege.clears_with_decree",
+        "aantal": 1
+      },
+      "tekst": "Siege voltooid met minstens één decree."
+    },
+    {
+      "id": "forge.tier3",
+      "naam": "Forging: de derde tier",
+      "ouder": "forge.tier2",
+      "vereist": {
+        "type": "own_set",
+        "set": "duskweave"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier4",
+      "naam": "Forging: de vierde tier",
+      "ouder": "forge.tier3",
+      "vereist": {
+        "type": "own_set",
+        "set": "stormhide"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier5",
+      "naam": "Forging: de vijfde tier",
+      "ouder": "forge.tier4",
+      "vereist": {
+        "type": "own_set",
+        "set": "wyrmscale"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier6",
+      "naam": "Forging: de zesde tier",
+      "ouder": "forge.tier5",
+      "vereist": {
+        "type": "own_set",
+        "set": "tidecaller"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier7",
+      "naam": "Forging: de zevende tier",
+      "ouder": "forge.tier6",
+      "vereist": {
+        "type": "own_set",
+        "set": "prismshard"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier8",
+      "naam": "Forging: de achtste tier",
+      "ouder": "forge.tier7",
+      "vereist": {
+        "type": "own_set",
+        "set": "aetherite"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier9",
+      "naam": "Forging: de negende tier",
+      "ouder": "forge.tier8",
+      "vereist": {
+        "type": "own_set",
+        "set": "umbral"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier10",
+      "naam": "Forging: de tiende tier",
+      "ouder": "forge.tier9",
+      "vereist": {
+        "type": "own_set",
+        "set": "skyforged"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "forge.tier11",
+      "naam": "Forging: de elfde tier",
+      "ouder": "forge.tier10",
+      "vereist": {
+        "type": "own_set",
+        "set": "abyssal"
+      },
+      "tekst": "Een volledige set van de tier ervoor."
+    },
+    {
+      "id": "grimoire.tier2",
+      "naam": "Grimoire: tier 2",
+      "ouder": "system.grimoire",
+      "vereist": {
+        "type": "counter",
+        "teller": "grimoire.pages.tier1",
+        "aantal": 48
+      },
+      "tekst": "De 48 pagina's van tier 1."
+    },
+    {
+      "id": "grimoire.tier3",
+      "naam": "Grimoire: tier 3",
+      "ouder": "grimoire.tier2",
+      "vereist": {
+        "type": "counter",
+        "teller": "grimoire.pages.tier2",
+        "aantal": 48
+      },
+      "tekst": "De 48 pagina's van tier 2."
+    },
+    {
+      "id": "grimoire.tier4",
+      "naam": "Grimoire: tier 4",
+      "ouder": "grimoire.tier3",
+      "vereist": {
+        "type": "counter",
+        "teller": "grimoire.pages.tier3",
+        "aantal": 48
+      },
+      "tekst": "De 48 pagina's van tier 3."
+    },
+    {
+      "id": "grimoire.tier5",
+      "naam": "Grimoire: tier 5",
+      "ouder": "grimoire.tier4",
+      "vereist": {
+        "type": "counter",
+        "teller": "grimoire.pages.tier4",
+        "aantal": 48
+      },
+      "tekst": "De 48 pagina's van tier 4."
+    }
+  ],
+  "altijd_open": [
+    "bank",
+    "handel tussen spelers",
+    "chat en vrienden",
+    "combat op de trainingsvelden",
+    "alle skilling",
+    "Highgate",
+    "instellingen",
+    "presets",
+    "outfits",
+    "forging tier 1",
+    "The Ledger"
+  ]
+}

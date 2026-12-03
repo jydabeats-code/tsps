@@ -115,3 +115,11 @@ server/data/definitions/bot-activities.local.json.tmp
 
 # Shared client compatibility identifier, generated before server builds
 server/src/main/typescript/elvarg/ClientVersion.generated.ts
+
+# >>> ascendia
+# TSPS negeert .claude. Voor Ascendia horen de regels, hooks en skills in git, zodat ze in elke worktree en in CI bestaan.
+!/.claude/
+/.claude/settings.local.json
+/.claude/worktrees/
+/.claude/agent-memory/
+# <<< ascendia

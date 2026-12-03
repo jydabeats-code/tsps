@@ -1,2 +1,13 @@
 # Deploy secrets are reachable from these files; changes need the owner's review.
 /.github/ @tobywisener
+
+# >>> ascendia
+*                                         @jydabeats-code
+
+# Deze paden zijn de regels en het ontwerp zelf. Kijk extra goed als een pull request ze raakt.
+/.claude/                                 @jydabeats-code
+/.github/                                 @jydabeats-code
+/docs/ascendia/                           @jydabeats-code
+/scripts/ascendia/                        @jydabeats-code
+/server/plugins/ascendia/data/design/     @jydabeats-code
+# <<< ascendia

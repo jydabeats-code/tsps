@@ -1,0 +1,11 @@
+# Zet dit bestand neer als .github/CODEOWNERS en vervang JOUW-GEBRUIKERSNAAM door je GitHub-naam.
+# Zo zie je op elke pull request dat jij de eigenaar bent. Een verplichte goedkeuring kan pas als Claude Code
+# een eigen GitHub-account heeft: je eigen pull request kun je op GitHub niet goedkeuren.
+*                                         @JOUW-GEBRUIKERSNAAM
+
+# Deze paden zijn de regels en het ontwerp zelf. Kijk extra goed als een pull request ze raakt.
+/.claude/                                 @JOUW-GEBRUIKERSNAAM
+/.github/                                 @JOUW-GEBRUIKERSNAAM
+/docs/ascendia/                           @JOUW-GEBRUIKERSNAAM
+/scripts/ascendia/                        @JOUW-GEBRUIKERSNAAM
+/server/plugins/ascendia/data/design/     @JOUW-GEBRUIKERSNAAM
