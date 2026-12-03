@@ -25,6 +25,7 @@
 const LIST = require("./data/counters.json");
 const DesignData = require("./DesignData.Ascendia");
 const { stopStartup } = require("./Startup.Ascendia");
+const { wrap } = require("./Chat.Ascendia");
 
 const COUNTERS_ATTRIBUTE = "ascendia-counters:values";
 const HIGHEST_ATTRIBUTE = "ascendia-counters:highest";
@@ -40,8 +41,6 @@ const USAGE = `Usage: ::asc ${SUBCOMMAND} <name> <value>, with a whole number of
 const NAME = /^[a-z0-9_]+(\.[a-z0-9_]+)+$/;
 const PLACEHOLDER = /<([^>]*)>/g;
 const PLACEHOLDERS = new Set(["key", "stand"]);
-/** The widest line the chatbox shows whole. */
-const CHAT_WIDTH = 80;
 
 /** Every name on the list, in list order: COUNTER or STAND. Empty until loadCounters. */
 let kinds = new Map();
@@ -246,21 +245,6 @@ function answerCounters(request) {
 
 function countKill({ killer }) {
   if (killer) add(killer, KILLS, 1);
-}
-
-/** Entries joined by ", " on lines of at most CHAT_WIDTH, each starting with prefix. */
-function wrap(prefix, entries) {
-  const lines = [];
-  let line = "";
-  for (const entry of entries) {
-    if (line && prefix.length + line.length + 2 + entry.length > CHAT_WIDTH) {
-      lines.push(prefix + line);
-      line = "";
-    }
-    line = line ? `${line}, ${entry}` : entry;
-  }
-  if (line) lines.push(prefix + line);
-  return lines;
 }
 
 function reportInfo(request) {
