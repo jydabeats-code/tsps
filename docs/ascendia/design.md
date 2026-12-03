@@ -20,6 +20,8 @@ Genomen op 3 december 2026, bij het akkoord op het ontwerp.
 | Komt er een store, en wanneer? | Pas in release 5, na een juridische toets. |
 | Welke Era eerst? | Era of Beasts. |
 | Wie maakt modellen en animaties? | Bestaande modellen in nieuwe kleuren; eigen werk waar het telt. |
+| Hoe laden onderdelen die drie mappen diep staan? (R0-004) | TSPS laadt een `.plugin.js` hooguit twee mappen diep onder `server/plugins/`. Elke taak met een eigen map, zoals `server/plugins/ascendia/bosses/vexa/**`, krijgt één startbestand een niveau hoger, zoals `server/plugins/ascendia/bosses/VexaBosses.plugin.js`. De rest blijft in haar eigen map. Zo doet TSPS het ook. |
+| Waar komen winkels vandaan? (R0-004) | Uit de plugin zelf, met een eigen bron (`registerDefinitionSource("shops")`). `shops.json` is gegenereerd uit OSRS en staat in geen enkele taak meer. |
 
 ## Aannames
 
@@ -36,7 +38,7 @@ Dit zijn keuzes die het ontwerp openliet en die de roadmap nodig had. Wijzig ze 
 | A7 | HP-waarden zonder cijfer in het ontwerp (The Shardback, The Zenith Sentinel, Terrath) legt de speckaart vast binnen het balanskader. |
 | A8 | Aanvallen, droptabellen en precieze stats staan niet in het ontwerp. Ze komen uit de speckaart die jij per onderdeel goedkeurt. |
 | A9 | Tekst in het spel is Engels. Kaarten, specs en overleg zijn Nederlands. |
-| A10 | De paden en commando's in de taakkaarten zijn afgeleid uit de documentatie van TSPS, niet uit een draaiende server. Taak R0 'verkenning' bevestigt ze. |
+| A10 | De paden en commando's in de taakkaarten zijn afgeleid uit de documentatie van TSPS, niet uit een draaiende server. Taak R0 'verkenning' bevestigt ze. Uitkomst van R0-003: de commando's kloppen; 71 plugin-paden lagen te diep en `shops.json` hoorde er niet in. R0-004 heeft de kaarten bijgewerkt (zie Beslissingen). |
 | A11 | Elke taak die items toevoegt, krijgt een vast blok van 100 item-ids vanaf 51.000 (`id-blokken.json`). De verkenning bevestigt dat ids in dat bereik werken; ids onder 51.000 blijven voor TSPS. |
 
 ## Samenvatting

@@ -1,6 +1,32 @@
 {
   "uitleg": "Gegenereerde bestanden van TSPS die nooit met de hand bewerkt mogen worden. De taak 'aannames' in release 0 vult deze lijst met globs.",
   "gegenereerd": [
-    "server/data/**/npc-dialogues.json"
+    "server/data/**/npc-dialogues.json",
+    "server/data/**/npc-dialogue-index.json",
+    "server/data/**/monsters-complete.json",
+    "server/data/**/shops.json",
+    "server/data/**/npc-drops.json",
+    "server/data/**/npc-drop-subtables.json",
+    "server/data/**/item-alch.json",
+    "server/data/**/object-examines.json",
+    "server/data/**/npc-examines.json",
+    "server/data/**/weapon-stats.json",
+    "server/data/**/sequence-names.json",
+    "server/data/**/npc-status-immunities.json",
+    "server/data/**/npc-max-hits.json",
+    "server/data/**/npc-encounter-variants.json",
+    "server/data/**/reward-caskets.json",
+    "server/data/**/clue-caskets.json",
+    "server/data/**/ground-items.json",
+    "server/data/**/dialogue-types.json",
+    "server/data/**/event-dialogues.json",
+    "server/data/**/item-combat-styles.json",
+    "server/data/**/item-prices.json",
+    "server/data/**/item-guide-prices.json",
+    "server/data/**/item-player-tradeability.json",
+    "server/data/**/music-areas.json",
+    "server/data/**/music-areas-classic.json",
+    "server/data/**/npc-combat-sounds.json",
+    "server/plugins/world/data/loc-teleports.json"
   ]
 }

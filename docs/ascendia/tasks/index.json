@@ -430,6 +430,7 @@
         "R0-017"
       ],
       "paden": [
+        "server/plugins/ascendia/world/HighgateWorld.plugin.js",
         "server/plugins/ascendia/world/highgate/**",
         "server/tests/ascendia-highgate*.test.cjs",
         "server/data/definitions/world.json"
@@ -770,6 +771,7 @@
         "R1-002"
       ],
       "paden": [
+        "server/plugins/ascendia/world/FieldsWorld.plugin.js",
         "server/plugins/ascendia/world/fields/**",
         "server/tests/ascendia-fields*.test.cjs"
       ],
@@ -822,6 +824,7 @@
         "R1-004"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/StartGear.plugin.js",
         "server/plugins/ascendia/gear/start/**",
         "server/tests/ascendia-gear-start*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -904,8 +907,7 @@
       ],
       "paden": [
         "server/plugins/ascendia/slayer/**",
-        "server/tests/ascendia-slayer-field*.test.cjs",
-        "server/data/definitions/shops.json"
+        "server/tests/ascendia-slayer-field*.test.cjs"
       ],
       "spec": "specs/ascendia/R1-009-slayer-field.md",
       "specVan": null,
@@ -1008,6 +1010,7 @@
         "R1-003"
       ],
       "paden": [
+        "server/plugins/ascendia/world/GladeWorld.plugin.js",
         "server/plugins/ascendia/world/glade/**",
         "server/tests/ascendia-glade*.test.cjs"
       ],
@@ -1033,6 +1036,7 @@
         "R1-003"
       ],
       "paden": [
+        "server/plugins/ascendia/world/QuarryWorld.plugin.js",
         "server/plugins/ascendia/world/quarry/**",
         "server/tests/ascendia-quarry*.test.cjs"
       ],
@@ -1058,6 +1062,7 @@
         "R1-003"
       ],
       "paden": [
+        "server/plugins/ascendia/world/PondsWorld.plugin.js",
         "server/plugins/ascendia/world/ponds/**",
         "server/tests/ascendia-ponds*.test.cjs"
       ],
@@ -1084,6 +1089,7 @@
         "R0-019"
       ],
       "paden": [
+        "server/plugins/ascendia/skilling/ExtraSkilling.plugin.js",
         "server/plugins/ascendia/skilling/extra/**",
         "server/tests/ascendia-skilling-extra*.test.cjs"
       ],
@@ -1109,6 +1115,7 @@
         "R1-003"
       ],
       "paden": [
+        "server/plugins/ascendia/skilling/GlyphcraftingSkilling.plugin.js",
         "server/plugins/ascendia/skilling/glyphcrafting/**",
         "server/tests/ascendia-glyphcrafting*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -1140,6 +1147,7 @@
         "R1-015"
       ],
       "paden": [
+        "server/plugins/ascendia/skilling/GathererSkilling.plugin.js",
         "server/plugins/ascendia/skilling/gatherer/**",
         "server/tests/ascendia-gatherer*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -1270,8 +1278,7 @@
       "paden": [
         "server/plugins/ascendia/bastion/**",
         "server/tests/ascendia-bastion-shop*.test.cjs",
-        "server/data/definitions/custom-items.json",
-        "server/data/definitions/shops.json"
+        "server/data/definitions/custom-items.json"
       ],
       "spec": "specs/ascendia/R1-021-bastion-kern.md",
       "specVan": "R1-021",
@@ -1328,6 +1335,7 @@
         "R1-013"
       ],
       "paden": [
+        "server/plugins/ascendia/skilling/WispSkilling.plugin.js",
         "server/plugins/ascendia/skilling/wisp/**",
         "server/tests/ascendia-wisp*.test.cjs"
       ],
@@ -1382,6 +1390,7 @@
         "R1-006"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/VexaBosses.plugin.js",
         "server/plugins/ascendia/bosses/vexa/**",
         "server/tests/ascendia-vexa*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -1465,6 +1474,7 @@
         "R1-027"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/ShardbackBosses.plugin.js",
         "server/plugins/ascendia/bosses/shardback/**",
         "server/tests/ascendia-shardback*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -1496,8 +1506,7 @@
       ],
       "paden": [
         "server/plugins/ascendia/shops/**",
-        "server/tests/ascendia-shops*.test.cjs",
-        "server/data/definitions/shops.json"
+        "server/tests/ascendia-shops*.test.cjs"
       ],
       "spec": null,
       "specVan": null,
@@ -1577,6 +1586,7 @@
         "R1-017"
       ],
       "paden": [
+        "server/plugins/ascendia/skilling/TrailsSkilling.plugin.js",
         "server/plugins/ascendia/skilling/trails/**",
         "server/tests/ascendia-skill-trails*.test.cjs"
       ],
@@ -1776,6 +1786,7 @@
         "R1-039"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/CoreRaids.plugin.js",
         "server/plugins/ascendia/raids/core/**",
         "server/tests/ascendia-raids-core*.test.cjs"
       ],
@@ -1821,6 +1832,7 @@
         "R2-004"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SkyholdRaids.plugin.js",
         "server/plugins/ascendia/raids/skyhold/**",
         "server/tests/ascendia-skyhold-rooms*.test.cjs"
       ],
@@ -1845,6 +1857,7 @@
         "R2-005"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SkyholdRaids.plugin.js",
         "server/plugins/ascendia/raids/skyhold/**",
         "server/tests/ascendia-skyhold-boss*.test.cjs"
       ],
@@ -1869,11 +1882,11 @@
         "R2-006"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SkyholdRaids.plugin.js",
         "server/plugins/ascendia/raids/skyhold/**",
         "server/tests/ascendia-skyhold-loot*.test.cjs",
         "server/data/definitions/custom-items.json",
-        "server/data/models/**",
-        "server/data/definitions/shops.json"
+        "server/data/models/**"
       ],
       "spec": "specs/ascendia/R2-004-skyhold-ontwerp.md",
       "specVan": "R2-004",
@@ -1920,6 +1933,7 @@
         "R2-008"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/RimevaultRaids.plugin.js",
         "server/plugins/ascendia/raids/rimevault/**",
         "server/tests/ascendia-rimevault-rooms*.test.cjs"
       ],
@@ -1944,6 +1958,7 @@
         "R2-009"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/RimevaultRaids.plugin.js",
         "server/plugins/ascendia/raids/rimevault/**",
         "server/tests/ascendia-rimevault-boss*.test.cjs"
       ],
@@ -1968,11 +1983,11 @@
         "R2-010"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/RimevaultRaids.plugin.js",
         "server/plugins/ascendia/raids/rimevault/**",
         "server/tests/ascendia-rimevault-loot*.test.cjs",
         "server/data/definitions/custom-items.json",
-        "server/data/models/**",
-        "server/data/definitions/shops.json"
+        "server/data/models/**"
       ],
       "spec": "specs/ascendia/R2-008-rimevault-ontwerp.md",
       "specVan": "R2-008",
@@ -2076,6 +2091,7 @@
         "R1-039"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/CoreGear.plugin.js",
         "server/plugins/ascendia/gear/core/**",
         "server/tests/ascendia-gear-wear*.test.cjs"
       ],
@@ -2101,6 +2117,7 @@
         "R1-039"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/ColossiBosses.plugin.js",
         "server/plugins/ascendia/bosses/colossi/**",
         "server/tests/ascendia-colossi*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2130,6 +2147,7 @@
         "R2-016"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/ColossusGear.plugin.js",
         "server/plugins/ascendia/gear/colossus/**",
         "server/tests/ascendia-colossus-staffs*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -2160,6 +2178,7 @@
         "R2-015"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/LunarBosses.plugin.js",
         "server/plugins/ascendia/bosses/lunar/**",
         "server/tests/ascendia-lunar-wardens*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2189,6 +2208,7 @@
         "R2-018"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/LunariteGear.plugin.js",
         "server/plugins/ascendia/gear/lunarite/**",
         "server/tests/ascendia-lunarite*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -2219,6 +2239,7 @@
         "R2-018"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/StarbornBosses.plugin.js",
         "server/plugins/ascendia/bosses/starborn/**",
         "server/tests/ascendia-starborn*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2277,6 +2298,7 @@
         "R2-021"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/SentinelBosses.plugin.js",
         "server/plugins/ascendia/bosses/sentinel/**",
         "server/tests/ascendia-zenith-sentinel*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2470,6 +2492,7 @@
         "R2-011"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/MiddenGear.plugin.js",
         "server/plugins/ascendia/gear/midden/**",
         "server/tests/ascendia-gear-midden*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -2659,6 +2682,7 @@
         "R3-001"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/GravewardenBosses.plugin.js",
         "server/plugins/ascendia/bosses/gravewarden/**",
         "server/tests/ascendia-gravewarden*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2688,6 +2712,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/WyrmBosses.plugin.js",
         "server/plugins/ascendia/bosses/wyrm/**",
         "server/tests/ascendia-obsidian-wyrm*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2738,6 +2763,7 @@
         "R3-004"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/MaelstromRaids.plugin.js",
         "server/plugins/ascendia/raids/maelstrom/**",
         "server/tests/ascendia-maelstrom-rooms*.test.cjs"
       ],
@@ -2762,6 +2788,7 @@
         "R3-005"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/MaelstromRaids.plugin.js",
         "server/plugins/ascendia/raids/maelstrom/**",
         "server/tests/ascendia-maelstrom-boss*.test.cjs"
       ],
@@ -2786,11 +2813,11 @@
         "R3-006"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/MaelstromRaids.plugin.js",
         "server/plugins/ascendia/raids/maelstrom/**",
         "server/tests/ascendia-maelstrom-loot*.test.cjs",
         "server/data/definitions/custom-items.json",
-        "server/data/models/**",
-        "server/data/definitions/shops.json"
+        "server/data/models/**"
       ],
       "spec": "specs/ascendia/R3-004-maelstrom-ontwerp.md",
       "specVan": "R3-004",
@@ -2875,6 +2902,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/MaulgarBosses.plugin.js",
         "server/plugins/ascendia/bosses/maulgar/**",
         "server/tests/ascendia-maulgar*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2904,6 +2932,7 @@
         "R3-010"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/DevourerGear.plugin.js",
         "server/plugins/ascendia/gear/devourer/**",
         "server/tests/ascendia-devourer*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -2934,6 +2963,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/HydraBosses.plugin.js",
         "server/plugins/ascendia/bosses/hydra/**",
         "server/tests/ascendia-hydra*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -2963,6 +2993,7 @@
         "R3-012"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/VenomcrestGear.plugin.js",
         "server/plugins/ascendia/gear/venomcrest/**",
         "server/tests/ascendia-venomcrest*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -2993,6 +3024,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/TerrathBosses.plugin.js",
         "server/plugins/ascendia/bosses/terrath/**",
         "server/tests/ascendia-terrath*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -3023,8 +3055,7 @@
       ],
       "paden": [
         "server/plugins/ascendia/tithe/**",
-        "server/tests/ascendia-tithe*.test.cjs",
-        "server/data/definitions/shops.json"
+        "server/tests/ascendia-tithe*.test.cjs"
       ],
       "spec": "specs/ascendia/R3-015-tithe.md",
       "specVan": null,
@@ -3154,6 +3185,7 @@
         "R3-003"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/LaatGear.plugin.js",
         "server/plugins/ascendia/gear/laat/**",
         "server/tests/ascendia-gear-laat*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -3185,6 +3217,7 @@
         "R3-019"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/RegaliaGear.plugin.js",
         "server/plugins/ascendia/gear/regalia/**",
         "server/tests/ascendia-crown-ring*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -3264,6 +3297,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/qol/AwayQol.plugin.js",
         "server/plugins/ascendia/qol/away/**",
         "server/tests/ascendia-away*.test.cjs"
       ],
@@ -3288,6 +3322,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/qol/BulkQol.plugin.js",
         "server/plugins/ascendia/qol/bulk/**",
         "server/tests/ascendia-bulk*.test.cjs"
       ],
@@ -3312,6 +3347,7 @@
         "R2-034"
       ],
       "paden": [
+        "server/plugins/ascendia/qol/FriendsQol.plugin.js",
         "server/plugins/ascendia/qol/friends/**",
         "server/tests/ascendia-friends*.test.cjs"
       ],
@@ -3535,6 +3571,7 @@
         "R4-001"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SanctumRaids.plugin.js",
         "server/plugins/ascendia/raids/sanctum/**",
         "server/tests/ascendia-sanctum-hall*.test.cjs"
       ],
@@ -3559,6 +3596,7 @@
         "R4-002"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SanctumRaids.plugin.js",
         "server/plugins/ascendia/raids/sanctum/**",
         "server/tests/ascendia-echo-morvane*.test.cjs"
       ],
@@ -3583,6 +3621,7 @@
         "R4-002"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SanctumRaids.plugin.js",
         "server/plugins/ascendia/raids/sanctum/**",
         "server/tests/ascendia-echo-twin-sirens*.test.cjs"
       ],
@@ -3607,6 +3646,7 @@
         "R4-002"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SanctumRaids.plugin.js",
         "server/plugins/ascendia/raids/sanctum/**",
         "server/tests/ascendia-echo-calderis*.test.cjs"
       ],
@@ -3631,6 +3671,7 @@
         "R4-002"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SanctumRaids.plugin.js",
         "server/plugins/ascendia/raids/sanctum/**",
         "server/tests/ascendia-echo-nyxara*.test.cjs"
       ],
@@ -3658,11 +3699,11 @@
         "R4-006"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/SanctumRaids.plugin.js",
         "server/plugins/ascendia/raids/sanctum/**",
         "server/tests/ascendia-sanctum-loot*.test.cjs",
         "server/data/definitions/custom-items.json",
-        "server/data/models/**",
-        "server/data/definitions/shops.json"
+        "server/data/models/**"
       ],
       "spec": "specs/ascendia/R4-001-sanctum-ontwerp.md",
       "specVan": "R4-001",
@@ -3690,8 +3731,7 @@
       ],
       "paden": [
         "server/plugins/ascendia/contracts/**",
-        "server/tests/ascendia-contracts*.test.cjs",
-        "server/data/definitions/shops.json"
+        "server/tests/ascendia-contracts*.test.cjs"
       ],
       "spec": "specs/ascendia/R4-008-contracts.md",
       "specVan": null,
@@ -3735,6 +3775,7 @@
         "R4-009"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/WarfieldsRaids.plugin.js",
         "server/plugins/ascendia/raids/warfields/**",
         "server/tests/ascendia-warfields-island*.test.cjs"
       ],
@@ -3759,6 +3800,7 @@
         "R4-010"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/WarfieldsRaids.plugin.js",
         "server/plugins/ascendia/raids/warfields/**",
         "server/tests/ascendia-warfields-gear*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -3788,6 +3830,7 @@
         "R4-011"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/WarfieldsRaids.plugin.js",
         "server/plugins/ascendia/raids/warfields/**",
         "server/tests/ascendia-warfields-warlords-a*.test.cjs"
       ],
@@ -3812,6 +3855,7 @@
         "R4-012"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/WarfieldsRaids.plugin.js",
         "server/plugins/ascendia/raids/warfields/**",
         "server/tests/ascendia-warfields-warlords-b*.test.cjs"
       ],
@@ -3836,7 +3880,9 @@
         "R4-013"
       ],
       "paden": [
+        "server/plugins/ascendia/raids/WarfieldsRaids.plugin.js",
         "server/plugins/ascendia/raids/warfields/**",
+        "server/plugins/ascendia/gear/WarlordGear.plugin.js",
         "server/plugins/ascendia/gear/warlord/**",
         "server/tests/ascendia-warfields-loot*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -3970,8 +4016,7 @@
       "paden": [
         "server/plugins/ascendia/ancient/**",
         "server/tests/ascendia-ancient-codex*.test.cjs",
-        "server/data/definitions/custom-items.json",
-        "server/data/definitions/shops.json"
+        "server/data/definitions/custom-items.json"
       ],
       "spec": "specs/ascendia/R4-016-ancient-ontwerp.md",
       "specVan": "R4-016",
@@ -3998,6 +4043,7 @@
         "R4-019"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/RegentBosses.plugin.js",
         "server/plugins/ascendia/bosses/regent/**",
         "server/tests/ascendia-regent*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -4056,6 +4102,7 @@
         "R4-020"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/InfernalGear.plugin.js",
         "server/plugins/ascendia/gear/infernal/**",
         "server/tests/ascendia-infernal-devourer*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -4112,6 +4159,7 @@
         "R4-023"
       ],
       "paden": [
+        "server/plugins/ascendia/bosses/SovereignBosses.plugin.js",
         "server/plugins/ascendia/bosses/sovereign/**",
         "server/tests/ascendia-sovereign*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -4141,6 +4189,7 @@
         "R4-024"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/SovereignGear.plugin.js",
         "server/plugins/ascendia/gear/sovereign/**",
         "server/tests/ascendia-sovereign-gear*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -4171,6 +4220,7 @@
         "R4-019"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/DawnbringerGear.plugin.js",
         "server/plugins/ascendia/gear/dawnbringer/**",
         "server/tests/ascendia-dawnbringer*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -4489,6 +4539,7 @@
         "R4-037"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/CoreEras.plugin.js",
         "server/plugins/ascendia/eras/core/**",
         "server/tests/ascendia-eras-core*.test.cjs"
       ],
@@ -4534,6 +4585,7 @@
         "R5-003"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/BeastsEras.plugin.js",
         "server/plugins/ascendia/eras/beasts/**",
         "server/tests/ascendia-beasts-area*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -4562,9 +4614,9 @@
         "R5-004"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/BeastsEras.plugin.js",
         "server/plugins/ascendia/eras/beasts/**",
-        "server/tests/ascendia-beasts-ranks*.test.cjs",
-        "server/data/definitions/shops.json"
+        "server/tests/ascendia-beasts-ranks*.test.cjs"
       ],
       "spec": "specs/ascendia/R5-003-beasts-ontwerp.md",
       "specVan": "R5-003",
@@ -4587,6 +4639,7 @@
         "R5-005"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/BeastsEras.plugin.js",
         "server/plugins/ascendia/eras/beasts/**",
         "server/tests/ascendia-beasts-altar*.test.cjs"
       ],
@@ -4611,6 +4664,7 @@
         "R5-004"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/BeastsEras.plugin.js",
         "server/plugins/ascendia/eras/beasts/**",
         "server/tests/ascendia-beasts-legends*.test.cjs",
         "server/data/definitions/custom-items.json"
@@ -4639,6 +4693,7 @@
         "R5-007"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/BeastsEras.plugin.js",
         "server/plugins/ascendia/eras/beasts/**",
         "server/tests/ascendia-beasts-tiers*.test.cjs"
       ],
@@ -4664,6 +4719,7 @@
         "R5-004"
       ],
       "paden": [
+        "server/plugins/ascendia/gear/HexboundGear.plugin.js",
         "server/plugins/ascendia/gear/hexbound/**",
         "server/tests/ascendia-hexbound*.test.cjs",
         "server/data/definitions/custom-items.json",
@@ -4694,6 +4750,7 @@
         "R5-005"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/PassEras.plugin.js",
         "server/plugins/ascendia/eras/pass/**",
         "server/tests/ascendia-era-pass*.test.cjs"
       ],
@@ -4721,6 +4778,7 @@
         "R5-010"
       ],
       "paden": [
+        "server/plugins/ascendia/eras/BeastsEras.plugin.js",
         "server/plugins/ascendia/eras/beasts/**",
         "server/plugins/ascendia/annals/**",
         "server/tests/ascendia-era-trail*.test.cjs"
@@ -4748,6 +4806,7 @@
       ],
       "paden": [
         "server/plugins/ascendia/supporters/**",
+        "server/plugins/ascendia/world/PatronsRestWorld.plugin.js",
         "server/plugins/ascendia/world/patrons-rest/**",
         "server/tests/ascendia-supporters*.test.cjs"
       ],
@@ -4857,6 +4916,7 @@
         "R4-037"
       ],
       "paden": [
+        "server/plugins/ascendia/world/HighgateWorld.plugin.js",
         "server/plugins/ascendia/world/highgate/**",
         "server/tests/ascendia-caches*.test.cjs"
       ],

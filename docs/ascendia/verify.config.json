@@ -1,6 +1,6 @@
 {
   "uitleg": "De commando's waarmee verify.mjs bouwt en test. Ze zijn afgeleid uit de documentatie van TSPS. De eigenaar zet 'bevestigd' op true zodra de verkenning (R0-003) ze gedraaid heeft. Alleen de eigenaar wijzigt dit bestand.",
-  "bevestigd": false,
+  "bevestigd": true,
   "build": {
     "cwd": "server",
     "cmd": "yarn build"

@@ -49,7 +49,8 @@ export function matchAny(rel, globs) {
 }
 
 export function git(root, args) {
-    return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    // The log of main is several MB (TSPS history); the default 1 MB buffer made status.mjs see no task as done.
+    return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 256 * 1024 * 1024 }).trim();
 }
 
 export function repoRoot(dir) {
