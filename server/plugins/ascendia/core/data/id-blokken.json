@@ -1,0 +1,6 @@
+{
+  "uitleg": "Blokken voor eigen NPC's, objecten en modellen. De taak met het n-de item-blok in data/design/id-blokken.json krijgt van elke soort hier ook het n-de blok. Objecten hebben weinig ruimte: de cache heeft er al ruim 63.000 en het maximum is 65.534. Goedgekeurd door de eigenaar bij het plan van R0-007.",
+  "npc": { "start": 51000, "grootte": 100 },
+  "object": { "start": 64000, "grootte": 20 },
+  "model": { "start": 1100000, "grootte": 1000 }
+}
