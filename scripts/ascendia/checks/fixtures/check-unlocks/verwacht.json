@@ -1,0 +1,16 @@
+{
+  "uitleg": "Wat check-unlocks --zelftest in fout/ moet vinden: precies deze meldingen, niet meer en niet minder. Verschuift een regel in fout/, pas dan hier het regelnummer aan.",
+  "fout": [
+    { "regel": 1, "plek": "server/plugins/ascendia/data/design/unlocks.json:13" },
+    { "regel": 1, "plek": "server/plugins/ascendia/data/design/unlocks.json:20" },
+    { "regel": 1, "plek": "server/plugins/ascendia/data/design/unlocks.json:30" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:32" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:35" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:37" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:41" },
+    { "regel": 3, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:5" },
+    { "regel": 3, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:19" },
+    { "regel": 4, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:10" },
+    { "regel": 4, "plek": "server/plugins/ascendia/proof/ProofPart.plugin.js:17" }
+  ]
+}

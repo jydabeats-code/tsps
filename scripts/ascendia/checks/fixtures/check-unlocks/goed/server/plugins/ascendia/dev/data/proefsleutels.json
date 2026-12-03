@@ -1,0 +1,11 @@
+{
+  "uitleg": "Voorbeeld voor de zelftest van check-unlocks: een sleutel uit de dev-data, alleen voor code in dev/.",
+  "sleutels": [
+    {
+      "id": "dev.proof",
+      "naam": "Proefpoort",
+      "naam_en": "Proof gate",
+      "beschrijving": "Een poort om het slot mee te proberen."
+    }
+  ]
+}
