@@ -22,6 +22,7 @@ Genomen op 3 december 2026, bij het akkoord op het ontwerp.
 | Wie maakt modellen en animaties? | Bestaande modellen in nieuwe kleuren; eigen werk waar het telt. |
 | Hoe laden onderdelen die drie mappen diep staan? (R0-004) | TSPS laadt een `.plugin.js` hooguit twee mappen diep onder `server/plugins/`. Elke taak met een eigen map, zoals `server/plugins/ascendia/bosses/vexa/**`, krijgt één startbestand een niveau hoger, zoals `server/plugins/ascendia/bosses/VexaBosses.plugin.js`. De rest blijft in haar eigen map. Zo doet TSPS het ook. |
 | Waar komen winkels vandaan? (R0-004) | Uit de plugin zelf, met een eigen bron (`registerDefinitionSource("shops")`). `shops.json` is gegenereerd uit OSRS en staat in geen enkele taak meer. |
+| Waar wijst de stap "Versla een Lunar Warden" naar? (R0-007) | Naar de ene boss `lunar_wardens`. Crimson, Azure en Umbral zijn varianten van die boss en staan niet apart in de lijst met bosses; elke Warden die je verslaat, telt mee. Zo bestaat elke verwijzing in de ontwerpdata. |
 
 ## Aannames
 
@@ -782,7 +783,7 @@ Opent: `boss.colossi`, `boss.lunar_wardens`, `boss.starborn`, `boss.zenith_senti
 
 | Stap-id | Type | Tekst voor de speler | Parameters |
 | --- | --- | --- | --- |
-| `asc6.warden` | `boss_kill` | Versla een Lunar Warden | een_van=["lunar_warden_crimson", "lunar_warden_azure", "lunar_warden_umbral"], aantal=1 |
+| `asc6.warden` | `boss_kill` | Versla een Lunar Warden | boss="lunar_wardens", aantal=1 |
 | `asc6.trial` | `counter` | Haal The Zenith Trial | teller="zenith_trial.clears", aantal=1 |
 | `asc6.slayer` | `skill_level` | Haal Slayer-level 110 | een_van=["slayer"], level=110 |
 | `asc6.attunement` | `mastery_level` | Breng een wapen naar attunement level 25 | level=25 |
