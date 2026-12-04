@@ -12,14 +12,16 @@
  *                                              flag it sets
  *   "ascendia:info"       { player, lines } -> adds the flags that are set
  *   ::asc flag <name>                       -> sets a flag, for tests
+ *
+ * ::asc reset clears them, through the step engine (clearFlags), so a test can start over.
  */
+const { wrap } = require("./Chat.AscendiaGuide");
+
 const FLAGS_ATTRIBUTE = "ascendia-steps:flags";
 
 const SUBCOMMAND = "flag";
 const USAGE = `Usage: ::asc ${SUBCOMMAND} <name>.`;
 const FLAGS_SET = "Flags set: ";
-/** The widest line the chatbox shows whole. */
-const CHAT_WIDTH = 80;
 
 /** Flags the steps read: set by the step engine. */
 let stepFlags = new Set();
@@ -49,6 +51,11 @@ function setFlag(player, name) {
   if (!hasFlag(player, name)) player.setAttribute(FLAGS_ATTRIBUTE, [...flagsOf(player), name]);
 }
 
+/** Clears every flag of the player: only ::asc reset does, for tests. */
+function clearFlags(player) {
+  player.setAttribute(FLAGS_ATTRIBUTE, []);
+}
+
 /** Once every plugin has loaded: each part names the flags it sets. */
 function loadPartFlags() {
   const request = { names: [] };
@@ -76,21 +83,6 @@ function answerFlag(request) {
   request.already = hasFlag(player, flag);
   setFlag(player, flag);
   request.set = true;
-}
-
-/** Entries joined by ", " on lines of at most CHAT_WIDTH, each starting with prefix. */
-function wrap(prefix, entries) {
-  const lines = [];
-  let line = "";
-  for (const entry of entries) {
-    if (line && prefix.length + line.length + 2 + entry.length > CHAT_WIDTH) {
-      lines.push(prefix + line);
-      line = "";
-    }
-    line = line ? `${line}, ${entry}` : entry;
-  }
-  if (line) lines.push(prefix + line);
-  return lines;
 }
 
 function reportInfo(request) {
@@ -134,4 +126,4 @@ function register(pluginApi) {
   api.onCustomEvent("ascendia:command", runSubcommand);
 }
 
-module.exports = { register, knowStepFlags, hasFlag, FLAGS_ATTRIBUTE };
+module.exports = { register, knowStepFlags, hasFlag, clearFlags, FLAGS_ATTRIBUTE };

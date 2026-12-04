@@ -14,7 +14,11 @@
  * step when a player logs in and at every ::asc command, the steps that read counters when a counter
  * goes up (ascendia:count) and when an NPC dies (kills.total), the set steps when the equipment
  * changes and the item steps when an item comes into the inventory. A stand needs no look: a step
- * reads its highest, which never falls.
+ * reads its highest, which never falls. A part whose own stand rose (a wave, an attunement level) says
+ * so with ascendia:progress, and the engine looks at every step at once.
+ *
+ * ::asc reset, the core's test tool, also clears the steps that were met and the flags, so a test can
+ * start over (the owner's choice in R0-015). The counters stay, as the core leaves them.
  *
  * Other parts talk to it through custom events, all synchronous:
  *
@@ -33,12 +37,16 @@
  *                                                           pushes every step it asks about
  *   "ascendia:counter-names" { names }                  -> answered: the counters the parts' steps read
  *   "ascendia:info"         { player, lines }           -> adds every step of the Climb the account is on
+ *   "ascendia:progress"     { player }                  -> a part whose own stand rose: every step is
+ *                                                           looked at
  */
 const StepTypes = require("./StepTypes.AscendiaGuide");
 const Flags = require("./Flags.AscendiaGuide");
 const { stopStartup } = require("./Startup.AscendiaGuide");
 
 const MET_ATTRIBUTE = "ascendia-steps:met";
+/** The core's ::asc subcommand that completes no Ascension; the engine then forgets too. */
+const RESET = "reset";
 
 /** The checked design data; null before it has loaded. */
 let design = null;
@@ -297,8 +305,8 @@ function lookAt(player, wanted) {
   }
 }
 
-function lookAtAll({ player }) {
-  lookAt(player, () => true);
+function lookAtAll(request) {
+  lookAt(request?.player, () => true);
 }
 
 /** A set worn once counts, also when it is off by the time anyone asks. */
@@ -330,9 +338,18 @@ function lookAtKills({ killer }) {
  * At every ::asc command, the test tools: every step. The core's subcommands (counter, set, reset) have
  * run by then; a later part's subcommand runs after this, and what it set is seen at the next command,
  * the next login, or when anyone asks. So a test that sets a stand and sets it back still counts.
+ * After the core's ::asc reset it first forgets the met steps and the flags.
  */
 function lookAtCommand(request) {
+  if (request?.player && request.sub === RESET && request.handled) forget(request.player);
   lookAt(request?.player, () => true);
+}
+
+/** ::asc reset: no step met and no flag set, so the Climbs can be tested again. */
+function forget(player) {
+  player.setAttribute(MET_ATTRIBUTE, []);
+  Flags.clearFlags(player);
+  player.sendMessage("The guide's met steps and flags are cleared too.");
 }
 
 function refuse(request, error) {
@@ -408,6 +425,7 @@ function register(pluginApi) {
   api.onCustomEvent("ascendia:count", lookAtCounters);
   api.onNpcDeath(lookAtKills);
   api.onCustomEvent("ascendia:command", lookAtCommand);
+  api.onCustomEvent("ascendia:progress", lookAtAll);
   api.onCustomEvent("ascendia:step-state", answerStepState);
   api.onCustomEvent("ascendia:step-met", answerStepMet);
   api.onCustomEvent("ascendia:info", reportInfo);
