@@ -10,6 +10,7 @@ this folder, one line each:
 | `Counters.Ascendia.js` | Keeps what each account has done under fixed names, listed in `data/counters.json`. See [Counters](#counters). |
 | `Unlocks.Ascendia.js` | The register: says whether an account holds a key, for every entrance. See [Register](#register). |
 | `Guards.Ascendia.js` | One guard per kind of entrance: asks the register and refuses a sealed entrance on the server. See [Guards](#guards). |
+| `Bonus.Ascendia.js` | The bonus function: one sum for damage and one for drop rate, with the cap. See [Bonus](#bonus). |
 | `Command.Ascendia.js` | `::asc` for owners, never on production. Every use is logged. |
 | `Startup.Ascendia.js` | Stops the server with a readable message when the data is wrong. |
 | `Chat.Ascendia.js` | A helper, not a part: breaks `::asc info` lines to fit the chatbox. |
@@ -65,6 +66,9 @@ it straight after.
 | `ascendia:entrances` | `{ entrances }` | Asked once every plugin has loaded. A part pushes every entrance it seals: see [Guards](#guards). A mistake in one stops the start; so does a key the register does not know. |
 | `ascendia:guard` | `{ player, key, leader }` | The guards set `allowed`, `access` and `uniqueDrops`, for content that decides at its own moment. A refusal has sent the lock message. `leader` is optional; with one, a guest is allowed. An unknown key is refused and sets `error`. |
 | `ascendia:open-guide` | `{ player, key, opened }` | Sent when a refused player picks 'Open The Ascent'. The guide opens the tile of `key` and sets `opened = true`; without an answer the player is told the guide is not there yet. |
+| `ascendia:bonus-sources` | `{ sources }` | Asked once every plugin has loaded. A part pushes every bonus source it has: `{ id, name, amount(player, kind) }`. Two with one id, or one that is not a source, stops the start. See [Bonus](#bonus). |
+| `ascendia:bonus` | `{ player, kind }` | The bonus function sets `percent` (the sum after the cap and the floor of 0%), `total` (the sum as it is), `cap`, and `sources`: every source that gives the player some of this kind, `{ id, name, percent, endsAt }` (`endsAt` null for an announced source), all frozen. `kind` is `"damage"` or `"dropRate"`; another, or no player, sets `error`. The Ledger reads it. |
+| `ascendia:bonus-temporary` | `{ player, id, name, amounts, minutes }` | The bonus function adds a temporary source that ends `minutes` from now and sets `added = true`, or `error`. `amounts` is `{ damage, dropRate }`, one of them at least; the same id again replaces it. |
 
 ```js
 function askDesign(api) {
@@ -255,6 +259,68 @@ open, the message names the requirement of the first small lock still closed:
 `Next step (The Skyhold on Hard): One clear on Normal.` A choice follows: 'Open The Ascent' sends
 `ascendia:open-guide` with the key, 'Not now' closes it.
 
+## Bonus
+
+`Bonus.Ascendia.js` is the one place that adds bonus up (design.md › Het bonusplafond). Every system
+that gives damage or drop rate (Emblems, Halos, the Order Bond, the Wheel of Stars) is a source in it.
+No part adds bonus up itself, or changes a hit or a drop chance for bonus on its own.
+
+- **The sum.** For each kind, `damage` and `dropRate`, it adds what every source gives the player. The
+  sum stops at the cap, `bonusplafond_procent` in `content.json` (1,000%, the same for everyone), and
+  never falls below 0%: a source that takes bonus away (the Huntsman's Grimoire's drop rate) eats other
+  bonus, but never makes a player worse off than one without any (the owner's choice, 4 December).
+- **Announced sources** come from a part once every plugin has loaded (`ascendia:bonus-sources`).
+  `amount(player, kind)` gives the percent it adds for that player now: 0 for none, below 0 to take
+  away. One that throws or gives no number counts as 0% and is logged once.
+- **Temporary sources** are added for one player (`ascendia:bonus-temporary`), with an end time on the
+  real clock. They are saved with the player, survive logging out, and run out while the player is
+  away too (the owner's choice). The agent tools' `advance_time` brings their end time closer.
+
+**Where it reaches the game**, through hooks TSPS already has:
+
+- **Damage:** TSPS's `onCombatHitDamage`. A player's hit on an NPC is multiplied by 1 + sum / 100 and
+  rounded down, as TSPS rounds scaled hits. Hits on players and hits by NPCs get nothing (the owner's
+  choice: the design has no PvP).
+- **Drop rate:** NpcDrops's `npc-drops:chance`. An NPC kill's rare drops are 1 + sum / 100 times as
+  likely. Rare means rarer than `droprate_zeldzamer_dan` in `content.json` (1 in 100) in the NPC's own
+  table, which the bonus function reads with `npc-drops:describe`. NpcDrops matches a chance rule by
+  name, so a name counts only when every row of it in the table is rare. Always-drops, empty slots and
+  shared tables (the rare drop table) never count. In a reward chain (the Forgotten Four) the rows
+  count, each by its own rarity, and never the stage that holds them: NpcDrops scales a stage by both,
+  so naming the stage too would count the bonus twice. A table a boss rolls itself
+  (`npc-drops:roll-table`) gets the bonus only when the request names the NPC, and is then judged by
+  that NPC's own table, not by the table it rolls. Rollers outside NpcDrops's NPC tables
+  (`drops:chance`: raids, Barrows, chests, caskets, superiors) pass no table, so the 1-in-100 rule
+  cannot be applied and they get no drop rate. How an Ascendia roller outside NpcDrops gets drop rate
+  is still to be decided; it does not apply the percent on its own.
+
+`::asc bonus <damage|dropRate> <percent> <minutes>` sets a temporary test source of that kind, one per
+kind; 0 percent removes it. `::asc info` shows each kind's sum, the cap and every source.
+
+```js
+const BOND_SOURCE = { id: "order.bond", name: "Order Bond", amount: bondAmount };
+
+function nameSources(request) {
+  request.sources.push(BOND_SOURCE);
+}
+
+function bondAmount(player, kind) {
+  return kind === "damage" ? bondPercent(player) : 0;
+}
+
+function spinWheel(api, player, amounts, minutes) {
+  const request = { player, id: "wheel.stars", name: "Wheel of Stars", amounts, minutes };
+  api.emitCustomEvent("ascendia:bonus-temporary", request);
+  return request.added === true;
+}
+
+function dropRate(api, player) {
+  const request = { player, kind: "dropRate" };
+  api.emitCustomEvent("ascendia:bonus", request);
+  return request.percent;
+}
+```
+
 ## Player data
 
 A part that stores something per player declares its own attributes with
@@ -263,4 +329,5 @@ each in one `*_ATTRIBUTE` constant. In the core the counters do: `ascendia-count
 (every counter and stand that is not 0) and `ascendia-counters:highest` (every stand's highest),
 both starting at `{}`. The register does too: `ascendia-unlocks:ascension` (the highest completed
 Ascension, starting at `0`) and `ascendia-unlocks:small-locks` (the small locks that opened,
-starting at `[]`).
+starting at `[]`). The bonus function keeps `ascendia-bonus:temporary`: the player's temporary sources,
+each `{ id, name, amounts, endsAt }` with `endsAt` in milliseconds on the real clock, starting at `[]`.
