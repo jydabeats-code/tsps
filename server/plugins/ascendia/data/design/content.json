@@ -1,6 +1,7 @@
 {
   "uitleg": "Vaste cijfers en namen uit het ontwerp. Alleen de eigenaar wijzigt dit bestand. hp null betekent: de speckaart legt het vast.",
   "bonusplafond_procent": 1000,
+  "droprate_zeldzamer_dan": "1/100",
   "bosses": [
     {
       "key": "vexa",
