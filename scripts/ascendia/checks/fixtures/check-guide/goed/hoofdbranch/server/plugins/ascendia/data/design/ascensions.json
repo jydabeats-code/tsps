@@ -1,0 +1,19 @@
+{
+  "uitleg": "De stand op main voor het goede voorbeeld: elke id van hier bestaat nog. Ascension II kwam er later bij.",
+  "staptypes": ["boss_kill", "npc_kill", "skill_level", "own_item", "own_set", "log_complete", "raid_clear", "minigame_wave", "mastery_level", "slayer_streak", "counter", "path_complete", "flag"],
+  "verboden_op_climb": ["own_item", "log_complete"],
+  "ascensions": [
+    {
+      "nummer": 1,
+      "romeins": "I",
+      "naam": "First Light",
+      "climb": [
+        { "id": "asc1.modus", "type": "flag", "tekst_en": "Choose your mode", "vlag": "mode-chosen" },
+        { "id": "asc1.kills", "type": "counter", "tekst_en": "Defeat ten monsters", "teller": "kills.total", "aantal": 10 },
+        { "id": "asc1.smeden", "type": "counter", "tekst_en": "Forge your first item", "teller": "forge.total", "aantal": 1 },
+        { "id": "asc1.combat", "type": "skill_level", "tekst_en": "Reach level 40 in Attack", "een_van": ["attack"], "level": 40 }
+      ],
+      "opent": ["travel.network", "raid.skyhold"]
+    }
+  ]
+}

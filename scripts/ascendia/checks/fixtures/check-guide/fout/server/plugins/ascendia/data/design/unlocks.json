@@ -1,0 +1,25 @@
+{
+  "uitleg": "Voorbeeld voor check-guide --zelftest: elke fout staat in verwacht.json met haar regel. Verschuift er een regel, pas dan verwacht.json aan.",
+  "sleutels": [
+    { "id": "travel.network", "naam_en": "The teleport network", "ascension": 1 },
+    { "id": "slayer.field", "naam_en": "Slayer: the Field list", "ascension": 1 },
+    { "id": "raid.skyhold", "naam_en": "The Skyhold", "ascension": 2 },
+    { "id": "boss.vexa", "naam_en": "Vexa, the Dune Matriarch", "ascension": 2 },
+    { "id": "market.board", "naam_en": "The Market Board" },
+    { "id": "boss.shardback", "naam_en": "Shardback", "ascension": 9 },
+    { "id": "system.boons", "naam_en": "Boons" },
+    { "id": "system.orders", "naam_en": "Orders", "ascension": 3 },
+    { "id": "raid.skyhold", "naam_en": "The Skyhold, once more", "ascension": 2 }
+  ],
+  "kleine_sloten": [
+    { "id": "raid.skyhold.hard", "naam_en": "The Skyhold on Hard", "ouder": "raid.skyhold", "tekst_en": "One clear on Normal." },
+    { "id": "raid.skyhold.expert", "naam_en": "The Skyhold on Expert", "ouder": "raid.skyhold.hard", "tekst_en": "One clear on Hard." },
+    { "id": "forge.tier3", "naam_en": "Forging: the third tier", "tekst_en": "A full set of the second tier." },
+    { "id": "forge.tier4", "naam_en": "Forging: the fourth tier", "ouder": "forge.tier99", "tekst_en": "A full set of the third tier." },
+    { "id": "forge.tier5", "naam_en": "Forging: the fifth tier", "ouder": "forge.tier3", "tekst_en": "A full set of the fourth tier." },
+    { "id": "loop.a", "naam_en": "Loop A", "ouder": "loop.b", "tekst_en": "Loop B." },
+    { "id": "loop.b", "naam_en": "Loop B", "ouder": "loop.a", "tekst_en": "Loop A." },
+    { "naam_en": "A small lock without an id", "ouder": "system.boons", "tekst_en": "Nothing." }
+  ],
+  "altijd_open": ["bank"]
+}

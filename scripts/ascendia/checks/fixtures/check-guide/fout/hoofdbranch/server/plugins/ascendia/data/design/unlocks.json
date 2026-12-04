@@ -1,0 +1,11 @@
+{
+  "uitleg": "De stand op main voor het foute voorbeeld: het kleine slot raid.skyhold.mythic is daarna verdwenen.",
+  "sleutels": [
+    { "id": "travel.network", "naam_en": "The teleport network", "ascension": 1 }
+  ],
+  "kleine_sloten": [
+    { "id": "raid.skyhold.hard", "naam_en": "The Skyhold on Hard", "ouder": "raid.skyhold", "tekst_en": "One clear on Normal." },
+    { "id": "raid.skyhold.mythic", "naam_en": "The Skyhold on Mythic", "ouder": "raid.skyhold.hard", "tekst_en": "One clear on Expert." }
+  ],
+  "altijd_open": ["bank"]
+}

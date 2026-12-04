@@ -1,0 +1,27 @@
+{
+  "uitleg": "Voorbeeld voor check-guide --zelftest: elke sleutel hoort bij precies één Ascension; de kleine sloten hangen aan een ouder, ook via een ander klein slot.",
+  "sleutels": [
+    { "id": "travel.network", "naam_en": "The teleport network", "ascension": 1 },
+    { "id": "raid.skyhold", "naam_en": "The Skyhold", "ascension": 1 },
+    { "id": "boss.vexa", "naam_en": "Vexa, the Dune Matriarch", "ascension": 2 }
+  ],
+  "kleine_sloten": [
+    {
+      "id": "raid.skyhold.hard",
+      "naam_en": "The Skyhold on Hard",
+      "ouder": "raid.skyhold",
+      "vereist": { "type": "raid_clear", "raid": "skyhold", "stand": "normal", "aantal": 1 },
+      "tekst_en": "One clear on Normal."
+    },
+    {
+      "id": "raid.skyhold.expert",
+      "naam_en": "The Skyhold on Expert",
+      "ouder": "raid.skyhold.hard",
+      "vereist": { "type": "raid_clear", "raid": "skyhold", "stand": "hard", "aantal": 1 },
+      "tekst_en": "One clear on Hard."
+    }
+  ],
+  "altijd_open": [
+    "bank"
+  ]
+}

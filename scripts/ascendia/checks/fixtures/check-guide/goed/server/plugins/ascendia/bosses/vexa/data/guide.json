@@ -1,0 +1,10 @@
+{
+  "uitleg": "Voorbeeld voor check-guide --zelftest: een tegel in een JSON-bestand van een onderdeel.",
+  "tile": {
+    "id": "boss.vexa",
+    "key": "boss.vexa",
+    "description": "The queen of the dunes, waiting in her lair.",
+    "reward": "Dune gear and a rare companion.",
+    "destination": { "x": 3300, "y": 2800, "level": 0 }
+  }
+}
