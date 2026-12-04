@@ -1,0 +1,41 @@
+{
+  "uitleg": "Voorbeeld voor de zelftest van check-unlocks: elke sleutel en elk klein slot heeft zijn teksten.",
+  "sleutels": [
+    {
+      "id": "raid.proof",
+      "naam": "Proefraid",
+      "naam_en": "Proof raid",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "Een raid achter een sleutel."
+    },
+    {
+      "id": "screen.proof",
+      "naam": "Proefscherm",
+      "naam_en": "Proof screen",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "Een scherm achter een sleutel."
+    },
+    {
+      "id": "boss.proof",
+      "naam": "Proefboss",
+      "naam_en": "Proof boss",
+      "ascension": 2,
+      "release": 1,
+      "beschrijving": "Een boss waarvan de teller dezelfde naam heeft als de sleutel."
+    }
+  ],
+  "kleine_sloten": [
+    {
+      "id": "raid.proof.hard",
+      "naam": "Proefraid op Hard",
+      "naam_en": "Proof raid on Hard",
+      "ouder": "raid.proof",
+      "vereist": { "type": "raid_clear", "raid": "proof", "stand": "normal", "aantal": 1 },
+      "tekst": "Eén clear op Normal.",
+      "tekst_en": "One clear on Normal."
+    }
+  ],
+  "altijd_open": ["bank"]
+}

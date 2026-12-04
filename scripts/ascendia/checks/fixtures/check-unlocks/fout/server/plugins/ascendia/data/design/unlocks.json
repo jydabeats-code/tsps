@@ -1,0 +1,39 @@
+{
+  "uitleg": "Voorbeeld voor de zelftest van check-unlocks: sleutels en een klein slot zonder hun teksten.",
+  "sleutels": [
+    {
+      "id": "raid.proof",
+      "naam": "Proefraid",
+      "naam_en": "Proof raid",
+      "ascension": 1,
+      "release": 1,
+      "beschrijving": "Een raid achter een sleutel."
+    },
+    {
+      "id": "screen.proof",
+      "naam": "Proefscherm",
+      "naam_en": "Proof screen",
+      "ascension": 1,
+      "release": 1
+    },
+    {
+      "id": "lore.proof",
+      "naam": " ",
+      "naam_en": "Proof lore",
+      "ascension": 2,
+      "release": 1,
+      "beschrijving": "Een sleutel met een lege naam."
+    }
+  ],
+  "kleine_sloten": [
+    {
+      "id": "raid.proof.hard",
+      "naam": "Proefraid op Hard",
+      "naam_en": "Proof raid on Hard",
+      "ouder": "raid.proof",
+      "vereist": { "type": "raid_clear", "raid": "proof", "stand": "normal", "aantal": 1 },
+      "tekst": "Eén clear op Normal."
+    }
+  ],
+  "altijd_open": ["bank"]
+}
