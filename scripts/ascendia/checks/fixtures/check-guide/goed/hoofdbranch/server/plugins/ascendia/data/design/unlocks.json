@@ -1,0 +1,17 @@
+{
+  "uitleg": "De stand op main voor het goede voorbeeld.",
+  "sleutels": [
+    { "id": "travel.network", "naam_en": "The teleport network", "ascension": 1 },
+    { "id": "raid.skyhold", "naam_en": "The Skyhold", "ascension": 1 }
+  ],
+  "kleine_sloten": [
+    {
+      "id": "raid.skyhold.hard",
+      "naam_en": "The Skyhold on Hard",
+      "ouder": "raid.skyhold",
+      "vereist": { "type": "raid_clear", "raid": "skyhold", "stand": "normal", "aantal": 1 },
+      "tekst_en": "One clear on Normal."
+    }
+  ],
+  "altijd_open": ["bank"]
+}

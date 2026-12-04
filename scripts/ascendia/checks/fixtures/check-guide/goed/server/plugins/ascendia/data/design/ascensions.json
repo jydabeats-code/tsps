@@ -1,0 +1,55 @@
+{
+  "uitleg": "Voorbeeld voor check-guide --zelftest: alles klopt. Een Climb van vier en een van zes stappen.",
+  "staptypes": [
+    "boss_kill",
+    "npc_kill",
+    "skill_level",
+    "own_item",
+    "own_set",
+    "log_complete",
+    "raid_clear",
+    "minigame_wave",
+    "mastery_level",
+    "slayer_streak",
+    "counter",
+    "path_complete",
+    "flag"
+  ],
+  "verboden_op_climb": [
+    "own_item",
+    "log_complete"
+  ],
+  "ascensions": [
+    {
+      "nummer": 1,
+      "romeins": "I",
+      "naam": "First Light",
+      "climb": [
+        { "id": "asc1.modus", "type": "flag", "tekst_en": "Choose your mode", "vlag": "mode-chosen" },
+        { "id": "asc1.kills", "type": "counter", "tekst_en": "Defeat ten monsters", "teller": "kills.total", "aantal": 10 },
+        { "id": "asc1.smeden", "type": "counter", "tekst_en": "Forge your first item", "teller": "forge.total", "aantal": 1 },
+        { "id": "asc1.combat", "type": "skill_level", "tekst_en": "Reach level 40 in Attack", "een_van": ["attack"], "level": 40 }
+      ],
+      "opent": [
+        "travel.network",
+        "raid.skyhold"
+      ]
+    },
+    {
+      "nummer": 2,
+      "romeins": "II",
+      "naam": "Tempered",
+      "climb": [
+        { "id": "asc2.vexa", "type": "boss_kill", "tekst_en": "Defeat Vexa", "boss": "vexa", "aantal": 1 },
+        { "id": "asc2.set", "type": "own_set", "tekst_en": "Wear a full Stormhide set", "een_van": ["stormhide"] },
+        { "id": "asc2.raid", "type": "raid_clear", "tekst_en": "Complete The Skyhold", "een_van": ["skyhold"], "aantal": 1 },
+        { "id": "asc2.bastion", "type": "minigame_wave", "tekst_en": "Reach wave 10 in Bastion Watch", "minigame": "bastion.standard", "golf": 10 },
+        { "id": "asc2.streak", "type": "slayer_streak", "tekst_en": "Reach a Slayer streak of 10", "aantal": 10 },
+        { "id": "asc2.trail", "type": "path_complete", "tekst_en": "Follow The Anvil", "trail": "forging.first" }
+      ],
+      "opent": [
+        "boss.vexa"
+      ]
+    }
+  ]
+}

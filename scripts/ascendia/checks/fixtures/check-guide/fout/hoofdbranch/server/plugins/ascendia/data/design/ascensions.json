@@ -1,0 +1,16 @@
+{
+  "uitleg": "De stand op main voor het foute voorbeeld: asc1.oud is daarna verdwenen.",
+  "staptypes": ["boss_kill", "npc_kill", "skill_level", "own_item", "own_set", "log_complete", "raid_clear", "minigame_wave", "mastery_level", "slayer_streak", "counter", "path_complete", "flag"],
+  "verboden_op_climb": ["own_item", "log_complete"],
+  "ascensions": [
+    {
+      "nummer": 1,
+      "naam": "First Light",
+      "climb": [
+        { "id": "asc1.modus", "type": "flag", "tekst_en": "Choose your mode", "vlag": "mode-chosen" },
+        { "id": "asc1.oud", "type": "counter", "tekst_en": "Save a preset", "teller": "presets.saved", "aantal": 1 }
+      ],
+      "opent": ["travel.network"]
+    }
+  ]
+}

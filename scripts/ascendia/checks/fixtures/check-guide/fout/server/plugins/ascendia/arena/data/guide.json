@@ -1,0 +1,16 @@
+{
+  "uitleg": "Voorbeeld voor check-guide --zelftest: een tegel in JSON met een lege beschrijving en zonder bestemming.",
+  "tile": {
+    "id": "arena.json",
+    "key": "market.board",
+    "description": "",
+    "reward": "Points."
+  },
+  "tile2": {
+    "id": "arena.json.kind",
+    "key": "boss.vexa",
+    "description": "Values of the wrong kind.",
+    "reward": true,
+    "destination": [3200, 3200]
+  }
+}

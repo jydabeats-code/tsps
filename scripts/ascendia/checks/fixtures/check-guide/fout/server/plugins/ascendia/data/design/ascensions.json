@@ -1,0 +1,66 @@
+{
+  "uitleg": "Voorbeeld voor check-guide --zelftest: elke fout staat in verwacht.json met haar regel. Verschuift er een regel, pas dan verwacht.json aan.",
+  "staptypes": ["boss_kill", "npc_kill", "skill_level", "own_item", "own_set", "log_complete", "raid_clear", "minigame_wave", "mastery_level", "slayer_streak", "counter", "path_complete", "flag"],
+  "verboden_op_climb": ["own_item", "log_complete"],
+  "ascensions": [
+    {
+      "nummer": 1,
+      "naam": "First Light",
+      "climb": [
+        { "id": "asc1.modus", "type": "flag", "tekst_en": "Choose your mode", "vlag": "mode-chosen" },
+        { "id": "asc1.kills", "type": "counter", "tekst_en": "Defeat ten monsters", "teller": "kills.total", "aantal": 10 },
+        { "type": "counter", "tekst_en": "Save a preset", "teller": "presets.saved", "aantal": 1 }
+      ],
+      "opent": [
+        "travel.network",
+        "slayer.field",
+        "boss.nobody",
+        "raid.skyhold.hard",
+        "travel.network"
+      ]
+    },
+    {
+      "nummer": 2,
+      "naam": "Tempered",
+      "climb": [
+        { "id": "asc2.slayer", "type": "counter", "tekst_en": "Complete your first Slayer task", "teller": "slayer.tasks", "aantal": 1 },
+        { "id": "asc2.drop", "type": "own_item", "tekst_en": "Own a Dune fang", "item": "Dune fang", "aantal": 1 },
+        { "id": "asc2.log", "type": "log_complete", "tekst_en": "Fill the log of Vexa", "log": "vexa" },
+        { "id": "asc1.kills", "type": "counter", "tekst_en": "Defeat ten monsters", "teller": "kills.total", "aantal": 10 },
+        { "id": "asc2.combat", "type": "skill_level", "tekst_en": "Reach level 40 in Attack", "een_van": ["attack"], "level": 40 },
+        { "id": "asc2.bastion", "type": "minigame_wave", "tekst_en": "Reach wave 10 in Bastion Watch", "minigame": "bastion.standard", "golf": 10 },
+        { "id": "asc2.streak", "type": "slayer_streak", "tekst_en": "Reach a Slayer streak of 10", "aantal": 10 }
+      ],
+      "opent": [
+        "slayer.field",
+        "raid.skyhold"
+      ]
+    },
+    {
+      "nummer": 3,
+      "naam": "Proven",
+      "climb": [
+        { "id": "asc3.boon", "type": "counter", "tekst_en": "Unlock your first boon", "teller": "boons.unlocked", "aantal": 1 },
+        { "id": "asc3.tier2", "type": "counter", "tekst_en": "Forge an item of the second tier", "teller": "forge.tier2", "aantal": 1 },
+        { "id": "asc3.vexa", "type": "boss_kill", "tekst_en": "Defeat Vexa", "boss": "vexa", "aantal": 1 },
+        { "id": "asc3.set", "type": "own_set", "tekst_en": "Wear a full Stormhide set", "een_van": ["stormhide"] }
+      ],
+      "opent": [
+        "boss.vexa",
+        "system.boons"
+      ]
+    },
+    {
+      "nummer": 3,
+      "naam": "Proven again",
+      "climb": [
+        { "id": "asc3b.one", "type": "flag", "tekst_en": "One", "vlag": "one" },
+        { "id": "asc3b.two", "type": "flag", "tekst_en": "Two", "vlag": "two" },
+        { "id": "asc3b.three", "type": "flag", "tekst_en": "Three", "vlag": "three" },
+        { "id": "asc3b.four", "type": "flag", "tekst_en": "Four", "vlag": "four" },
+        "asc3b.five"
+      ],
+      "opent": []
+    }
+  ]
+}
