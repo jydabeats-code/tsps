@@ -43,6 +43,9 @@ module.exports = {
     api.onObjectInteraction(HARD_GATE, { Enter: ({ player }) => player.sendMessage("In.") });
     // Either gate this may be has an entrance.
     api.onObjectInteraction(HARD ? GATE : HARD_GATE, { Enter: ({ player }) => player.sendMessage("In.") });
+    // A let from a pattern that never gets another value: it is the gate.
+    let { gate: sameGate } = { gate: GATE };
+    api.onObjectInteraction(sameGate, { Enter: ({ player }) => player.sendMessage("In.") });
     api.onNpcsInteraction([WARDEN], { "Talk-to": ({ player }) => player.sendMessage("Hello.") });
     api.registerCommand(COMMAND, ({ player }) => player.sendMessage("Done."));
     // onButton gets no screen, so it asks the guard itself.

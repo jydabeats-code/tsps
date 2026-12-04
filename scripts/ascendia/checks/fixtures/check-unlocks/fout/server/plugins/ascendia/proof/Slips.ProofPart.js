@@ -125,6 +125,34 @@ function registerWell(api, deep) {
   api.onObjectInteraction(name, { Draw: ({ player }) => player.sendMessage("Water.") });
 }
 
+function registerGrate(api, hard) {
+  // The key changes after it is declared, so every value it gets is a key.
+  let grateKey = "raid.proof";
+  // Rule 4: the second value is a typo.
+  if (hard) grateKey = "raid.prooof";
+  api.onObjectInteraction("Slips grate", { Open: ({ player }) => mayEnter(api, player, grateKey) && player.sendMessage("Open.") });
+}
+
+function registerBin(api) {
+  let name = "Slips chest";
+  [name] = ["Slips bin"];
+  // Rule 2: `name` gets a new value through a pattern, so the check cannot know it.
+  api.onObjectInteraction(name, { Open: ({ player }) => player.sendMessage("Rubbish.") });
+}
+
+function registerChute(api, chute) {
+  let name = "Slips chest";
+  ({ name } = chute);
+  // Rule 2: the same, through an object pattern.
+  api.onObjectInteraction(name, { Open: ({ player }) => player.sendMessage("Down.") });
+}
+
+function registerCrates(api, crates) {
+  let name = "Slips chest";
+  // Rule 2: the loop gives `name` a new value each time.
+  for (name of crates) api.onObjectInteraction(name, { Open: ({ player }) => player.sendMessage("Wood.") });
+}
+
 module.exports = {
   registerSlips,
   onChest,
@@ -136,4 +164,8 @@ module.exports = {
   registerTrapdoor,
   registerHatch,
   registerWell,
+  registerGrate,
+  registerBin,
+  registerChute,
+  registerCrates,
 };

@@ -57,6 +57,10 @@
     { "regel": 2, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:110" },
     { "regel": 2, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:117" },
     { "regel": 2, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:125" },
+    { "regel": 4, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:132" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:140" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:147" },
+    { "regel": 2, "plek": "server/plugins/ascendia/proof/Slips.ProofPart.js:153" },
     { "regel": 3, "plek": "server/plugins/ascendia/raids/Raids.plugin.js:7" },
     { "regel": 2, "plek": "server/plugins/ascendia/raids/Raids.plugin.js:14" },
     { "regel": 3, "plek": "server/plugins/ascendia/raids/skyhold/Skyhold.plugin.js:5" }

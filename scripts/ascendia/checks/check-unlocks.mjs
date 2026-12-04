@@ -440,6 +440,11 @@ function functieBereik(f, i) {
 
 /** De namen die een parameterlijst of een patroon ({ a, b: c }, [d]) bindt, zonder standaardwaarden. */
 function bindingNamen(m, a, b) {
+    return bindingPlekken(m, a, b).map((x) => x.naam);
+}
+
+/** Als bindingNamen, met de plek van elke naam: { naam, pos }. */
+function bindingPlekken(m, a, b) {
     let schoon = "";
     let diepte = 0;
     let overslaan = -1;
@@ -454,7 +459,7 @@ function bindingNamen(m, a, b) {
         schoon += overslaan >= 0 ? " " : c;
     }
     const uit = [];
-    for (const hit of schoon.matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)(?![\w$])(?!\s*:)/g)) if (!JS_WOORDEN.has(hit[1])) uit.push(hit[1]);
+    for (const hit of schoon.matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)(?![\w$])(?!\s*:)/g)) if (!JS_WOORDEN.has(hit[1])) uit.push({ naam: hit[1], pos: a + hit.index });
     return uit;
 }
 
@@ -489,16 +494,52 @@ function zoekDecls(f) {
         const spec = tekstOp(f, r + req[0].length - 1);
         return spec === null ? null : { spec, na: volgende(m, sluit(m, r + req[0].indexOf("(")) + 1) };
     };
-    /** naam -> de plekken waar ze een waarde krijgt: a = ..., a += ..., a++ en ++a. */
+    /**
+     * naam -> de plekken waar ze een waarde krijgt: a = ..., a += ..., a++, ++a, [a] = ..., ({ a } = ...)
+     * en for (a of ...). Bij a = ... ook de nieuwe waarde. De naam in een declaratie (let a = 1, let [a] =
+     * ...) staat er ook in, op dezelfde plek als de declaratie; veranderd en latere slaan die over.
+     */
     const toewijzingen = new Map();
-    for (const hit of m.matchAll(
-        /(?<![\w$.])([A-Za-z_$][\w$]*)\s*(?:\*\*|<<|>>>?|&&|\|\||\?\?|[-+*/%&|^])?=(?![=>])|(?<![\w$.])([A-Za-z_$][\w$]*)\s*(?:\+\+|--)|(?:\+\+|--)\s*([A-Za-z_$][\w$]*)/g,
-    )) {
-        const naam = hit[1] ?? hit[2] ?? hit[3];
+    const wijs = (naam, pos, waarde = null) => {
         if (!toewijzingen.has(naam)) toewijzingen.set(naam, []);
-        toewijzingen.get(naam).push(hit.index + hit[0].indexOf(naam));
+        toewijzingen.get(naam).push({ pos, waarde });
+    };
+    for (const hit of m.matchAll(
+        /(?<![\w$.])([A-Za-z_$][\w$]*)\s*(\*\*|<<|>>>?|&&|\|\||\?\?|[-+*/%&|^])?=(?![=>])|(?<![\w$.])([A-Za-z_$][\w$]*)\s*(?:\+\+|--)|(?:\+\+|--)\s*([A-Za-z_$][\w$]*)/g,
+    )) {
+        const naam = hit[1] ?? hit[3] ?? hit[4];
+        let waarde = null;
+        if (hit[1] !== undefined && hit[2] === undefined) {
+            const s = hit.index + hit[0].length;
+            waarde = trim(m, s, eindVanUitdrukking(m, s));
+        }
+        wijs(naam, hit.index + hit[0].indexOf(naam), waarde);
     }
-    const veranderd = (naam, pos, [a, b]) => (toewijzingen.get(naam) ?? []).some((t) => t !== pos && t >= a && t < b);
+    // Een patroon dat een waarde krijgt: [a, b] = ... of ({ a } = ...). Niet x[i] = ... (een lid).
+    for (const hit of m.matchAll(/[[{]/g)) {
+        const dicht = p.sluit[hit.index];
+        if (!(dicht > hit.index)) continue;
+        const na = volgende(m, dicht + 1);
+        if (m[na] !== "=" || "=>".includes(m[na + 1])) continue;
+        if (hit[0] === "[") {
+            let j = hit.index - 1;
+            while (j >= 0 && /\s/.test(m[j])) j--;
+            if (j >= 0 && /[\w$)\]]/.test(m[j])) continue;
+        }
+        for (const b of bindingPlekken(m, hit.index + 1, dicht)) wijs(b.naam, b.pos);
+    }
+    // for (a of ...) en for ([a, b] in ...) zonder const, let of var.
+    for (const hit of m.matchAll(/(?<![\w$.])for\s*(?:await\s*)?\(\s*(?=[A-Za-z_$[{])/g)) {
+        const s = hit.index + hit[0].length;
+        if (/^(?:const|let|var)(?![\w$])/.test(m.slice(s, s + 6))) continue;
+        const eind = m[s] === "[" || m[s] === "{" ? p.sluit[s] + 1 : s + /^[A-Za-z_$][\w$]*/.exec(m.slice(s, s + 100))[0].length;
+        if (!/^\s*(?:of|in)(?![\w$])/.test(m.slice(eind, eind + 8))) continue;
+        for (const b of bindingPlekken(m, s, eind)) wijs(b.naam, b.pos);
+    }
+    const anders = (naam, pos, [a, b]) => (toewijzingen.get(naam) ?? []).filter((t) => t.pos !== pos && t.pos >= a && t.pos < b);
+    const veranderd = (naam, pos, scope) => anders(naam, pos, scope).length > 0;
+    /** De waarden die naam later krijgt met naam = ..., in haar bereik. */
+    const latere = (naam, pos, scope) => anders(naam, pos, scope).flatMap((t) => (t.waarde ? [t.waarde] : []));
 
     // Elke declaratie van const, let of var, met alle namen erin: const a = 1, b = 2; let c; for (const d of x).
     for (const hit of m.matchAll(/(?<![\w$.])(const|let|var)(?![\w$])\s*(?=[A-Za-z_$[{])/g)) {
@@ -525,8 +566,8 @@ function zoekDecls(f) {
             }
             if (naam !== null) {
                 const req = waarde && requireOp(waarde[0]);
-                // Onbekend, maar met de eerste waarde erbij: een constante ..._KEY is ook dan een sleutelplek.
-                if (!waarde || (hit[1] !== "const" && veranderd(naam, i, scope))) zet(naam, { soort: "onbekend", pos: i, scope, s: waarde?.[0], e: waarde?.[1] });
+                // Onbekend, maar met elke waarde die ze krijgt erbij: voor een sleutelplek telt elk daarvan.
+                if (!waarde || (hit[1] !== "const" && veranderd(naam, i, scope))) zet(naam, { soort: "onbekend", pos: i, scope, waarden: [...(waarde ? [waarde] : []), ...latere(naam, i, scope)] });
                 else if (req) {
                     const lid = /^\.\s*([A-Za-z_$][\w$]*)/.exec(m.slice(req.na, req.na + 80));
                     zet(naam, lid ? { soort: "import", spec: req.spec, lid: lid[1], pos: i, scope } : { soort: "alias", spec: req.spec, pos: i, scope });
@@ -543,7 +584,9 @@ function zoekDecls(f) {
                         continue;
                     }
                     const n = h[2] ?? h[1];
-                    if (hit[1] !== "const" && veranderd(n, a, scope)) zet(n, { soort: "onbekend", pos: a, scope });
+                    // De plek van de naam zelf, zoals toewijzingen haar kent ({ a: n }).
+                    const npos = h[2] ? a + h[0].indexOf(h[2], h[1].length) : a;
+                    if (hit[1] !== "const" && veranderd(n, npos, scope)) zet(n, { soort: "onbekend", pos: a, scope, waarden: latere(n, npos, scope) });
                     else if (spec !== null) zet(n, { soort: "import", spec, lid: h[1], pos: a, scope });
                     else zet(n, { soort: "lid", bron: waarde, lid: h[1], pos: a, scope });
                 }
@@ -804,15 +847,16 @@ const eigenschap = (f, open, naam, ctx) => eigenschappen(f, open, ctx).filter((p
  * die op die plek geldt, een import, een eigenschap van een object-literal of van een module. Wat niet te
  * volgen is (een parameter, een aanroep), geeft niets.
  */
-function ontleed(node, ctx, gezien = new Set()) {
+function ontleed(node, ctx, gezien = new Set(), ruim = false) {
     if (node.soort !== "naam") return [node];
     const [kop, ...rest] = node.ketting;
-    let nu = beginVan(node.f, kop, node.s, ctx, gezien);
+    let nu = beginVan(node.f, kop, node.s, ctx, gezien, ruim);
     for (const naam of rest) nu = nu.flatMap((n) => lidVan(n, naam, ctx, gezien));
     return nu;
 }
 
-function beginVan(f, naam, pos, ctx, gezien) {
+/** Waar naam op plek pos op uitkomt. Ruim (zie waarden): ook elke waarde die een let of var krijgt. */
+function beginVan(f, naam, pos, ctx, gezien, ruim = false) {
     return kies(f, naam, pos).flatMap((d) => {
         if (d.soort === "alias") {
             const doel = ctx.vind(f, d.spec);
@@ -823,10 +867,12 @@ function beginVan(f, naam, pos, ctx, gezien) {
             return doel ? exportVan(ctx, doel, d.lid, gezien) : [];
         }
         if (d.soort === "functie") return [{ f, s: d.s, e: d.e, soort: "functie" }];
-        if (d.soort !== "waarde" && d.soort !== "lid") return [];
+        const opties = ruim && d.soort === "onbekend" ? (d.waarden ?? []) : null;
+        if (d.soort !== "waarde" && d.soort !== "lid" && !opties?.length) return [];
         const plek = `${f.rel}:${d.pos}:${naam}`;
         if (gezien.has(plek)) return [];
         gezien.add(plek);
+        if (opties) return opties.flatMap(([s, e]) => ontleed(uitdrukking(f, s, e), ctx, gezien, ruim));
         if (d.soort === "waarde") return ontleed(uitdrukking(f, d.s, d.e), ctx, gezien);
         return ontleed(uitdrukking(f, ...d.bron), ctx, gezien).flatMap((n) => lidVan(n, d.lid, ctx, gezien));
     });
@@ -916,7 +962,7 @@ function waarden(node, ctx, gezien = new Set(), ruim = false) {
         case "spreid":
             return waarden(node.binnen, ctx, gezien, ruim);
         case "naam":
-            return ontleed(node, ctx, gezien).flatMap((n) => waarden(n, ctx, gezien, ruim));
+            return ontleed(node, ctx, gezien, ruim).flatMap((n) => waarden(n, ctx, gezien, ruim));
         case "functie":
         case "module":
             return [];
@@ -1385,7 +1431,11 @@ function sleutelplekken(f, ctx) {
     }
     for (const [naam, ds] of f.decls) {
         if (!SLEUTELCONSTANTE.test(naam)) continue;
-        for (const d of ds) if ((d.soort === "waarde" || d.soort === "onbekend") && d.s !== undefined) neem(uitdrukking(f, d.s, d.e), d.s);
+        for (const d of ds) {
+            if (d.soort === "waarde") neem(uitdrukking(f, d.s, d.e), d.s);
+            // Een let of var: elke waarde die ze krijgt, ook later.
+            else if (d.soort === "onbekend") for (const [s, e] of d.waarden ?? []) neem(uitdrukking(f, s, e), s);
+        }
     }
     // Een argument voor een parameter key (of ...Key, ...KEY) van een functie die de controle kan volgen.
     for (const hit of f.m.matchAll(AANROEP)) {
