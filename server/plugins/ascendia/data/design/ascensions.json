@@ -19,6 +19,17 @@
     "own_item",
     "log_complete"
   ],
+  "trail_soorten": [
+    { "id": "slayer", "naam_en": "Slayer" },
+    { "id": "bosses", "naam_en": "Bosses" },
+    { "id": "raids", "naam_en": "Raids" },
+    { "id": "minigames", "naam_en": "Minigames" },
+    { "id": "skilling", "naam_en": "Skilling" },
+    { "id": "gear", "naam_en": "Gear" },
+    { "id": "systems", "naam_en": "Systems" },
+    { "id": "economy", "naam_en": "Economy" },
+    { "id": "eras", "naam_en": "Eras" }
+  ],
   "ascensions": [
     {
       "nummer": 1,

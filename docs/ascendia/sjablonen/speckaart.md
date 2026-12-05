@@ -44,7 +44,7 @@ Welke sleutel uit de ontwerpdata elke ingang vraagt: teleport, object, NPC, sche
 
 ## 9. In The Ascent
 
-De tegel: naam, beschrijving, beloning-tekst en bestemming, in het Engels. De Trail: elke stap met zijn staptype en parameters. Welke stappen van een Climb raken dit onderdeel?
+De tegel: naam, beschrijving, beloning-tekst en bestemming, in het Engels. De Trail: zijn soort uit `trail_soorten` in `ascensions.json`, elke stap met zijn staptype en parameters, welke stappen optioneel zijn, in een groep 'één van' staan of andere stappen vereisen, en de beloning van zijn Milestone zoals de speckaart van R0-031 dat beschrijft. Welke stappen van een Climb raken dit onderdeel?
 
 ## 10. Bonussen, tellers en opslag
 
