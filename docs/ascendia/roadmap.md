@@ -1,8 +1,8 @@
 # Ascendia — roadmap
 
-Dit is het bouwplan van Ascendia op TSPS, in zes releases en 191 taken. Het is geschreven voor twee lezers: voor jou, omdat jij elke taak start en goedkeurt, en voor Claude Code, dat elke taak uitvoert.
+Dit is het bouwplan van Ascendia op TSPS, in zes releases en 195 taken. Het is geschreven voor twee lezers: voor jou, omdat jij elke taak start en goedkeurt, en voor Claude Code, dat elke taak uitvoert.
 
-De taken leveren samen ongeveer 260 pull requests op. 15 taken doe je zelf. Dit plan vervangt de hoofdstukken 'Bouwen op TSPS met Claude Code' en 'Roadmap' uit het ontwerp-doc; het ontwerp zelf staat in `docs/ascendia/design.md`.
+De taken leveren samen ongeveer 265 pull requests op. 15 taken doe je zelf. Dit plan vervangt de hoofdstukken 'Bouwen op TSPS met Claude Code' en 'Roadmap' uit het ontwerp-doc; het ontwerp zelf staat in `docs/ascendia/design.md`.
 
 > **Voor Claude Code.** Dit bestand is het overzicht. Voor één taak lees je alleen haar kaart, met `node scripts/ascendia/status.mjs --taak <id>`, en je begint met `/ascendia-task <id>`. Ontbreken `.claude/hooks/` of `docs/ascendia/tasks/index.json`, stop dan en vraag de eigenaar het bouwpakket te installeren. Kies nooit zelf een taak.
 
@@ -331,7 +331,7 @@ Kaarten: `docs/ascendia/tasks/R0.md`
 | R0-015 | Ascensions, Climbs, tegels en Trails | Raamwerk | R0-014, R0-009 |
 | R0-016 | Controle `check-guide` | Controle | R0-015 |
 | R0-017 | Het gidsscherm | Raamwerk | R0-015 |
-| R0-018 | De vastgepinde stap en 'breng me erheen' | Raamwerk | R0-017 |
+| R0-018 | De vastgepinde stap en 'breng me erheen' | Raamwerk | R0-017, R0-030 |
 | R0-019 | Highgate, de basis: regio, start, bank en Warden Elyra | Gebied (a+b) | R0-007, R0-017 |
 | R0-020 | De vier modi en het keuzescherm | Systeem (a+b) | R0-007 |
 | R0-021 | De eerste tien minuten: rondleiding en starterkit | Raamwerk | R0-019, R0-020, R0-018 |
@@ -342,7 +342,11 @@ Kaarten: `docs/ascendia/tasks/R0.md`
 | R0-026 | Proef: de controles vangen wat ze moeten vangen | Proef | R0-005, R0-011, R0-013, R0-016, R0-022, R0-025 |
 | R0-027 | Skills aanscherpen met wat release 0 geleerd heeft | Met jouw akkoord | R0-025 |
 | R0-028 | Eerste upstream-merge als oefening | Upstream-merge | R0-026 |
-| R0-029 | Poort van release 0 | Poort | R0-006, R0-026, R0-021, R0-024, R0-027, R0-028, R0-002 |
+| R0-029 | Poort van release 0 | Poort | R0-006, R0-026, R0-021, R0-024, R0-027, R0-028, R0-002, R0-033 |
+| R0-030 | Trails met een soort, keuzes en een bewaarde voltooiing | Raamwerk | R0-015, R0-016 |
+| R0-031 | Speckaart: de beloningen van de Milestones van de tien Ascensions | Speckaart | R0-023 |
+| R0-032 | Milestones: voltooid, opgehaald en één keer belonen | Raamwerk | R0-018, R0-019, R0-030, R0-031 |
+| R0-033 | Het gidsscherm in drie delen: Ascensions, Trails en Pinned | Raamwerk | R0-018, R0-030, R0-032 |
 
 ### Release 1 — Ascension I tot III
 

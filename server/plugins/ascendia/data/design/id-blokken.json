@@ -338,6 +338,12 @@
       "sleutel": "store-items",
       "van": 56500,
       "tot": 56599
+    },
+    {
+      "taak": "R0-032",
+      "sleutel": "milestones",
+      "van": 56600,
+      "tot": 56699
     }
   ]
 }
