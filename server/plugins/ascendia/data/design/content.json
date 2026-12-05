@@ -544,7 +544,6 @@
       100
     ],
     "bastion_last_stand_golven": 50,
-    "bastion_max_decrees": 6,
-    "gids_max_pins": 3
+    "bastion_max_decrees": 6
   }
 }
