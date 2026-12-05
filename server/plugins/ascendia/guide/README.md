@@ -2,8 +2,8 @@
 
 `AscendiaGuide.plugin.js` is the guide, The Ascent (design.md › The Ascent: de gids als ruggengraat).
 It loads after Ascendia's core (`dependsOn: ["Ascendia"]`), and not without it. It holds the step
-engine, the ten Ascensions with their Climbs, and the tiles and Trails that content registers. The
-guide's screen comes with R0-017.
+engine, the ten Ascensions with their Climbs, the tiles and Trails that content registers, and the
+screen that shows them all. See [The screen](#the-screen).
 
 | Part | What it does |
 | --- | --- |
@@ -13,6 +13,10 @@ guide's screen comes with R0-017.
 | `Ascensions.AscendiaGuide.js` | The ten Ascensions: completes the next one through the register once its Climb is met, and tells the player. See [Ascensions](#ascensions). |
 | `Tiles.AscendiaGuide.js` | The tiles content registers (`registerTile`), and their state per player. See [Tiles](#tiles). |
 | `Trails.AscendiaGuide.js` | The Trails content registers (`registerTrail`), and whether each is complete. See [Trails](#trails). |
+| `Screen.AscendiaGuide.js` | The screen, The Ascent: opens it with `::guide` and `ascendia:open-guide`, and adds `::asc guide demo`. See [The screen](#the-screen). |
+| `Layout.AscendiaGuide.js` | A helper, not a part: the screen's widget group, group 31000. |
+| `Widgets.AscendiaGuide.js` | A helper, not a part: the defaults every widget of a screen outside the cache needs. |
+| `Panel.AscendiaGuide.js` | A helper, not a part: the rows, the lists and the panel texts the screen shows. |
 | `Ask.AscendiaGuide.js` | A helper, not a part: the questions the parts ask the core and the step engine, each through its event. |
 | `Chat.AscendiaGuide.js` | A helper, not a part: breaks a list into lines that fit the chatbox. |
 | `Startup.AscendiaGuide.js` | A helper, not a part: stops the start with a readable message. The guide loads no file of the core, so it has its own. |
@@ -158,6 +162,59 @@ function guideOf(api, player) {
 }
 ```
 
+## The screen
+
+The Ascent on the screen (design.md › Client en gemak › The Ascent op het scherm) is a custom
+interface, group 31000, that the server registers with `api.registerCustomInterface`; the client
+draws it with its shared runtime, unchanged (server/docs/agents/interfaces.md). TSPS's own custom
+interfaces use 30003 to 30111.
+
+| Where | What the player sees |
+| --- | --- |
+| Left | Every Ascension of `ascensions.json`, each with its state under its name (`Completed`, `Climbing`, `Locked`), and `Always open` for the tiles without a seal. The column has room for ten Ascensions; with more, the start stops and says so, until the column gets more room. |
+| Middle | A search box, then what the chosen Ascension opens (every key of `unlocks.json` for it, in its order, with its tile or as 'coming soon'), then its Climb. Each row has its state under its name: `Open`, `Almost open`, `Locked`, `Coming soon`, or a step's progress (`4/10`, `Done`). |
+| Right | The chosen tile or step: its name, its state, and four sections that scroll: About, Requirements, Progress and Reward. |
+
+What the right side says, per state (design.md › Wat de speler ziet):
+
+| State | Requirements | Progress |
+| --- | --- | --- |
+| Open | The Ascension it opened with, and each small lock under it that is still closed while the lock above it is open, as the lock message words it | The Trail of the tile, with its next step; or nothing to track |
+| Almost open | The Ascension that opens it, and every step of that Climb still missing | How many steps of the Climb are done |
+| Locked | The Ascension that opens it | The Ascension the player is on |
+| Coming soon | The Ascension that opens it | As for its Ascension |
+| A step | The step | `current/target`, or done |
+
+The client switches the Ascensions, filters the list and fills the panel itself, from rows the server
+sends once at every open. The screen saves nothing per player: every open asks `ascendia:guide` anew.
+While it is open it does not update; opening it again shows the new state. The rows go out in up to ten
+parts of 40,000 bytes, as one widget text packet holds 64 KB; sixty tiles with long texts fit.
+
+**Opening it**, each time on the right Ascension and tile:
+
+| How | Where it opens |
+| --- | --- |
+| `::guide` (every player) | On the Ascension the player climbs, at the first step of its Climb still missing. With every Ascension completed, on the last one. |
+| 'Open The Ascent' in the lock message | On the tile of the sealed key, whatever its state; a small lock opens the tile of the key it belongs to. |
+| `ascendia:open-guide` without a key | As `::guide` does. Warden Elyra (R0-019) opens it this way. |
+
+The list does not scroll to the chosen row and does not light it up: the runtime has no way for the
+server to choose a row. The right side shows the chosen tile or step from the start.
+
+```js
+// Warden Elyra, in her own part: opening the guide is one event.
+function talkToElyra(api, player) {
+  const request = { player, key: null, opened: false };
+  api.emitCustomEvent("ascendia:open-guide", request);
+  return request.opened;
+}
+```
+
+**Demo tiles.** Until content registers tiles, nearly every key is 'coming soon'. `::asc guide demo`
+(owners, never on production) turns demo tiles on or off for that player: the first key without a tile
+in every Ascension shows a demo tile, in the state the player's Ascensions give it, and one demo tile is
+always open. Only that player sees them, and only until they log out; nothing is registered or saved.
+
 ## Steps
 
 A step is an object from the design data: a Climb step in `ascensions.json`, or a small lock's
@@ -255,6 +312,7 @@ straight after.
 | `ascendia:progress` | `{ player }` | Sent by a part whose own stand rose (`ascendia:step-current`). The step engine looks at every step, then the Ascensions complete what is complete. |
 | `ascendia:register-tile` | `{ tile }` | `registerTile`: sent by a part in its own `register`. The tiles set `registered = true`, or `error`; a mistake stops the start. After every plugin has loaded it is refused with `error`. |
 | `ascendia:register-trail` | `{ trail }` | `registerTrail`: the same, for a Trail. |
+| `ascendia:open-guide` | `{ player, key, opened }` | The screen opens The Ascent for the player on the tile of `key` (a key or a small lock), or without a key as `::guide` does, and sets `opened = true`. The lock message sends it for 'Open The Ascent'. An unknown key opens as `::guide` does and is logged. No player sets `error`. |
 | `ascendia:guide` | `{ player }` | The guide as the player sees it, all frozen. `ascensions`: the ten, each `{ number, numeral, name, state, opens, steps }`, `state` `"completed"`, `"climbing"` or `"locked"`. `tiles`: every always-open tile, then every key of `unlocks.json` in its order, each `{ id, key, ascension, state, name, description, reward, destination, trail, missing }`. `trails`: each `{ id, name, ascension, complete, steps }`. A step is `{ id, text, current, target, met, reported }`. No player sets `error`. |
 
 ```js
@@ -285,6 +343,9 @@ function chooseMode(api, player) {
 
 ## Commands
 
+`::guide` opens The Ascent, for every player (see [The screen](#the-screen)). `::asc guide demo` turns
+the demo tiles on or off for the owner who types it.
+
 `::asc flag <name>` sets a flag for tests: one a step reads, or one a part named. `::asc info` shows
 every step of the Climb the account is on (the Ascension after the last completed one) with its stand
 and target, such as `asc1.kills: 3/10`, and `, met` for a step that was met; then the flags that are
@@ -305,6 +366,7 @@ For an exact stand, use `::asc reset` first and then `::asc set <n>`.
 flags that are set, starting at `[]`. Both follow TSPS's rules (server/AGENTS.md, rule 14): each is
 declared once in a `*_ATTRIBUTE` constant and saved with `api.persistAttribute`.
 
-The Ascensions, tiles and Trails save nothing of their own. A completed Ascension is the register's
+The Ascensions, tiles, Trails and the screen save nothing of their own; the demo tiles live in memory
+until the player logs out. A completed Ascension is the register's
 `ascendia-unlocks:ascension` (core/README.md › Player data); whether a tile is open and a Trail
 complete is derived from the register and the met steps each time.
