@@ -23,7 +23,6 @@ Genomen op 3 december 2026, bij het akkoord op het ontwerp.
 | Hoe laden onderdelen die drie mappen diep staan? (R0-004) | TSPS laadt een `.plugin.js` hooguit twee mappen diep onder `server/plugins/`. Elke taak met een eigen map, zoals `server/plugins/ascendia/bosses/vexa/**`, krijgt één startbestand een niveau hoger, zoals `server/plugins/ascendia/bosses/VexaBosses.plugin.js`. De rest blijft in haar eigen map. Zo doet TSPS het ook. |
 | Waar komen winkels vandaan? (R0-004) | Uit de plugin zelf, met een eigen bron (`registerDefinitionSource("shops")`). `shops.json` is gegenereerd uit OSRS en staat in geen enkele taak meer. |
 | Waar wijst de stap "Versla een Lunar Warden" naar? (R0-007) | Naar de ene boss `lunar_wardens`. Crimson, Azure en Umbral zijn varianten van die boss en staan niet apart in de lijst met bosses; elke Warden die je verslaat, telt mee. Zo bestaat elke verwijzing in de ontwerpdata. |
-| Hoe ver gaat The Ascent mee met de nieuwe Adventure Guide van RS3? (5 december 2026) | De sloten blijven: alleen de Climb opent content, Trails zijn advies. Trails krijgen een soort en mogen keuzes hebben. Een voltooide Ascension of Trail is een Milestone, met een beloning die je één keer ophaalt, in de gids of bij Warden Elyra. Je pint tot drie dingen vast. Het scherm krijgt drie delen: Ascensions, Trails en Pinned. Zie The Ascent › Trails en Milestones, en `notes/ascendia/voorstel-ascent-paden.md`. |
 
 ## Aannames
 
@@ -68,23 +67,10 @@ Alle stappen van een Climb afronden voltooit de Ascension. Dat zet haar sleutels
 | De gids | The Ascent | Eén scherm met alles wat de server biedt, open of vergrendeld |
 | Tier | Ascension I tot X | Tien trappen van eerste login tot eindspel |
 | Gouden pad | The Climb | De verplichte stappen van een Ascension |
-| Zijpad | Trail | Een vrij te kiezen reeks rond één systeem; advies, nooit een slot |
-| Soort van een Trail | Slayer, Bosses, Raids, Minigames, Skilling, Gear, Systems, Economy, Eras | De groep waaronder de gids een Trail toont |
+| Zijpad | Trail | Een vrij te kiezen reeks rond één systeem |
 | Stap | Step | Eén doel dat het spel zelf controleert |
-| Mijlpaal | Milestone | Een voltooide Ascension of Trail, met een beloning die je één keer ophaalt |
 | Vergrendeling | Seal | Een stuk content of een systeem dat nog dicht zit |
-| Gids-NPC | Warden Elyra | Staat bij het startpunt, opent de gids en geeft klaarliggende Milestone-beloningen |
-
-### Trails en Milestones
-
-Besloten op 5 december 2026, naar het voorbeeld van de nieuwe Adventure Guide van RS3 (`notes/ascendia/voorstel-ascent-paden.md`).
-
-- **Een Trail is advies.** Geen Trail is ooit nodig voor een Ascension, en een Trail zet geen slot. Alleen de Climb opent content.
-- **Een soort.** Elke Trail heeft een soort uit `trail_soorten` in `ascensions.json`. De gids toont de Trails per soort.
-- **Keuzes.** Een stap van een Trail kan optioneel zijn, een groep stappen kan 'één van' vragen, en een stap kan andere stappen van dezelfde Trail vereisen. Vereisen is advies voor de volgorde: een stap die je eerder haalt, telt gewoon mee. Een Trail is voltooid als alle verplichte delen gehaald zijn. De Climb kent geen keuzes: daar is elke stap nodig.
-- **Voltooid blijft voltooid.** Een voltooide Trail wordt bewaard. Een stap die er later bij komt, maakt hem niet weer onvoltooid.
-- **Milestones.** Een voltooide Ascension of Trail is een Milestone. 'Voltooid' en 'opgehaald' zijn twee aparte standen. De speler haalt de beloning één keer op, in de gids of bij Warden Elyra; de server controleert elke poging. Een bestaande speler krijgt 'voltooid' voor wat hij al gehaald heeft, en haalt ook die beloning één keer op.
-- **Welke beloning.** De beloning van de Milestone van een Ascension komt uit de speckaart van R0-031; die van een Trail uit de speckaart van het onderdeel dat de Trail aanmeldt. Altijd binnen het balanskader: geen regen van XP of coins, en niets wat een Ascension of sleutel koopt (regel 7). Een opgehaalde beloning blijft van de speler, ook als de Trail later verandert.
+| Gids-NPC | Warden Elyra | Staat bij het startpunt en opent de gids |
 
 ### Wat de speler ziet
 
@@ -95,8 +81,6 @@ Elk onderdeel van de server is een tegel in The Ascent. Een tegel heeft drie sta
 | Open | Beschrijving, een knop die je erheen brengt, en je voortgang in de bijbehorende Trail |
 | Bijna open | Wat het is, wat het oplevert, en precies welke stappen nog ontbreken |
 | Vergrendeld | Wat het is en bij welke Ascension het opengaat |
-
-De gids zegt bij elke stap of hij nodig is om iets te openen (een stap van de Climb) of advies is (een stap van een Trail).
 
 Een vergrendelde tegel is dus nooit een zwart gat. De speler ziet wat er achter zit en wat hij moet doen om het te openen. Probeert hij toch naar binnen te gaan, dan krijgt hij dezelfde uitleg in de chat, met een verwijzing naar de gids.
 
@@ -682,8 +666,8 @@ De gids is op drie plekken zichtbaar, zodat een speler nooit hoeft te zoeken wat
 
 | Plek | Wat je ziet |
 | --- | --- |
-| Het gidsscherm | Drie delen. **Ascensions:** de tien Ascensions met hun stand, hun Climb en de tegels van wat ze openen. **Trails:** per soort, met de stappen van elke Trail als boom: gehaald, beschikbaar, nog niet beschikbaar, en waar je nu bent. **Pinned:** wat je volgt. Rechts steeds de gekozen stap of tegel met uitleg, eisen, voortgang, beloning, waar hij aan bijdraagt en waarom hij nog dicht is |
-| Pinned | Een klein vak naast de minimap met tot `gids_max_pins` dingen die je volgt (`content.json` › vaste_cijfers): een Ascension, een Trail of één stap, elk met voortgang, de volgende stap en een knop om erheen te gaan. Standaard de eerste open stap van je lopende Climb |
+| Het gidsscherm | Links de Ascensions, in het midden de tegels, rechts de stap met uitleg, eisen, voortgang en beloning |
+| De vastgepinde stap | Een klein vak naast de minimap met de stap die je volgt en een knop om erheen te gaan |
 | De slot-melding | Wie iets probeert dat dicht zit, krijgt de naam van de Ascension en een knop naar de gids |
 
 Het gidsscherm opent via Warden Elyra, via een knop in het menu en met `::guide`.
@@ -712,7 +696,7 @@ Vijf bestanden in `server/plugins/ascendia/data/design/` zijn de machineleesbare
 | Bestand | Wat erin staat |
 | --- | --- |
 | `unlocks.json` | Het register: elke sleutel met zijn Ascension, en de kleine sloten |
-| `ascensions.json` | De tien Ascensions, de stappen van elke Climb, de staptypes en de soorten van een Trail |
+| `ascensions.json` | De tien Ascensions, de stappen van elke Climb en de staptypes |
 | `content.json` | Bosses met HP, raids, minigames, valuta, de gear-ladder en de vaste cijfers |
 | `lexicon.json` | Alle namen in het spel, en de verboden namen |
 | `id-blokken.json` | Per taak het blok item-ids dat ze mag gebruiken |
@@ -736,8 +720,6 @@ Vijf bestanden in `server/plugins/ascendia/data/design/` zijn de machineleesbare
 | `flag` | Een vlag die één keer gezet wordt | ja |
 
 Een stap die gehaald is, blijft gehaald. Voortgang wordt afgeleid uit de stand van het account; alleen 'gehaald' wordt opgeslagen.
-
-In een Trail mag een stap ook optioneel zijn, in een groep 'één van' staan, of andere stappen van dezelfde Trail vereisen (The Ascent › Trails en Milestones). Op een Climb mag dat niet.
 
 ## Bijlage: de Climbs
 

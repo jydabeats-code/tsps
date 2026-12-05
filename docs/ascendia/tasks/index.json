@@ -403,8 +403,7 @@
         ""
       ],
       "deps": [
-        "R0-017",
-        "R0-030"
+        "R0-017"
       ],
       "paden": [
         "server/plugins/ascendia/guide/**",
@@ -675,120 +674,13 @@
         "R0-024",
         "R0-027",
         "R0-028",
-        "R0-002",
-        "R0-033"
+        "R0-002"
       ],
       "paden": [],
       "spec": null,
       "specVan": null,
       "kern": false,
       "eigenaar": true,
-      "voorwaardelijk": false,
-      "itemIds": null
-    },
-    {
-      "id": "R0-030",
-      "key": "trail-keuzes",
-      "slug": "trail-keuzes",
-      "release": 0,
-      "titel": "Trails met een soort, keuzes en een bewaarde voltooiing",
-      "soort": "RAAMWERK",
-      "fasen": [
-        ""
-      ],
-      "deps": [
-        "R0-015",
-        "R0-016"
-      ],
-      "paden": [
-        "server/plugins/ascendia/guide/**",
-        "server/tests/ascendia-guide-trails*.test.cjs",
-        "scripts/ascendia/checks/check-guide.mjs",
-        "scripts/ascendia/checks/fixtures/check-guide/**"
-      ],
-      "spec": null,
-      "specVan": null,
-      "kern": true,
-      "eigenaar": false,
-      "voorwaardelijk": false,
-      "itemIds": null
-    },
-    {
-      "id": "R0-031",
-      "key": "milestone-beloningen",
-      "slug": "milestones",
-      "release": 0,
-      "titel": "Speckaart: de beloningen van de Milestones van de tien Ascensions",
-      "soort": "SPECKAART",
-      "fasen": [
-        "a"
-      ],
-      "deps": [
-        "R0-023"
-      ],
-      "paden": [],
-      "spec": "specs/ascendia/R0-031-milestones.md",
-      "specVan": null,
-      "kern": false,
-      "eigenaar": false,
-      "voorwaardelijk": false,
-      "itemIds": null
-    },
-    {
-      "id": "R0-032",
-      "key": "milestones",
-      "slug": "milestones",
-      "release": 0,
-      "titel": "Milestones: voltooid, opgehaald en één keer belonen",
-      "soort": "RAAMWERK",
-      "fasen": [
-        ""
-      ],
-      "deps": [
-        "R0-018",
-        "R0-019",
-        "R0-030",
-        "R0-031"
-      ],
-      "paden": [
-        "server/plugins/ascendia/guide/**",
-        "server/plugins/ascendia/world/highgate/**",
-        "server/tests/ascendia-guide-milestone*.test.cjs",
-        "server/data/definitions/custom-items.json"
-      ],
-      "spec": null,
-      "specVan": null,
-      "kern": false,
-      "eigenaar": false,
-      "voorwaardelijk": false,
-      "itemIds": [
-        56600,
-        56699
-      ]
-    },
-    {
-      "id": "R0-033",
-      "key": "gids-drie-delen",
-      "slug": "gids-drie-delen",
-      "release": 0,
-      "titel": "Het gidsscherm in drie delen: Ascensions, Trails en Pinned",
-      "soort": "RAAMWERK",
-      "fasen": [
-        ""
-      ],
-      "deps": [
-        "R0-018",
-        "R0-030",
-        "R0-032"
-      ],
-      "paden": [
-        "server/plugins/ascendia/guide/**",
-        "server/tests/ascendia-guide-ui*.test.cjs"
-      ],
-      "spec": null,
-      "specVan": null,
-      "kern": false,
-      "eigenaar": false,
       "voorwaardelijk": false,
       "itemIds": null
     },

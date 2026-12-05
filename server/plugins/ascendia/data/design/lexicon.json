@@ -27,8 +27,6 @@
       "The Climb",
       "Trail",
       "Seal",
-      "Milestone",
-      "Pinned",
       "Boons",
       "Eternal boons",
       "Companions",
@@ -216,17 +214,6 @@
       "Warbound",
       "Ancient",
       "Ascended"
-    ],
-    "trail_soorten": [
-      "Slayer",
-      "Bosses",
-      "Raids",
-      "Minigames",
-      "Skilling",
-      "Gear",
-      "Systems",
-      "Economy",
-      "Eras"
     ],
     "war_gear": [
       "Crude",
